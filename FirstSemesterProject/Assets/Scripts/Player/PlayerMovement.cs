@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private bool nowCardinal = false;
     private bool wasDiagonal = false;
     private bool returningStick = false;
+    private bool canMove = true;
     private float lastMagnitude = 0f;
 
     [Header("Time")]
@@ -101,7 +102,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        if (CameraMovement.state != CameraMovement.CameraState.AIMING)
+        if (canMove)
         {
             Vector2 input = context.ReadValue<Vector2>();
 
@@ -184,13 +185,13 @@ public class PlayerMovement : MonoBehaviour
             direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
-            this.enabled = false;
+            canMove = false;
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
-            this.enabled = true;
+            canMove = true;
         }
     }
 
