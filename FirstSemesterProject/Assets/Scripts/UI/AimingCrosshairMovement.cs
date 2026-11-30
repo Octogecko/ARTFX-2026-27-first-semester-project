@@ -5,7 +5,10 @@ public class AimingCrosshairMovement : MonoBehaviour
 {
     [SerializeField] private float startingDistance = 3f;
     [SerializeField] private float speed = 5f;
+    [SerializeField] private float aimRange = 1f;
 
+    private GameObject[] lockableObjects;
+    public GameObject lockedObject = null;
     private GameObject player;
     private float grapplingHookRange;
     private Vector2 mousePosition;
@@ -22,6 +25,11 @@ public class AimingCrosshairMovement : MonoBehaviour
     {
         transform.position = player.transform.position + player.transform.right * startingDistance;
         FollowCrosshair();
+    }
+
+    private void OnDisable()
+    {
+        lockedObject = null;
     }
 
     void Update()
@@ -41,7 +49,30 @@ public class AimingCrosshairMovement : MonoBehaviour
             FollowCrosshair();
         }
 
+        lockableObjects = GameObject.FindGameObjectsWithTag("Enemy");
+        if (lockableObjects.Length > 0)
+        {
+            GameObject closestObject = null;
+            foreach (GameObject obj in lockableObjects)
+            {
+                if (closestObject == null && Vector3.Distance(transform.position, obj.transform.position) < aimRange)
+                {
+                    closestObject = obj;
+                }
+                else if (closestObject != null && Vector3.Distance(transform.position, obj.transform.position) < Vector3.Distance(transform.position, closestObject.transform.position))
+                {
+                    closestObject = obj;
+                }
+            }
+            lockedObject = closestObject;
+        }
+
         mousePosition = GetMousePosition();
+
+        float opposite = transform.position.y - player.transform.position.y;
+        float adjacent = transform.position.x - player.transform.position.x;
+        float alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
+        player.transform.rotation = Quaternion.Euler(0, 0, alpha);
     }
 
     private void FixedUpdate()
