@@ -468,9 +468,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd273a6f2c64d82469f036c72fa638b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimingCrosshairMovement
-  startingDistance: 3
   speed: 5
   aimRange: 1
+  lockableLayer: 3
   lockedObject: {fileID: 0}
 --- !u!1 &841031412
 GameObject:
@@ -20633,6 +20633,7 @@ GameObject:
   - component: {fileID: 1792356391}
   - component: {fileID: 1792356390}
   - component: {fileID: 1792356389}
+  - component: {fileID: 1792356392}
   m_Layer: 3
   m_Name: Square
   m_TagString: Enemy
@@ -20761,6 +20762,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1792356392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792356388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
 --- !u!114 &1892012920
 MonoBehaviour:
   m_ObjectHideFlags: 0
