@@ -1,11 +1,17 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class AimingCrosshairMovement : MonoBehaviour
 {
-    [SerializeField] private float startingDistance = 3f;
+    //[SerializeField] private float startingDistance = 3f;
     [SerializeField] private float speed = 5f;
+    [SerializeField] private float aimRange = 1f;
+    [SerializeField] private int lockableLayer = 3;
 
+    private List<GameObject> lockableObjects;
+    public GameObject lockedObject = null;
     private GameObject player;
     private float grapplingHookRange;
     private Vector2 mousePosition;
@@ -13,6 +19,7 @@ public class AimingCrosshairMovement : MonoBehaviour
 
     void Awake()
     {
+        Cursor.visible = true;
         player = GameObject.FindGameObjectWithTag("Player");
         grapplingHookRange = player.GetComponent<PlayerMovement>().GetGrapplingHookRange();
         mousePosition = GetMousePosition();
@@ -20,8 +27,13 @@ public class AimingCrosshairMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        transform.position = player.transform.position + player.transform.right * startingDistance;
+        transform.position = player.transform.position + player.transform.right * grapplingHookRange;
         FollowCrosshair();
+    }
+
+    private void OnDisable()
+    {
+        lockedObject = null;
     }
 
     void Update()
@@ -35,13 +47,36 @@ public class AimingCrosshairMovement : MonoBehaviour
             FollowCrosshair();
         }
 
-        if ((player.transform.position - transform.position).sqrMagnitude > grapplingHookRange * grapplingHookRange)
+        if (Vector3.Distance(transform.position, player.transform.position) > grapplingHookRange)
         {
-            transform.localPosition = transform.localPosition.normalized * grapplingHookRange;
+            transform.position = player.transform.position + (transform.position - player.transform.position).normalized * grapplingHookRange;
             FollowCrosshair();
         }
 
+        lockableObjects = FindGameObjectsWithLayer(lockableLayer);
+        if (lockableObjects.Count > 0)
+        {
+            GameObject closestObject = null;
+            foreach (GameObject obj in lockableObjects)
+            {
+                if (closestObject == null && Vector3.Distance(transform.position, obj.transform.position) < aimRange)
+                {
+                    closestObject = obj;
+                }
+                else if (closestObject != null && Vector3.Distance(transform.position, obj.transform.position) < Vector3.Distance(transform.position, closestObject.transform.position))
+                {
+                    closestObject = obj;
+                }
+            }
+            lockedObject = closestObject;
+        }
+
         mousePosition = GetMousePosition();
+
+        float opposite = transform.position.y - player.transform.position.y;
+        float adjacent = transform.position.x - player.transform.position.x;
+        float alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
+        player.transform.rotation = Quaternion.Euler(0, 0, alpha);
     }
 
     private void FixedUpdate()
@@ -63,18 +98,31 @@ public class AimingCrosshairMovement : MonoBehaviour
     }
     private Vector2 GetMousePosition()
     {
-        return Mouse.current.position.ReadValue();
+        return (Vector2) Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
     }
 
     private void FollowMouse()
     {
-        transform.position = (Vector2) Camera.main.ScreenToWorldPoint(GetMousePosition());
-
+        transform.position = GetMousePosition();
     }
 
     private void FollowCrosshair()
     {
         Mouse.current.WarpCursorPosition(Camera.main.WorldToScreenPoint(transform.position));
         mousePosition = GetMousePosition();
+    }
+
+    private List<GameObject> FindGameObjectsWithLayer(int layer)
+    {
+        GameObject[] objects = FindObjectsByType<GameObject>();
+        List<GameObject> objectsWithLayer = new List<GameObject>();
+        foreach (GameObject obj in objects)
+        {
+            if (obj.layer == layer)
+            {
+                objectsWithLayer.Add(obj);
+            }
+        }
+        return objectsWithLayer;
     }
 }
