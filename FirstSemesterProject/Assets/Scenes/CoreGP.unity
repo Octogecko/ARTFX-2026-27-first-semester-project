@@ -899,6 +899,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1423974106 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 393679053606999876, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 2277888533549472660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1423974107 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4718230069604931937, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 2277888533549472660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1423974108 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7195818030334297548, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 2277888533549472660}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1439298501
 GameObject:
   m_ObjectHideFlags: 0
@@ -1051,6 +1066,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
+--- !u!50 &1760227633 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 775112026336393157, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 2277888533549472660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1760227635 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 2277888533549472660}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1838051996
 GameObject:
   m_ObjectHideFlags: 0
@@ -1506,9 +1531,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: _rb
+      value: 
+      objectReference: {fileID: 1760227633}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1760227635}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1423974106}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: hitCooldown
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: missCooldown
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: attackCollider
+      value: 
+      objectReference: {fileID: 1423974107}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: attackDuration
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: spriteRenderer
+      value: 
+      objectReference: {fileID: 1423974108}
+    - target: {fileID: 7206899292766786569, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: playerLockDuringAttack
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 8122748249362387926, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8901368573140054851, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
