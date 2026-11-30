@@ -1,5 +1,7 @@
+using System.Reflection.Metadata;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 
 public class MovableBlock : MonoBehaviour, IEnemyMovement
@@ -27,12 +29,12 @@ public class MovableBlock : MonoBehaviour, IEnemyMovement
 
     public void Update()
     {
-
+        
     }
 
     public void Pull ( Vector2 direction, float hookSpeed)
     {
-        float targetSpeed = hookSpeed * weight;
+        float targetSpeed = hookSpeed * CurrentSpeed;
 
         CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
 
