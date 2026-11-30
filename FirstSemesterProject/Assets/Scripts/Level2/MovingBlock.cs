@@ -5,11 +5,11 @@ using UnityEngine;
 public class MovableBlock : MonoBehaviour, IEnemyMovement
 {
    
-    [SerializeField] private float speedMultiplier = 0.25f;
+    [SerializeField] private float speedMultiplier = 0.001f;
     
-    [SerializeField] private float acceleration = 3f;
+    [SerializeField] private float acceleration = 0.0001f;
 
-    [SerializeField] private float weight = 15f;
+    [SerializeField] private float weight = 5f;
 
 
     [SerializeField] private bool grabbed;
@@ -25,14 +25,14 @@ public class MovableBlock : MonoBehaviour, IEnemyMovement
         CurrentSpeed = 0f;
     }
 
-    public void FixedUpdate(float hookSpeed)
+    public void Update()
     {
 
     }
 
     public void Pull ( Vector2 direction, float hookSpeed)
     {
-        float targetSpeed = hookSpeed * speedMultiplier;
+        float targetSpeed = hookSpeed * weight;
 
         CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
 

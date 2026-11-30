@@ -20428,6 +20428,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90.187
       objectReference: {fileID: 0}
+    - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: hearts
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8122748249362387926, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_Name
       value: Player
@@ -20478,8 +20482,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovableBlock
   speedMultiplier: 0.25
   acceleration: 3
-  weight: 5
-  grapplingHook: {fileID: 0}
+  weight: 0.001
   grabbed: 0
 --- !u!212 &1253444853
 SpriteRenderer:
@@ -20550,7 +20553,7 @@ Transform:
   m_GameObject: {fileID: 1253444850}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.43, y: 2.77, z: 0}
+  m_LocalPosition: {x: 7.64, y: 2.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
