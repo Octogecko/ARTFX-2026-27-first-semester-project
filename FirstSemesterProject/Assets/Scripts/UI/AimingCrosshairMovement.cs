@@ -19,6 +19,7 @@ public class AimingCrosshairMovement : MonoBehaviour
 
     void Awake()
     {
+        Cursor.visible = true;
         player = GameObject.FindGameObjectWithTag("Player");
         grapplingHookRange = player.GetComponent<PlayerMovement>().GetGrapplingHookRange();
         mousePosition = GetMousePosition();

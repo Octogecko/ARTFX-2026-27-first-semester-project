@@ -17,10 +17,10 @@ public class eventSystemScript : MonoBehaviour
 
     }
         
-    public void OpenCanva()
+    public void OpenGameOver()
     {
-        Time.timeScale = 0;
         gameObject.SetActive(true);
-        eventSystem.SetSelectedGameObject(boutton.gameObject);        
+        eventSystem.SetSelectedGameObject(boutton.gameObject);
+        
     }
 }
