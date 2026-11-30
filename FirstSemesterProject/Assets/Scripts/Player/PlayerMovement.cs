@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private bool nowCardinal = false;
     private bool wasDiagonal = false;
     private bool returningStick = false;
+    private bool canMove = true;
     private float lastMagnitude = 0f;
 
     [Header("Time")]
@@ -35,6 +37,8 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private GameObject grapplingHook;
     [SerializeField] private GameObject crosshair;
+    [SerializeField] private float hookCooldown = 1f;
+    [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
     [SerializeField] private int grapplingHookLevel = 1;
 
@@ -87,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
                 // GetComponent<Animator>().SetBool("walking", false);
             }
         }
+
+        UpdateGrapplingHookCooldown();
     }
 
     public void FixedUpdate()
@@ -96,7 +102,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        if (CameraMovement.state != CameraMovement.CameraState.AIMING)
+        if (canMove)
         {
             Vector2 input = context.ReadValue<Vector2>();
 
@@ -150,8 +156,9 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
-        if (context.started && grapplingHookUnlocked)
+        if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
+            hookTimeSinceUsed += Time.deltaTime;
             GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
             hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
             GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
@@ -178,13 +185,13 @@ public class PlayerMovement : MonoBehaviour
             direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
-            this.enabled = false;
+            canMove = false;
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
-            this.enabled = true;
+            canMove = true;
         }
     }
 
@@ -198,5 +205,17 @@ public class PlayerMovement : MonoBehaviour
     public float GetGrapplingHookRange()
     {
         return range[grapplingHookLevel];
+    }
+
+    private void UpdateGrapplingHookCooldown()
+    {
+        if (hookTimeSinceUsed >= hookCooldown)
+        {
+            hookTimeSinceUsed = 0f;
+        }
+        else if (hookTimeSinceUsed != 0)
+        {
+            hookTimeSinceUsed += Time.deltaTime;
+        }
     }
 }
