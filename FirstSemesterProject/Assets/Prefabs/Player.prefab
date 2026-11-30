@@ -188,8 +188,15 @@ MonoBehaviour:
   acceleration: 10
   deceleration: 10
   timeBeforeDirectionChange: 0.08
-  grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
   grapplingHookUnlocked: 0
+  grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
+  crosshair: {fileID: 0}
+  range:
+  - 5
+  - 6
+  - 7
+  - 8
+  grapplingHookLevel: 1
   PauseMenu: {fileID: 0}
 --- !u!114 &6929902144012400160
 MonoBehaviour:
@@ -205,8 +212,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLife
   startingHP: 3
   maxHP: 3
-  potionLevel: 0
-  potionPowerPerLevel: 01000000020000000300000004000000
+  GameOver: {fileID: 0}
+  hearts: {fileID: 0}
 --- !u!114 &5659632016902730993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,6 +319,14 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 997bb537-5225-4e52-8332-c20221340d65
     m_ActionName: 'Gameplay/Grappling Hook[/Keyboard/a]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: cdc3920a-bd5d-45bc-9e2c-f015237521eb
+    m_ActionName: 'Gameplay/Aim[/XInputControllerWindows/leftTrigger,/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 24ba82a4-a4de-49a7-8fb4-3e0e94631c60
+    m_ActionName: 'Aiming/Movement[/XInputControllerWindows/rightStick,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
@@ -493,3 +508,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scimitar
   attacking: 0
+  attackDuration: 0.3
