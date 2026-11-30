@@ -4,8 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    private bool inZone;
-
+    public StatueInteraction interaction;
 
     void Start()
     {
@@ -17,11 +16,20 @@ public class PlayerInteraction : MonoBehaviour
         
     }
 
-    public void Interaction(InputAction.CallbackContext context) //Fonction qui n'est appelée a aucun moment...
+    public void Interaction(InputAction.CallbackContext context) 
     {
-        if (context.started && inZone)
+        if (context.started)
         {
-            Time.timeScale = 0;
+            if (interaction.inZoneS)
+            {
+                interaction.StatueInteract();
+                Time.timeScale = 0;
+            }
+            else
+            {
+                ;
+            }
+            
         }
     }
 }

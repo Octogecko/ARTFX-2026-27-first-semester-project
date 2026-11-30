@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class StatueInteraction : MonoBehaviour
 {
     public Canvas canvas;
+    public bool inZoneS;
 
     void Start()
     {
@@ -16,12 +17,20 @@ public class StatueInteraction : MonoBehaviour
 
     }
 
+    public void StatueInteract()
+    {
+        if (inZoneS)
+        {
+            canvas.gameObject.SetActive(true);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("t'es dans la zone");
-            inZone = true;
+            inZoneS = true;
             InteractionUI.Instance.VisibleInteraction("Press");
         }
     }
@@ -31,7 +40,7 @@ public class StatueInteraction : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("t'es plus dans la zone");
-            inZone = false;
+            inZoneS = false;
             InteractionUI.Instance.HideInteraction();
         }
     }
