@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,7 @@ public class PlayerLife : MonoBehaviour
 
     public Canvas GameOver;
     public GameObject hearts;
+    public GameObject heartPrefab;
 
     //List<Image> heart = new List<Image>();
     //List<List<Image>> listHearts = new List<List<Image>>();
@@ -40,31 +42,44 @@ public class PlayerLife : MonoBehaviour
         Debug.Log("il y a en tout " + heartImage + " images.");*/
 
 
-                //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
-           // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
+        //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
+        // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
         hp = maxHP;
-        heartImage = 2;
+        heartImage = 2;     
     }
     
+    public void GainHPMax()
+    {
+        Debug.Log(hp);
+        Debug.Log("max hp = " + maxHP);
+        while (hp <= maxHP && heartImage != 2)
+        {
+            Heal();
+            Debug.Log("WOWOWOW HEAL");
+        }
+        GameObject newHeart = Instantiate(heartPrefab);
+        newHeart.transform.SetParent(hearts.transform);
+        maxHP += 1;
+        hp = maxHP;
+    }
+
     public void Heal()
     {
-        Debug.Log("gaigned life !");
-        if (hp < maxHP)
-        {
-            heartImage += 1;
-            if (heartImage > 2)
-            {
-                hp += 1;
-                heartImage = 1;                
-            }
-            hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
-        }
+        if (heartImage == 2 && hp == maxHP)
+            return;
         
-           
+        heartImage += 1;
+        if (heartImage > 2)
+        {
+            hp += 1;
+            heartImage = 1;                
+        }
+        hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;        
     }
 
     public void Hurt()
     {
+        Debug.Log("TEST " + heartImage);
         hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = false;
         heartImage -= 1;
         if (heartImage == 0)
@@ -72,7 +87,7 @@ public class PlayerLife : MonoBehaviour
             hp -= 1;
             heartImage = 2;
         }
-        if (hp == 0)
+        if (hp <= 0)
         {
             Death();
         }
@@ -80,7 +95,6 @@ public class PlayerLife : MonoBehaviour
 
     public void Death()
     {
-        hp = maxHP;
         GameOver.GetComponent<eventSystemScript>().OpenCanva();
     }
 
@@ -107,8 +121,35 @@ public class PlayerLife : MonoBehaviour
         return hp;
     }
 
-    public void SetHp(int savedHp)
+    public int GetHeartImage()
     {
+        return heartImage;
+    }
+
+    public void SetHp(int savedHp, int savedHeartImage)
+    {
+        Debug.Log(savedHeartImage);
         hp = savedHp;
+        heartImage = savedHeartImage;
+
+        for (int i = hearts.transform.childCount - 1; i >= 0; i--)
+        {
+            if (i > hp - 1)
+            {
+                hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
+                hearts.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
+                continue;
+            }
+            else
+            {
+                if (heartImage < 2)
+                {
+                    hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
+                }
+                break;
+            }
+                        
+        }
+        // Update Images
     }
 }
