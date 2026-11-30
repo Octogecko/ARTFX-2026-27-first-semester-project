@@ -9,9 +9,8 @@ public class MovableBlock : MonoBehaviour, IEnemyMovement
     
     [SerializeField] private float acceleration = 3f;
 
-    [SerializeField] private float weight = -15f;
+    [SerializeField] private float weight = 15f;
 
-   [SerializeField] private GameObject grapplingHook;
 
     [SerializeField] private bool grabbed;
 
@@ -26,7 +25,7 @@ public class MovableBlock : MonoBehaviour, IEnemyMovement
         CurrentSpeed = 0f;
     }
 
-    private void Update()
+    public void FixedUpdate(float hookSpeed)
     {
 
     }
