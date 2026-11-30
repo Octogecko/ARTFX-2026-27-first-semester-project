@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class StatueInteraction : MonoBehaviour
 {
     public Canvas canvas;
-    private bool inZone;
 
     void Start()
     {
@@ -15,15 +14,6 @@ public class StatueInteraction : MonoBehaviour
     void Update()
     {
 
-    }
-
-    private void Interaction(InputAction.CallbackContext context) //Fonction qui n'est appelée a aucun moment...
-    {
-        if (context.started && inZone)
-        {
-            Time.timeScale = 0;
-            canvas.enabled = true;
-        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
