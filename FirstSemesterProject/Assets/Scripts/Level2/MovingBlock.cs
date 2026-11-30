@@ -1,39 +1,53 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class MovingBlock : MonoBehaviour
+
+public class MovableBlock : MonoBehaviour, IEnemyMovement
 {
+   
+    [SerializeField] private float speedMultiplier = 0.25f;
+    
+    [SerializeField] private float acceleration = 3f;
 
-    [SerializeField] bool grabbed;
+    [SerializeField] private float weight = -15f;
 
-    [SerializeField] bool dragging;
+   [SerializeField] private GameObject grapplingHook;
 
-    public float weight = 1f;
+    [SerializeField] private bool grabbed;
 
-    public float speed = 1f;
 
-    fuck this shit idkkkkkkkkkkkk
-  
+    private Rigidbody2D rb;
+    public float CurrentSpeed { get; private set; }
+
     private void Start()
     {
-        dragging = false;
+        GetComponent<Rigidbody2D>();
 
-        grabbed = false;
+        CurrentSpeed = 0f;
     }
+
+    private void Update()
+    {
+
+    }
+
+    public void Pull ( Vector2 direction, float hookSpeed)
+    {
+        float targetSpeed = hookSpeed * speedMultiplier;
+
+        CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
+
+        rb.MovePosition(rb.position + direction.normalized * CurrentSpeed * Time.deltaTime);
+    }
+
+
 
    
-   private void Update()
+
+
+    public void SetMovementEnabled(bool enabled)
     {
-        if ( dragging = true )
-        {
-            grabbed = true;
-
-            dragging = weight > 0f && speed < 0f;
-
-            transform.position = Vector2.zero;
-            
-        }
-
-       
+        CurrentSpeed = 0f;
     }
 }
+
