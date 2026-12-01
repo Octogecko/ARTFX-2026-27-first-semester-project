@@ -68,7 +68,7 @@ public class GrapplingHook : MonoBehaviour
         if (Mathf.Abs(spriteRenderer.size.x) >= distanceToTarget && (targetObject == null || !targetObject.CompareTag("Wall")))
         {
             reachedTarget = true;
-            if (targetObject != null && targetObject.CompareTag("Enemy") && !dragging)
+            if (targetObject != null && !targetObject.CompareTag("Wall"))
             {
                 targetObject.GetComponent<IGrab>().Grabbed(this);
             }
