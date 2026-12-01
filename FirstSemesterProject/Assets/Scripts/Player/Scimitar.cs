@@ -13,7 +13,6 @@ public class Scimitar : MonoBehaviour
     [Header("Scimitar References")]
     [SerializeField] private Collider2D attackCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    private Animator animator;
 
     [Header("Attack Settings")]
     [SerializeField] private float attackDuration = 0.6f;
