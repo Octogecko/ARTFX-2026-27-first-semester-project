@@ -121,9 +121,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        if (canMove || scimitar.attacking)
-            return;
-        if (CameraMovement.state != CameraMovement.CameraState.AIMING)
+        if (canMove && !scimitar.attacking)
         {
             Vector2 input = context.ReadValue<Vector2>();
 
