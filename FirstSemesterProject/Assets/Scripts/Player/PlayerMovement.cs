@@ -55,6 +55,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform playerVisuals;
 
     [Header("References")]
+    [SerializeField] private GameObject directionIndicator;
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
@@ -177,7 +178,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && CameraMovement.state != CameraMovement.CameraState.AIMING)
         {
             scimitar.Attack();
         }
@@ -226,6 +227,11 @@ public class PlayerMovement : MonoBehaviour
     }
     private void UpdateAnimation()
     {
+        if (CameraMovement.state == CameraMovement.CameraState.AIMING)
+        {
+            UpdateAimAnimation();
+            return;
+        }
         if (direction == Vector2.zero)
         {
             playerAnimator.SetBool("IsMoving", false);
@@ -244,6 +250,40 @@ public class PlayerMovement : MonoBehaviour
         {
             playerAnimator.SetInteger("MoveY", direction.y > 0 ? 1 : -1);
         }
+    }
+    private void UpdateAimAnimation()
+    {
+        float angle = transform.eulerAngles.z;
+        angle = (angle + 360f) % 360f;
+
+        playerAnimator.SetBool("IsMoving", false);
+
+        playerAnimator.SetBool("AimSide", false);
+        playerAnimator.SetBool("AimUp", false);
+        playerAnimator.SetBool("AimDown", false);
+
+        if (angle > 45f && angle <= 135f)
+        {
+            playerAnimator.SetBool("AimSide", false);
+            playerAnimator.SetBool("AimUp", true);
+            playerAnimator.SetBool("AimDown", false);
+        }
+        if (angle > 225f && angle <= 315f)
+        {
+            playerAnimator.SetBool("AimSide", false);
+            playerAnimator.SetBool("AimUp", false);
+            playerAnimator.SetBool("AimDown", true);
+        }
+        if (angle > 135f && angle <= 225f || angle > 315f || angle <= 45f)
+        {
+            playerAnimator.SetBool("AimSide", true);
+            playerAnimator.SetBool("AimUp", false);
+            playerAnimator.SetBool("AimDown", false);
+        }
+        if (angle > 315f || angle <= 45f)
+            playerSprite.flipX = true;
+        else
+            playerSprite.flipX = false;
     }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
@@ -276,15 +316,19 @@ public class PlayerMovement : MonoBehaviour
             direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
-            this.enabled = false;
             canMove = false;
+            directionIndicator.SetActive(false);
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
             this.enabled = true;
+            playerAnimator.SetBool("AimSide", false);
+            playerAnimator.SetBool("AimDown", false);
+            playerAnimator.SetBool("AimUp", false);
             canMove = true;
+            directionIndicator.SetActive(true);
         }
     }
 
