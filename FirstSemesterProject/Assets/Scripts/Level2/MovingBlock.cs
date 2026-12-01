@@ -6,7 +6,6 @@ using UnityEngine;
 public class MovableBlock : MonoBehaviour, IEnemyMovement, IGrab
 {
 
-
     private GameObject targetObject;
 
     private bool dragging = false;
