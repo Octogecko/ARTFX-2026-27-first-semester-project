@@ -20485,7 +20485,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovableBlock
   speedMultiplier: 0.25
-  acceleration: -5
+  acceleration: 5
+  TargetSpeed: 4.93
   weight: 0.001
   grabbed: 0
 --- !u!212 &1253444853
@@ -20620,6 +20621,7 @@ GameObject:
   - component: {fileID: 1422295687}
   - component: {fileID: 1422295686}
   - component: {fileID: 1422295685}
+  - component: {fileID: 1422295688}
   m_Layer: 6
   m_Name: Wall
   m_TagString: Wall
@@ -20748,6 +20750,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1422295688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422295684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9887257aa1dd3d6409073fb6f257738c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wall
 --- !u!1 &1545508453
 GameObject:
   m_ObjectHideFlags: 0

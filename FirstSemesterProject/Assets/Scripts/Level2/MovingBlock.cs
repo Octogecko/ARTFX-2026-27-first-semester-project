@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 
-public class MovableBlock : MonoBehaviour, IEnemyMovement
+public class MovableBlock : MonoBehaviour, IEnemyMovement, IGrab
 {
    
     [SerializeField] private float speedMultiplier = 0.001f;
@@ -25,6 +25,20 @@ public class MovableBlock : MonoBehaviour, IEnemyMovement
 
    
     public float CurrentSpeed { get; private set; }
+
+
+
+    void IGrab.Grabbed(GrapplingHook grapplingHook)
+    {
+        enabled = false;
+
+        grapplingHook.dragging = true;
+
+       
+
+    }
+
+
 
     private void DragEnemy ( GameObject targetObject )
     {
