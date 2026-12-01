@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Security.Cryptography.X509Certificates;
@@ -19,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     private bool nowCardinal = false;
     private bool wasDiagonal = false;
     private bool returningStick = false;
-    private bool canMove = true;
+    private bool canMove = false;
     private float lastMagnitude = 0f;
 
     [Header("Time")]
@@ -37,8 +38,6 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private GameObject grapplingHook;
     [SerializeField] private GameObject crosshair;
-    [SerializeField] private float hookCooldown = 1f;
-    [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
     [SerializeField] private int grapplingHookLevel = 1;
     
@@ -63,7 +62,9 @@ public class PlayerMovement : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         scimitar = transform.GetChild(0).GetComponent<Scimitar>();
         speed = baseSpeed;
+        Debug.Log("STARTUP attacking: " + scimitar.attacking);
     }
+
 
     private void Update()
     {
@@ -99,29 +100,23 @@ public class PlayerMovement : MonoBehaviour
                 // GetComponent<Animator>().SetBool("walking", false);
             }
         }
-
-        UpdateGrapplingHookCooldown();
     }
 
     private void FixedUpdate()
     {
-        if (scimitar.attacking)
+        if (scimitar.attackActive)
         {
             if (attackBoostTimer > 0)
             {
                 attackBoostTimer -= Time.fixedDeltaTime;
 
-                _rb.MovePosition(
-                    _rb.position + attackVelocity * Time.fixedDeltaTime
-                );
+                _rb.MovePosition(_rb.position + attackVelocity * Time.fixedDeltaTime);
             }
 
             return;
         }
 
-        _rb.MovePosition(
-            _rb.position + direction.normalized * speed * Time.fixedDeltaTime
-        );
+        _rb.MovePosition(_rb.position + direction.normalized * speed * Time.fixedDeltaTime);
     }
 
     public void OnMovement(InputAction.CallbackContext context)
@@ -179,27 +174,20 @@ public class PlayerMovement : MonoBehaviour
     }
     public void HandleAttackLock(float lockDuration)
     {
-        // Immediately lock the player again
-        scimitar.attacking = true;
-
-        // Cancel previous timer
         if (attackLockCoroutine != null)
         {
             StopCoroutine(attackLockCoroutine);
-            attackLockCoroutine = null;
         }
 
-        // Start a completely new timer
+        scimitar.attacking = true;
+        LockMovement();
+
         attackLockCoroutine = StartCoroutine(AttackLockTimer(lockDuration));
     }
 
     private IEnumerator AttackLockTimer(float lockDuration)
     {
-        LockMovement();
-
         yield return new WaitForSeconds(lockDuration);
-
-        LockMovement();
 
         scimitar.attacking = false;
         attackLockCoroutine = null;
@@ -212,6 +200,8 @@ public class PlayerMovement : MonoBehaviour
 
         attackVelocity = attackDirection.normalized * attackBoost * multiplier;
         attackBoostTimer = attackBoostDuration;
+
+        Debug.Log($"BOOST SET: Timer = {attackBoostTimer}, Velocity = {attackVelocity}");
     }
     public void LockMovement()
     {
@@ -226,9 +216,8 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
-        if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
+        if (context.started && grapplingHookUnlocked)
         {
-            hookTimeSinceUsed += Time.deltaTime;
             GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
             hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
             GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
@@ -256,13 +245,15 @@ public class PlayerMovement : MonoBehaviour
             direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
-            canMove = false;
+            this.enabled = false;
+            canMove = true;
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
-            canMove = true;
+            this.enabled = true;
+            canMove = false;
         }
     }
 
@@ -279,17 +270,5 @@ public class PlayerMovement : MonoBehaviour
     public float GetGrapplingHookRange()
     {
         return range[grapplingHookLevel];
-    }
-
-    private void UpdateGrapplingHookCooldown()
-    {
-        if (hookTimeSinceUsed >= hookCooldown)
-        {
-            hookTimeSinceUsed = 0f;
-        }
-        else if (hookTimeSinceUsed != 0)
-        {
-            hookTimeSinceUsed += Time.deltaTime;
-        }
     }
 }
