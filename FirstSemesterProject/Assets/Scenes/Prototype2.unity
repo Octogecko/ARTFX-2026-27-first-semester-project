@@ -1834,6 +1834,10 @@ PrefabInstance:
       propertyPath: grapplingHookUnlocked
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 173630624090626809, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: interaction
+      value: 
+      objectReference: {fileID: 1890123320}
     - target: {fileID: 5659632016902730993, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_ActionEvents.Array.size
       value: 3
@@ -2302,6 +2306,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5640994983027286168, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.87539
+      objectReference: {fileID: 0}
+    - target: {fileID: 5640994983027286168, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.13072
+      objectReference: {fileID: 0}
+    - target: {fileID: 5938068539986978580, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.87539
+      objectReference: {fileID: 0}
+    - target: {fileID: 5938068539986978580, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.13072
+      objectReference: {fileID: 0}
     - target: {fileID: 6881087052741904664, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
@@ -2761,7 +2781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueInteraction
   canvas: {fileID: 1607008355}
-  inZoneS: 0
+  inZoneStatue: 0
 --- !u!114 &1890123321
 MonoBehaviour:
   m_ObjectHideFlags: 0

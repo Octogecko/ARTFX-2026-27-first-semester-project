@@ -6,21 +6,11 @@ public class StatueInteraction : MonoBehaviour
     public Canvas canvas;
     public bool inZoneStatue;
 
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     public void StatueInteract()
     {
         if (inZoneStatue)
         {
+            Debug.Log("You interacted with the fountain");
             canvas.gameObject.SetActive(true);
         }
     }
