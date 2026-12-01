@@ -106,7 +106,6 @@ GameObject:
   - component: {fileID: 1428057065658397816}
   - component: {fileID: -1432871428341596050}
   - component: {fileID: 4305904661413308760}
-  - component: {fileID: 173630624090626809}
   - component: {fileID: 6929902144012400160}
   - component: {fileID: 5659632016902730993}
   m_Layer: 0
@@ -294,21 +293,10 @@ MonoBehaviour:
   - 7
   - 8
   grapplingHookLevel: 1
+  attackBoost: 5
+  attackBoostDuration: 0.15
   PauseMenu: {fileID: 0}
 --- !u!114 &4305904661413308760
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8122748249362387926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  interaction: {fileID: 0}
---- !u!114 &173630624090626809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -659,4 +647,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5169cd36d0ab31f4fa7818e5149f115c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scimitar
+  attackRotation: {x: 0, y: 0, z: 0, w: 0}
+  player: {fileID: 0}
+  _rb: {fileID: 0}
+  attackDuration: 0.6
+  playerLockDuringAttack: 0.35
+  hitCooldown: 0.2
+  missCooldown: 0.5
+  ignoredAttackLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  attackAnimation: swing
+  backSwingAnimation: backSwing
   attacking: 0
+  attackActive: 0
