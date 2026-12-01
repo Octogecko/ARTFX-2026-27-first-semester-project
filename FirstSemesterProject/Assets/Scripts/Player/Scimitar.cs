@@ -8,6 +8,7 @@ public class Scimitar : MonoBehaviour
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
+    private Animator animator;
 
     [Header("Attack Settings")]
     [SerializeField] private float attackDuration = 0.6f;
