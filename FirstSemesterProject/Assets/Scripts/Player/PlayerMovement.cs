@@ -182,6 +182,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.started)
         {
+            changingDirection = Vector3.zero;
             direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
