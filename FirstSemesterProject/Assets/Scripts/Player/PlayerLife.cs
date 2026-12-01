@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,15 +6,22 @@ using UnityEngine.UI;
 public class PlayerLife : MonoBehaviour
 {
     [SerializeField] private int startingHP;
-    [SerializeField] private int maxHP = 3;
+    [SerializeField] private int maxHP = 2;
+    [SerializeField] private int maxPotion = 2;
 
     public Canvas GameOver;
     public GameObject hearts;
     public GameObject heartPrefab;
 
+    public GameObject potions;
+    public GameObject potionsPrefab;
+
     //List<Image> heart = new List<Image>();
     //List<List<Image>> listHearts = new List<List<Image>>();
-   
+
+    private int potionImage;
+    int potion;
+
     private int heartImage;
     int hp;
     
@@ -45,7 +53,10 @@ public class PlayerLife : MonoBehaviour
         //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
         // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
         hp = maxHP;
-        heartImage = 2;     
+        heartImage = 2;
+
+        potion = maxPotion;
+        potionImage = 1;
     }
     
     public void GainHPMax()
@@ -68,13 +79,25 @@ public class PlayerLife : MonoBehaviour
         if (heartImage == 2 && hp == maxHP)
             return;
         
-        heartImage += 1;
-        if (heartImage > 2)
+        if (potion > 0)
         {
-            hp += 1;
-            heartImage = 1;                
-        }
-        hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;        
+            heartImage += 1;
+            potionImage -= 1;
+
+            if (potionImage == 0)
+            {
+                potionImage = 1;
+                potion -= 1;
+            }
+
+            if (heartImage > 2)
+            {
+                hp += 1;
+                heartImage = 1;
+            }
+            hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
+            potions.transform.GetChild(potion - 1).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
+        }        
     }
 
     public void Hurt()
