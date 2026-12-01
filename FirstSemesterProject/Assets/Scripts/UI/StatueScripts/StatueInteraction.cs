@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class StatueInteraction : MonoBehaviour
 {
     public Canvas canvas;
-    public bool inZoneStatue;
+    public bool inZoneStatue = false;
 
     public void StatueInteract()
     {
