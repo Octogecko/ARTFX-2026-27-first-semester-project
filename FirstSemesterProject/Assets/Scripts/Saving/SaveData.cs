@@ -6,4 +6,5 @@ public class SaveData
     public Vector3 playerPosition;
     public string sceneName;
     public int hp;
+    public int heartImage;
 }
