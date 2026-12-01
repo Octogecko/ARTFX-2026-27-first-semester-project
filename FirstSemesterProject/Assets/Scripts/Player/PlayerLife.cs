@@ -96,7 +96,7 @@ public class PlayerLife : MonoBehaviour
                 heartImage = 1;
             }
             hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
-            potions.transform.GetChild(potion - 1).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
+            potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
         }
         else
         {
