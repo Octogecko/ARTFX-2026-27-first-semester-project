@@ -97,7 +97,11 @@ public class PlayerLife : MonoBehaviour
             }
             hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
             potions.transform.GetChild(potion - 1).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
-        }        
+        }
+        else
+        {
+            return;
+        }
     }
 
     public void Hurt()
@@ -144,9 +148,19 @@ public class PlayerLife : MonoBehaviour
         return hp;
     }
 
+    public int GetPotion()
+    {
+        return potion;
+    }
+
     public int GetHeartImage()
     {
         return heartImage;
+    }
+
+    public int GetPotionImage()
+    {
+        return potionImage;
     }
 
     public void SetHp(int savedHp, int savedHeartImage)
