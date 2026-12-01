@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 775112026336393157}
   - component: {fileID: 1428057065658397816}
   - component: {fileID: -1432871428341596050}
+  - component: {fileID: 173630624090626809}
   - component: {fileID: 6929902144012400160}
   - component: {fileID: 5659632016902730993}
   m_Layer: 0
@@ -284,6 +285,8 @@ MonoBehaviour:
   grapplingHookUnlocked: 0
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
   crosshair: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
+  hookCooldown: 1
+  hookTimeSinceUsed: 0
   range:
   - 5
   - 6
@@ -291,6 +294,19 @@ MonoBehaviour:
   - 8
   grapplingHookLevel: 1
   PauseMenu: {fileID: 0}
+--- !u!114 &173630624090626809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8122748249362387926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  interaction: {fileID: 0}
 --- !u!114 &6929902144012400160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,6 +323,7 @@ MonoBehaviour:
   maxHP: 3
   GameOver: {fileID: 0}
   hearts: {fileID: 0}
+  heartPrefab: {fileID: 0}
 --- !u!114 &5659632016902730993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,7 +446,19 @@ MonoBehaviour:
     m_ActionId: cdc3920a-bd5d-45bc-9e2c-f015237521eb
     m_ActionName: 'Gameplay/Aim[/Mouse/rightButton]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 173630624090626809}
+        m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
+        m_MethodName: OnInteraction
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: f816c6d8-af0c-46b1-9a52-bf4ceacdd884
     m_ActionName: 'Gameplay/Interaction[/Keyboard/e]'
   - m_PersistentCalls:
