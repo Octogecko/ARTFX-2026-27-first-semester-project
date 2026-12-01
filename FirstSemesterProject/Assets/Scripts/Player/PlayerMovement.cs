@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     private bool nowCardinal = false;
     private bool wasDiagonal = false;
     private bool returningStick = false;
-    private bool canMove = false;
+    private bool canMove = true;
     private float lastMagnitude = 0f;
 
     [Header("Time")]
@@ -45,11 +45,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float attackBoost = 5f;
     [SerializeField] private float attackBoostDuration = 0.15f;
 
+    private Vector2 animationDirection;
     private Vector2 attackVelocity;
     private float attackBoostTimer;
 
-    [Header("References")]
+    [Header("Animation")]
+    [SerializeField] private Animator playerAnimator;
+    [SerializeField] private SpriteRenderer playerSprite;
+    [SerializeField] private Transform playerVisuals;
 
+    [Header("References")]
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
@@ -100,6 +105,7 @@ public class PlayerMovement : MonoBehaviour
                 // GetComponent<Animator>().SetBool("walking", false);
             }
         }
+        UpdateAnimation();
     }
 
     private void FixedUpdate()
@@ -117,6 +123,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         _rb.MovePosition(_rb.position + direction.normalized * speed * Time.fixedDeltaTime);
+    }
+    private void LateUpdate()
+    {
+        playerVisuals.rotation = Quaternion.identity;
     }
 
     public void OnMovement(InputAction.CallbackContext context)
@@ -214,6 +224,27 @@ public class PlayerMovement : MonoBehaviour
         lastMagnitude = 0f;
         speed = baseSpeed;
     }
+    private void UpdateAnimation()
+    {
+        if (direction == Vector2.zero)
+        {
+            playerAnimator.SetBool("IsMoving", false);
+            return;
+        }
+
+        playerAnimator.SetBool("IsMoving", true);
+
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+        {
+            playerAnimator.SetInteger("MoveY", 0);
+
+            playerSprite.flipX = direction.x > 0;
+        }
+        else
+        {
+            playerAnimator.SetInteger("MoveY", direction.y > 0 ? 1 : -1);
+        }
+    }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
         if (context.started && grapplingHookUnlocked)
@@ -246,14 +277,14 @@ public class PlayerMovement : MonoBehaviour
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
             this.enabled = false;
-            canMove = true;
+            canMove = false;
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
             this.enabled = true;
-            canMove = false;
+            canMove = true;
         }
     }
 
