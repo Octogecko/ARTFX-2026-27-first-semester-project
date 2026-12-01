@@ -61,7 +61,6 @@ public class PlayerLife : MonoBehaviour
     
     public void GainHPMax()
     {
-        Debug.Log(hp);
         Debug.Log("max hp = " + maxHP);
         while (hp <= maxHP && heartImage != 2)
         {
@@ -72,6 +71,18 @@ public class PlayerLife : MonoBehaviour
         newHeart.transform.SetParent(hearts.transform);
         maxHP += 1;
         hp = maxHP;
+    }
+
+    public void GainPotionMax()
+    {
+        while (potion <= maxPotion && potionImage != 1)
+        {
+            potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = true;
+        }
+        GameObject newPotion = Instantiate(potionsPrefab);
+        newPotion.transform.SetParent(potions.transform);
+        maxPotion += 1;
+        potion = maxPotion;
     }
 
     public void Heal()
@@ -193,6 +204,7 @@ public class PlayerLife : MonoBehaviour
                 hearts.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
                 continue;
             }
+
             else
             {
                 if (heartImage < 2)
@@ -200,9 +212,7 @@ public class PlayerLife : MonoBehaviour
                     hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
                 }
                 break;
-            }
-                        
+            }                        
         }
-        // Update Images
     }
 }
