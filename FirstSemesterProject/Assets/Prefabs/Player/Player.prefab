@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 775112026336393157}
   - component: {fileID: 1428057065658397816}
   - component: {fileID: -1432871428341596050}
+  - component: {fileID: 4305904661413308760}
   - component: {fileID: 173630624090626809}
   - component: {fileID: 6929902144012400160}
   - component: {fileID: 5659632016902730993}
@@ -294,6 +295,19 @@ MonoBehaviour:
   - 8
   grapplingHookLevel: 1
   PauseMenu: {fileID: 0}
+--- !u!114 &4305904661413308760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8122748249362387926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  interaction: {fileID: 0}
 --- !u!114 &173630624090626809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,7 +461,7 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Aim[/Mouse/rightButton]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 173630624090626809}
+      - m_Target: {fileID: 4305904661413308760}
         m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
         m_MethodName: OnInteraction
         m_Mode: 0
