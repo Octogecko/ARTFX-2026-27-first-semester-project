@@ -140,6 +140,7 @@ public class PlayerLife : MonoBehaviour
         {
             Heal();
             collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
         }
     }
 
