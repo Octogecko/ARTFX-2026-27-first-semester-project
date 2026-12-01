@@ -163,6 +163,21 @@ public class PlayerLife : MonoBehaviour
         return potionImage;
     }
 
+    public void SetPotion(int savedPotion, int savedPotionImage)
+    {
+        potion = savedPotion;
+        potionImage = savedPotionImage;
+
+        for (int i = potions.transform.childCount - 1; i >= 0; i--)
+        {
+            if (i > potion - 1)
+            {
+                potions.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
+                continue;
+            }
+        }
+    }
+
     public void SetHp(int savedHp, int savedHeartImage)
     {
         Debug.Log(savedHeartImage);
