@@ -20377,6 +20377,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 810681684}
     - target: {fileID: -1432871428341596050, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+      propertyPath: hookCooldown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1432871428341596050, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: grapplingHookLevel
       value: 1
       objectReference: {fileID: 0}
@@ -20481,7 +20485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovableBlock
   speedMultiplier: 0.25
-  acceleration: 3
+  acceleration: -5
   weight: 0.001
   grabbed: 0
 --- !u!212 &1253444853
@@ -20987,6 +20991,6 @@ SceneRoots:
   - {fileID: 617570250}
   - {fileID: 1545508455}
   - {fileID: 943058249}
-  - {fileID: 1792356391}
   - {fileID: 1422295687}
+  - {fileID: 1792356391}
   - {fileID: 1253444854}
