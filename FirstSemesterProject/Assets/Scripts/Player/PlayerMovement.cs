@@ -235,10 +235,12 @@ public class PlayerMovement : MonoBehaviour
         if (direction == Vector2.zero)
         {
             playerAnimator.SetBool("IsMoving", false);
+            directionIndicator.SetActive(false);
             return;
         }
 
         playerAnimator.SetBool("IsMoving", true);
+        directionIndicator.SetActive(true);
 
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {
