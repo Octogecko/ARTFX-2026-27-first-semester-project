@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7083050308125692594}
   - component: {fileID: 8062216263741854695}
+  - component: {fileID: 1287943607900736494}
   m_Layer: 0
   m_Name: Trigger1
   m_TagString: Untagged
@@ -78,6 +79,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.1, y: 3}
   m_EdgeRadius: 0
+--- !u!114 &1287943607900736494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2328680865908448988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53ee9983d5c40e74da11efc7b6d362cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SC_Palace_RoomSwitcher_Trigger
+  IsTrigger1: 1
 --- !u!1 &6498798175380152323
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,6 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SC
   LockTarget1: {fileID: 0}
   LockTarget2: {fileID: 0}
+  EntrySens: 
 --- !u!1 &8403215904760708212
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +151,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2649176778482975146}
   - component: {fileID: 8784502983210307262}
+  - component: {fileID: 1839952128794537187}
   m_Layer: 0
   m_Name: Trigger2
   m_TagString: Untagged
@@ -192,7 +208,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.24, y: 0}
+  m_Offset: {x: 0.09, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -204,3 +220,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.1, y: 3}
   m_EdgeRadius: 0
+--- !u!114 &1839952128794537187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8403215904760708212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53ee9983d5c40e74da11efc7b6d362cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SC_Palace_RoomSwitcher_Trigger
+  IsTrigger1: 0

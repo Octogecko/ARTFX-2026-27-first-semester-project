@@ -1,4 +1,6 @@
-    using Unity.Cinemachine;
+using NUnit.Framework;
+using System.Collections.Generic;
+using Unity.Cinemachine;
     using UnityEngine;
 
     public class SC_Palace_RoomSwitcher : MonoBehaviour
@@ -7,12 +9,60 @@
         public GameObject LockTarget1;
         public GameObject LockTarget2;
 
+        public List<bool> EntrySens = new List<bool>();
 
-    public void EnterTrigger(GameObject gameObject)
+
+    public void EnterTrigger(bool IsTrigger1)
     {
+        if (EntrySens.Count <= 2)
+        {
+            EntrySens.Add(IsTrigger1);
+        }
+        else if (EntrySens[0] == IsTrigger1)
+        {
+            EntrySens.RemoveAt(2);
+        }
+    }
+    public void ExitTrigger(bool IsTrigger1)
+    {
+        if (EntrySens.Count <= 1)
+        {
+            EntrySens.Clear();
+        }
+        else if (EntrySens[0] == IsTrigger1)
+        {
+            if (EntrySens.Count == 3)
+            {
+                EntrySens[2] = true;
+            }
+            else
+            {
+                EntrySens.Add(true);
+            }
+        }
+        else if (EntrySens[1] == IsTrigger1)
+        {
+            if (EntrySens.Count == 3 && EntrySens[2] == true)
+            {
+                EntrySens.Clear();
+                ChangeLocked();
+            }
+            else
+            {
+                if (EntrySens.Count == 3)
+                {
+                    EntrySens[2] = false;
+                }
+                else
+                {
+                    EntrySens.Add(false);
+                }
+            }
+        }
 
     }
-    private void OnTriggerExit2D(Collider2D collision)
+
+    private void ChangeLocked()
         {
             Transform TrackingTarget = SC_Palace_CameraManager.Instance.Cam.Target.TrackingTarget;
 
