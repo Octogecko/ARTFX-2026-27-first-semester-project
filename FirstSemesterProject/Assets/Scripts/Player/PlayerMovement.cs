@@ -41,12 +41,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
     [SerializeField] private int grapplingHookLevel = 1;
+    
+    [Header("Attack Momentum")]
+    [SerializeField] private float attackBoost = 5f;
+    [SerializeField] private float attackBoostDuration = 0.15f;
+
+    private Vector2 attackVelocity;
+    private float attackBoostTimer;
 
     [Header("References")]
 
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
+    private Coroutine attackLockCoroutine;
 
     private void Start()
     {
@@ -95,14 +103,30 @@ public class PlayerMovement : MonoBehaviour
         UpdateGrapplingHookCooldown();
     }
 
-    public void FixedUpdate()
+    private void FixedUpdate()
     {
-        _rb.MovePosition(_rb.position + direction.normalized * speed * Time.fixedDeltaTime);
+        if (scimitar.attacking)
+        {
+            if (attackBoostTimer > 0)
+            {
+                attackBoostTimer -= Time.fixedDeltaTime;
+
+                _rb.MovePosition(
+                    _rb.position + attackVelocity * Time.fixedDeltaTime
+                );
+            }
+
+            return;
+        }
+
+        _rb.MovePosition(
+            _rb.position + direction.normalized * speed * Time.fixedDeltaTime
+        );
     }
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        if (canMove)
+        if (canMove && !scimitar.attacking)
         {
             Vector2 input = context.ReadValue<Vector2>();
 
@@ -148,12 +172,58 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.started && !scimitar.attacking)
+        if (context.started)
         {
             scimitar.Attack();
         }
     }
+    public void HandleAttackLock(float lockDuration)
+    {
+        // Immediately lock the player again
+        scimitar.attacking = true;
 
+        // Cancel previous timer
+        if (attackLockCoroutine != null)
+        {
+            StopCoroutine(attackLockCoroutine);
+            attackLockCoroutine = null;
+        }
+
+        // Start a completely new timer
+        attackLockCoroutine = StartCoroutine(AttackLockTimer(lockDuration));
+    }
+
+    private IEnumerator AttackLockTimer(float lockDuration)
+    {
+        LockMovement();
+
+        yield return new WaitForSeconds(lockDuration);
+
+        LockMovement();
+
+        scimitar.attacking = false;
+        attackLockCoroutine = null;
+    }
+    public void ApplyAttackBoost(Vector2 attackDirection, float multiplier = 1f)
+    {
+        accelerating = false;
+        slowingDown = false;
+        isChanging = false;
+
+        attackVelocity = attackDirection.normalized * attackBoost * multiplier;
+        attackBoostTimer = attackBoostDuration;
+    }
+    public void LockMovement()
+    {
+        direction = Vector2.zero;
+
+        accelerating = false;
+        slowingDown = false;
+        isChanging = false;
+
+        lastMagnitude = 0f;
+        speed = baseSpeed;
+    }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
         if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
@@ -198,9 +268,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void ChangeDirection(Vector2 newDirection)
     {
-        direction = newDirection;
-        float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, alpha);
+        if (!scimitar.attacking)
+        {
+            direction = newDirection;
+            float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, alpha);
+        }
     }
 
     public float GetGrapplingHookRange()
