@@ -1,4 +1,3 @@
-using Unity.GraphToolkit.Editor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,21 +5,11 @@ public class PlayerInteraction : MonoBehaviour
 {
     public StatueInteraction interaction;
 
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
-    public void Interaction(InputAction.CallbackContext context) 
+    public void OnInteraction(InputAction.CallbackContext context) 
     {
         if (context.started)
         {
-            if (interaction.inZoneS)
+            if (interaction.inZoneStatue)
             {
                 interaction.StatueInteract();
                 Time.timeScale = 0;

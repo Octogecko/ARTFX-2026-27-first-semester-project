@@ -18,8 +18,8 @@ public class GrapplingHook : MonoBehaviour
     private Vector3 target;
     private GameObject targetObject;
     private float distanceToTarget;
-    private bool dragging = false;
-    private bool approaching = false;
+    public bool dragging = false;
+    public bool approaching = false;
     private float opposite;
     private float adjacent;
     private float alpha;
@@ -70,7 +70,7 @@ public class GrapplingHook : MonoBehaviour
             reachedTarget = true;
             if (targetObject != null && targetObject.CompareTag("Enemy") && !dragging)
             {
-                DragEnemy(targetObject);
+                targetObject.GetComponent<IGrab>().Grabbed(this);
             }
         }
 
@@ -109,25 +109,19 @@ public class GrapplingHook : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Wall"))
         {
-            if (collision.gameObject == targetObject && targetObject.CompareTag("Wall"))
-            {
-                reachedTarget = true;
-                ApproachTarget(targetObject);
-            }
+            reachedTarget = true;
+            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
     }
 
     private void OnDestroy()
     {
+        player.GetComponent<PlayerMovement>().enabled = true;
         if (targetObject != null && !targetObject.CompareTag("Wall"))
         {
             targetObject.GetComponent<IEnemyMovement>().SetMovementEnabled(true);
-        }
-        else if (targetObject != null && targetObject.CompareTag("Wall"))
-        {
-            player.GetComponent<PlayerMovement>().enabled = true;
         }
     }
 
@@ -157,17 +151,5 @@ public class GrapplingHook : MonoBehaviour
     public void SetTarget(GameObject newTarget)
     {
         targetObject = newTarget;
-    }
-
-    private void DragEnemy(GameObject enemy)
-    {
-        targetObject.GetComponent<IEnemyMovement>().SetMovementEnabled(false);
-        dragging = true;
-    }
-
-    private void ApproachTarget(GameObject target)
-    {
-        player.GetComponent<PlayerMovement>().enabled = false;
-        approaching = true;
     }
 }
