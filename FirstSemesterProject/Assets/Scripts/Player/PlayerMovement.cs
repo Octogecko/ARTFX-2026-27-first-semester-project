@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private bool nowCardinal = false;
     private bool wasDiagonal = false;
     private bool returningStick = false;
+    private bool canMove = true;
     private float lastMagnitude = 0f;
 
     [Header("Time")]
@@ -28,8 +31,16 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Switches")]
 
-    [SerializeField] private GameObject grapplingHook;
     [SerializeField] private bool grapplingHookUnlocked;
+
+    [Header("Grappling Hook")]
+
+    [SerializeField] private GameObject grapplingHook;
+    [SerializeField] private GameObject crosshair;
+    [SerializeField] private float hookCooldown = 1f;
+    [SerializeField] private float hookTimeSinceUsed = 0f;
+    [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
+    [SerializeField] private int grapplingHookLevel = 1;
 
     [Header("References")]
 
@@ -39,6 +50,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
+        Cursor.visible = false; // This SHOULD move
+
         _rb = GetComponent<Rigidbody2D>();
         scimitar = transform.GetChild(0).GetComponent<Scimitar>();
         speed = baseSpeed;
@@ -78,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
                 // GetComponent<Animator>().SetBool("walking", false);
             }
         }
+
+        UpdateGrapplingHookCooldown();
     }
 
     public void FixedUpdate()
@@ -87,41 +102,47 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        Vector2 input = context.ReadValue<Vector2>();
-
-        if (context.started)
+        if (canMove)
         {
-            speed = baseSpeed;
-            // GetComponent<Animator>().SetBool("walking", true);
-        }
+            Vector2 input = context.ReadValue<Vector2>();
 
-        if (!context.canceled && input != Vector2.zero)
-        {
-            slowingDown = false;
-            accelerating = true;
-            wasDiagonal = direction.x != 0 && direction.y != 0;
-            nowCardinal = (input.x == 0) != (input.y == 0);
-            returningStick = input.magnitude < lastMagnitude - 0.01f;
-            lastMagnitude = input.magnitude;
-
-            if ((wasDiagonal && nowCardinal) || returningStick)
+            if (context.started)
             {
-                changingDirection = input;
-                changeTimer = timeBeforeDirectionChange;
-                isChanging = true;
+                speed = baseSpeed;
+                // GetComponent<Animator>().SetBool("walking", true);
+            }
+
+            if (!context.canceled && input != Vector2.zero)
+            {
+                CameraMovement.state = CameraMovement.CameraState.MOVING;
+
+                slowingDown = false;
+                accelerating = true;
+                wasDiagonal = direction.x != 0 && direction.y != 0;
+                nowCardinal = (input.x == 0) != (input.y == 0);
+                returningStick = input.magnitude < lastMagnitude - 0.01f;
+                lastMagnitude = input.magnitude;
+
+                if ((wasDiagonal && nowCardinal) || returningStick)
+                {
+                    changingDirection = input;
+                    changeTimer = timeBeforeDirectionChange;
+                    isChanging = true;
+                }
+                else
+                {
+                    isChanging = false;
+                    ChangeDirection(input);
+                }
             }
             else
             {
+                CameraMovement.state = CameraMovement.CameraState.NORMAL;
+                lastMagnitude = 0f;
                 isChanging = false;
-                ChangeDirection(input);
+                slowingDown = true;
+                accelerating = false;
             }
-        }
-        else
-        {
-            lastMagnitude = 0f;
-            isChanging = false;
-            slowingDown = true;
-            accelerating = false;
         }
     }
 
@@ -135,9 +156,16 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
-        if (context.started && grapplingHookUnlocked)
+        if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
-            Instantiate(grapplingHook, transform.position, transform.rotation);
+            hookTimeSinceUsed += Time.deltaTime;
+            GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
+            hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
+            GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
+            if (CameraMovement.state == CameraMovement.CameraState.AIMING && locked != null)
+            {
+                hook.GetComponentInChildren<GrapplingHook>().SetTarget(locked);
+            }
         }
     }
 
@@ -150,10 +178,44 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void OnAim(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            direction = Vector3.zero;
+            CameraMovement.state = CameraMovement.CameraState.AIMING;
+            crosshair.SetActive(true);
+            canMove = false;
+        }
+        else if (context.canceled)
+        {
+            CameraMovement.state = CameraMovement.CameraState.NORMAL;
+            crosshair.SetActive(false);
+            canMove = true;
+        }
+    }
+
     private void ChangeDirection(Vector2 newDirection)
     {
         direction = newDirection;
         float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, alpha);
+    }
+
+    public float GetGrapplingHookRange()
+    {
+        return range[grapplingHookLevel];
+    }
+
+    private void UpdateGrapplingHookCooldown()
+    {
+        if (hookTimeSinceUsed >= hookCooldown)
+        {
+            hookTimeSinceUsed = 0f;
+        }
+        else if (hookTimeSinceUsed != 0)
+        {
+            hookTimeSinceUsed += Time.deltaTime;
+        }
     }
 }
