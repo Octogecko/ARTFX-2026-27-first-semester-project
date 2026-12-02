@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerInteraction : MonoBehaviour
 {
     private List<GameObject>  interactableObjects = new List<GameObject>();
-    public GameObject lockedObject;
+    private GameObject lockedObject;
 
     private void Update()
     {
@@ -35,7 +35,7 @@ public class PlayerInteraction : MonoBehaviour
 
     public void OnInteraction(InputAction.CallbackContext context)
     {
-        if (context.started && lockedObject)
+        if (context.started)
         {
             lockedObject.GetComponent<IInteraction>().Interact();
         }
