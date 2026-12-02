@@ -105,7 +105,7 @@ public class Scimitar : MonoBehaviour
 
         Vector2 attackDirection = movement.SpriteDirection;
         transform.parent.transform.rotation = Quaternion.Euler(0, 0, attackDirection.y * -90 + (attackDirection.x > 0 ? 0 : 1) * 180);
-        movement.ApplyAttackBoost(attackDirection); 
+        movement.ApplyAttackBoost(attackDirection);
         Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 

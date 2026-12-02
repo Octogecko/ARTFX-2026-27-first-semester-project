@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3231518302321362475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8238980202120159437}
+  m_Layer: 0
+  m_Name: Triangle Rotator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8238980202120159437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3231518302321362475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 900088182315565601}
+  m_Father: {fileID: 6427183098148776496}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4599765795530246909
 GameObject:
   m_ObjectHideFlags: 0
@@ -115,6 +147,38 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &4669366375330367242
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6999161104874205552}
+  m_Layer: 0
+  m_Name: Scimitar Rotator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6999161104874205552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4669366375330367242}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 1, y: 0.8, z: 0}
+  m_LocalScale: {x: 1, y: 0.40000004, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5301523302415815356}
+  m_Father: {fileID: 6427183098148776496}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7841852746184950828
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,11 +205,11 @@ Transform:
   m_GameObject: {fileID: 7841852746184950828}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.70710576, w: 0.70710784}
-  m_LocalPosition: {x: 1.7, y: -0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.15, z: 0.5}
+  m_LocalPosition: {x: 2.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 0.15, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6427183098148776496}
+  m_Father: {fileID: 8238980202120159437}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!212 &2850704769180842971
 SpriteRenderer:
@@ -352,6 +416,7 @@ GameObject:
   - component: {fileID: 4305904661413308760}
   - component: {fileID: 6929902144012400160}
   - component: {fileID: 5659632016902730993}
+  - component: {fileID: 5151167160387620132}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -372,8 +437,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5301523302415815356}
-  - {fileID: 900088182315565601}
+  - {fileID: 6999161104874205552}
+  - {fileID: 8238980202120159437}
   - {fileID: 7540007132863630631}
   - {fileID: 8857915218778946425}
   m_Father: {fileID: 0}
@@ -527,6 +592,8 @@ MonoBehaviour:
   maxSpeed: 6
   acceleration: 10
   deceleration: 30
+  MouvementDirection: {x: 0, y: 0}
+  SpriteDirection: {x: 0, y: 0}
   timeBeforeDirectionChange: 0.08
   grapplingHookUnlocked: 0
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
@@ -541,9 +608,6 @@ MonoBehaviour:
   grapplingHookLevel: 1
   attackBoost: 5
   attackBoostDuration: 0.15
-  playerAnimator: {fileID: 5187577336948658551}
-  playerSprite: {fileID: 8416143759913885486}
-  playerVisuals: {fileID: 7540007132863630631}
   directionIndicator: {fileID: 7841852746184950828}
   PauseMenu: {fileID: 0}
 --- !u!114 &4305904661413308760
@@ -573,9 +637,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLife
   startingHP: 3
   maxHP: 3
+  maxPotion: 2
   GameOver: {fileID: 0}
   hearts: {fileID: 0}
   heartPrefab: {fileID: 0}
+  potions: {fileID: 0}
+  potionsPrefab: {fileID: 0}
+  isCalled: 0
 --- !u!114 &5659632016902730993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -722,6 +790,28 @@ MonoBehaviour:
   m_DefaultActionMap: Gameplay
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!95 &5151167160387620132
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8122748249362387926}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 949577475900d334fa9c6a3314028f0b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8901368573140054851
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,12 +840,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8901368573140054851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.92387956}
-  m_LocalPosition: {x: 1, y: 0.8, z: 0}
-  m_LocalScale: {x: 1, y: 0.4, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6427183098148776496}
+  m_Father: {fileID: 6999161104874205552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
 --- !u!212 &7195818030334297548
 SpriteRenderer:
@@ -897,7 +987,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5169cd36d0ab31f4fa7818e5149f115c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scimitar
-  attackRotation: {x: 0, y: 0, z: 0, w: 0}
   player: {fileID: 6427183098148776496}
   _rb: {fileID: 775112026336393157}
   animator: {fileID: 0}
