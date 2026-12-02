@@ -1352,7 +1352,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1001 &2277888533549472660
+--- !u!1001 &2094082522
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1364,17 +1364,13 @@ PrefabInstance:
       propertyPath: crosshair
       value: 
       objectReference: {fileID: 2047077116}
-    - target: {fileID: -1432871428341596050, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: grapplingHookUnlocked
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: -2.60313
       objectReference: {fileID: 0}
     - target: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 2.04
       objectReference: {fileID: 0}
     - target: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1539,7 +1535,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 2277888533549472660}
+  - {fileID: 2094082522}
   - {fileID: 2638534154047314221}
   - {fileID: 4704317083229325125}
   - {fileID: 1077086799}
