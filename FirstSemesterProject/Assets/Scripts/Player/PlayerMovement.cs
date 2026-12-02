@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Security.Cryptography.X509Certificates;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
     private Vector2 MouvementDirection;
-    private Vector2 SpriteDirection;
+    public Vector2 SpriteDirection;
     private bool accelerating = false;
     private bool slowingDown = false;
     private bool nowCardinal = false;
@@ -29,7 +30,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float timeBeforeDirectionChange = 0.08f;
     private float changeTimer;
     private bool isChanging = false;
-    private Vector2 changingDirection;
 
     [Header("Switches")]
 
@@ -66,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false; // This SHOULD move
 
         _rb = GetComponent<Rigidbody2D>();
-        scimitar = transform.GetChild(0).GetComponent<Scimitar>();
+        scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
         speed = baseSpeed;
         Debug.Log("STARTUP attacking: " + scimitar.attacking);
 
@@ -84,7 +84,6 @@ public class PlayerMovement : MonoBehaviour
 
             if (changeTimer <= 0)
             {
-                ChangeDirection(changingDirection);
                 isChanging = false;
             }
         }
@@ -154,14 +153,15 @@ public class PlayerMovement : MonoBehaviour
 
                 if ((wasDiagonal && nowCardinal) || returningStick)
                 {
-                    changingDirection = input;
                     changeTimer = timeBeforeDirectionChange;
                     isChanging = true;
-                }
+                }   
                 else
                 {
                     isChanging = false;
                     MouvementDirection = input;
+                    float alpha = Mathf.Atan2(MouvementDirection.y, MouvementDirection.x) * Mathf.Rad2Deg;
+                    directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
                 }
             }
             else
@@ -246,18 +246,29 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetInteger("MoveY", 0);
 
             playerSprite.flipX = MouvementDirection.x > 0;
-            SpriteDirection = new Vector2(0, 0);
+            
         }
         else
         {
             playerAnimator.SetInteger("MoveY", MouvementDirection.y > 0 ? 1 : -1);
-            SpriteDirection = new Vector2(0, MouvementDirection.y > 0 ? 1 : -1);
         }
+        if(playerAnimator.GetInteger("MoveY") == 0) 
+        {
+            SpriteDirection = new Vector2(playerSprite.flipX ? 1f : -1f, 0);
+        }
+        else
+        {
+            SpriteDirection = new Vector2(0, playerAnimator.GetInteger("MoveY"));
+        }
+
 
     }
     private void UpdateAimAnimation()
     {
-        float angle = transform.eulerAngles.z;
+        float angle = transform.GetChild(1).eulerAngles.z;
+        float opposite = crosshair.transform.position.y - transform.position.y;
+        float adjacent = crosshair.transform.position.x - transform.position.x;
+        angle = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
         angle = (angle + 360f) % 360f;
 
         playerAnimator.SetBool("IsMoving", false);
@@ -316,7 +327,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.started)
         {
-            changingDirection = Vector3.zero;
             MouvementDirection = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
@@ -336,15 +346,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void ChangeDirection(Vector2 newDirection)
-    {
-        if (!scimitar.attacking)
-        {
-            MouvementDirection = newDirection;
-            float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, alpha);
-        }
-    }
+
 
     public float GetGrapplingHookRange()
     {

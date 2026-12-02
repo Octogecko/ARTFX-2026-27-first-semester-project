@@ -71,11 +71,6 @@ public class AimingCrosshairMovement : MonoBehaviour
         }
 
         mousePosition = GetMousePosition();
-
-        float opposite = transform.position.y - player.transform.position.y;
-        float adjacent = transform.position.x - player.transform.position.x;
-        float alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
-        player.transform.rotation = Quaternion.Euler(0, 0, alpha);
     }
 
     private void FixedUpdate()

@@ -5,7 +5,6 @@ using UnityEngine.Rendering;
 
 public class Scimitar : MonoBehaviour
 {
-    public Quaternion attackRotation;
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
@@ -104,10 +103,9 @@ public class Scimitar : MonoBehaviour
         hasHitSomething = false;
         attackActive = true;
 
-        attackRotation = player.rotation;
-
-        Vector2 attackDirection = player.up;
-        movement.ApplyAttackBoost(attackDirection);
+        Vector2 attackDirection = movement.SpriteDirection;
+        transform.parent.transform.rotation = Quaternion.Euler(0, 0, attackDirection.y * -90 + (attackDirection.x > 0 ? 0 : 1) * 180);
+        movement.ApplyAttackBoost(attackDirection); 
         Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
