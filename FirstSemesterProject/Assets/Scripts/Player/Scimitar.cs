@@ -5,7 +5,6 @@ using UnityEngine.Rendering;
 
 public class Scimitar : MonoBehaviour
 {
-    public Quaternion attackRotation;
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
@@ -21,7 +20,7 @@ public class Scimitar : MonoBehaviour
     [SerializeField] private float missCooldown = 0.5f;
     [SerializeField] private LayerMask ignoredAttackLayers;
     [Header("Combo System")]
-    [SerializeField] private string swingAnimation = "swing";
+    [SerializeField] private string attackAnimation = "swing";
     [SerializeField] private string backSwingAnimation = "backSwing";
     [SerializeField] private float comboDuration = 1.0f;
     private Coroutine comboCoroutine;
@@ -109,18 +108,15 @@ public class Scimitar : MonoBehaviour
         hasHitSomething = false;
         attackActive = true;
 
-        attackRotation = player.rotation;
-
-        Vector2 attackDirection = player.right;
+        Vector2 attackDirection = movement.SpriteDirection;
+        transform.parent.transform.rotation = Quaternion.Euler(0, 0, attackDirection.y * -90 + (attackDirection.x > 0 ? 0 : 1) * 180);
         movement.ApplyAttackBoost(attackDirection);
         Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
+        currentAttackIsBackSwing = nextAttackIsBackSwing;
         attackCollider.enabled = true;
         spriteRenderer.enabled = true;
-
-        currentAttackIsBackSwing = nextAttackIsBackSwing;
-
         if (currentAttackIsBackSwing)
         {
             Debug.Log("Current Attack is BackSwing");
@@ -130,7 +126,7 @@ public class Scimitar : MonoBehaviour
         else
         {
             Debug.Log("Current Attack is Swing");
-            animator.Play(swingAnimation, 0, 0f);
+            animator.Play(attackAnimation, 0, 0f);
             nextAttackIsBackSwing = true;
         }
         StartCoroutine(StopAttacking());

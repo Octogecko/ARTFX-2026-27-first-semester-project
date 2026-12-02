@@ -1,29 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class StatueInteraction : MonoBehaviour
+public class StatueInteraction : MonoBehaviour, IInteraction
 {
     public Canvas canvas;
-    public bool inZoneStatue;
+    public bool inZoneStatue = false;
 
-    void Start()
+    void IInteraction.Interact()
     {
-        
+        canvas.gameObject.SetActive(true);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    public void StatueInteract()
-    {
-        if (inZoneStatue)
-        {
-            canvas.gameObject.SetActive(true);
-        }
-    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

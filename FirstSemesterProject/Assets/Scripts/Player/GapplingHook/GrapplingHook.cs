@@ -30,10 +30,16 @@ public class GrapplingHook : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         if(!targetObject) targetObject = ClosestLockableGameObject();
-        if (targetObject == null || targetObject.CompareTag("Wall"))
+
+        if (CameraMovement.state == CameraMovement.CameraState.AIMING && targetObject == null)
         {
-            target = transform.position - transform.right * range;
+            target = player.GetComponent<PlayerMovement>().crosshair.transform.position;
         }
+        else if (targetObject == null || targetObject.CompareTag("Wall"))
+        {
+            target = transform.position + (Vector3)player.GetComponent<PlayerMovement>().MouvementDirection.normalized * range;
+        }
+
         else
         {
             target = targetObject.transform.position;

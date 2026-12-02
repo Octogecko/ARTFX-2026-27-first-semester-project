@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,19 +6,26 @@ using UnityEngine.UI;
 public class PlayerLife : MonoBehaviour
 {
     [SerializeField] private int startingHP;
-    [SerializeField] private int maxHP = 3;
+    [SerializeField] private int maxHP = 2;
+    [SerializeField] private int maxPotion = 2;
 
     public Canvas GameOver;
     public GameObject hearts;
     public GameObject heartPrefab;
 
+    public GameObject potions;
+    public GameObject potionsPrefab;
+
     //List<Image> heart = new List<Image>();
     //List<List<Image>> listHearts = new List<List<Image>>();
-   
+
+    private int potionImage;
+    int potion;
+
     private int heartImage;
     int hp;
-    
 
+    public bool isCalled = false;
     void Start()
     {
         /*Debug.Log("childCount: " + hearts.transform.childCount);
@@ -45,14 +53,17 @@ public class PlayerLife : MonoBehaviour
         //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
         // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
         hp = maxHP;
-        heartImage = 2;     
+        heartImage = 2;
+
+        potion = maxPotion;
+        potionImage = 1;
     }
     
     public void GainHPMax()
     {
-        Debug.Log(hp);
+        isCalled = true;
         Debug.Log("max hp = " + maxHP);
-        while (hp <= maxHP && heartImage != 2)
+        while (hp <= maxHP && heartImage <= 2)
         {
             Heal();
             Debug.Log("WOWOWOW HEAL");
@@ -65,16 +76,34 @@ public class PlayerLife : MonoBehaviour
 
     public void Heal()
     {
+        Debug.Log("est appelé");
         if (heartImage == 2 && hp == maxHP)
             return;
         
-        heartImage += 1;
-        if (heartImage > 2)
+        if (potion > 0 || isCalled == true)
         {
-            hp += 1;
-            heartImage = 1;                
+            heartImage += 1;
+            potionImage -= 1;            
+
+            if (heartImage > 2)
+            {
+                hp += 1;
+                heartImage = 1; 
+            }
+
+            if (potionImage == 0)
+            {
+                potionImage = 1;
+                potion -= 1;
+            }
+            hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
+            potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
         }
-        hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;        
+        else
+        {
+            return;
+        }
+        isCalled = false;
     }
 
     public void Hurt()
@@ -113,6 +142,7 @@ public class PlayerLife : MonoBehaviour
         {
             Heal();
             collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
         }
     }
 
@@ -121,9 +151,34 @@ public class PlayerLife : MonoBehaviour
         return hp;
     }
 
+    public int GetPotion()
+    {
+        return potion;
+    }
+
     public int GetHeartImage()
     {
         return heartImage;
+    }
+
+    public int GetPotionImage()
+    {
+        return potionImage;
+    }
+
+    public void SetPotion(int savedPotion, int savedPotionImage)
+    {
+        potion = savedPotion;
+        potionImage = savedPotionImage;
+
+        for (int i = potions.transform.childCount - 1; i >= 0; i--)
+        {
+            if (i > potion - 1)
+            {
+                potions.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
+                continue;
+            }
+        }
     }
 
     public void SetHp(int savedHp, int savedHeartImage)
@@ -140,6 +195,7 @@ public class PlayerLife : MonoBehaviour
                 hearts.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
                 continue;
             }
+
             else
             {
                 if (heartImage < 2)
@@ -147,9 +203,7 @@ public class PlayerLife : MonoBehaviour
                     hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
                 }
                 break;
-            }
-                        
+            }                        
         }
-        // Update Images
     }
 }
