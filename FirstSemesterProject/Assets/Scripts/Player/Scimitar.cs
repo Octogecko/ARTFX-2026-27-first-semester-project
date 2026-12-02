@@ -79,6 +79,11 @@ public class Scimitar : MonoBehaviour
 
     public void Attack()
     {
+        if (comboCoroutine != null)
+        {
+            StopCoroutine(comboCoroutine);
+            comboCoroutine = null;
+        }
         if (attackActive || Time.time < nextAttackTime)
             return;
 
@@ -124,7 +129,7 @@ public class Scimitar : MonoBehaviour
         {
             Debug.Log("Current Attack is Swing");
             animator.Play(attackAnimation, 0, 0f);
-            nextAttackIsBackSwing = false;
+            nextAttackIsBackSwing = true;
         }
         StartCoroutine(StopAttacking());
     }
@@ -134,24 +139,27 @@ public class Scimitar : MonoBehaviour
 
         attackActive = false;
 
-
         Debug.Log("HasHitSomething: " + hasHitSomething);
         Debug.Log("CurrentAttackIsBackSwing: " + currentAttackIsBackSwing);
 
-        if (hasHitSomething)
+        if (hasHitSomething && !currentAttackIsBackSwing)
         {
-            if (!currentAttackIsBackSwing)
+            if (comboCoroutine != null)
             {
-                nextAttackIsBackSwing = true;
-
-                Debug.Log("Starting ResetCombo coroutine!");
-
-                comboCoroutine = StartCoroutine(ResetCombo(comboDuration));
+                StopCoroutine(comboCoroutine);
             }
+
+            comboCoroutine = StartCoroutine(ResetCombo(comboDuration));
         }
-        else
+        else if (!hasHitSomething)
         {
             nextAttackIsBackSwing = false;
+
+            if (comboCoroutine != null)
+            {
+                StopCoroutine(comboCoroutine);
+                comboCoroutine = null;
+            }
         }
 
         float cooldown = hasHitSomething ? hitCooldown : missCooldown;
