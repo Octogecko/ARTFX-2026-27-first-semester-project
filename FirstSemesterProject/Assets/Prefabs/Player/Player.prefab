@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 900088182315565601}
   - component: {fileID: 2850704769180842971}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: DirectionIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -142,7 +142,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.70710576, w: 0.70710784}
   m_LocalPosition: {x: 1.7, y: -0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.15, z: 0.5}
+  m_LocalScale: {x: 0.6, y: 0.2, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6427183098148776496}
@@ -197,7 +197,7 @@ SpriteRenderer:
   m_SortingOrder: 101
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 0.8745099, g: 0.18823531, b: 0.12941177, a: 1}
+  m_Color: {r: 0, g: 1, b: 0.9715026, a: 0.07058824}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -530,7 +530,7 @@ MonoBehaviour:
   timeBeforeDirectionChange: 0.08
   grapplingHookUnlocked: 0
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
-  crosshair: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
+  crosshair: {fileID: 0}
   range:
   - 7
   - 8
@@ -556,7 +556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  lockedObject: {fileID: 0}
 --- !u!114 &6929902144012400160
 MonoBehaviour:
   m_ObjectHideFlags: 0
