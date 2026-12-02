@@ -161,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
                 else
                 {
                     isChanging = false;
-                    ChangeDirection(input);
+                    direction = input;
                 }
             }
             else
