@@ -348,6 +348,7 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetBool("AimDown", false);
             playerAnimator.SetBool("AimUp", false);
             canMove = true;
+            MouvementDirection = Vector2.zero;
             directionIndicator.SetActive(true);
         }
     }
