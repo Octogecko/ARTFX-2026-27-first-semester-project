@@ -37,7 +37,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Grappling Hook")]
 
     [SerializeField] private GameObject grapplingHook;
-    [SerializeField] private GameObject crosshair;
+    [SerializeField] private GameObject crosshair; 
+    [SerializeField] private float hookCooldown = 1f;
+    [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
     [SerializeField] private int grapplingHookLevel = 1;
     
@@ -107,6 +109,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         UpdateAnimation();
+        UpdateGrapplingHookCooldown();
     }
 
     private void FixedUpdate()
@@ -289,8 +292,9 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
-        if (context.started && grapplingHookUnlocked)
+        if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
+            hookTimeSinceUsed += Time.deltaTime;
             GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
             hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
             GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
@@ -337,7 +341,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ChangeDirection(Vector2 newDirection)
     {
-        if (!scimitar.attacking)
+        if (enabled && !scimitar.attacking)
         {
             direction = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
@@ -348,5 +352,17 @@ public class PlayerMovement : MonoBehaviour
     public float GetGrapplingHookRange()
     {
         return range[grapplingHookLevel];
+    }
+
+    private void UpdateGrapplingHookCooldown()
+    {
+        if (hookTimeSinceUsed >= hookCooldown)
+        {
+            hookTimeSinceUsed = 0f;
+        }
+        else if (hookTimeSinceUsed != 0)
+        {
+            hookTimeSinceUsed += Time.deltaTime;
+        }
     }
 }
