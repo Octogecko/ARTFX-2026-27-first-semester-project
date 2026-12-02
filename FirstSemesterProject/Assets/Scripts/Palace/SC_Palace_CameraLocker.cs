@@ -23,7 +23,7 @@ public class SC_Palace_CameraLocker : MonoBehaviour
         }
         else if (PlayerPos.y <= BasePos.y + Down && PlayerPos.y < BasePos.y - MinDown)
         {
-            transform.position = new Vector3(transform.position.x, transform.position.y + Down - MinDown, transform.position.z);
+            transform.position = new Vector3(transform.position.x, transform.position.y - Down + MinDown, transform.position.z);
         }
 
         if (PlayerPos.x >= BasePos.x + Right && PlayerPos.y > BasePos.x + MinRight)
@@ -32,7 +32,7 @@ public class SC_Palace_CameraLocker : MonoBehaviour
         }
         else if (PlayerPos.x <= BasePos.x + Left && PlayerPos.y < BasePos.x - MinLeft)
         {
-            transform.position = new Vector3(transform.position.x + Left - MinLeft, transform.position.y, transform.position.z);
+            transform.position = new Vector3(transform.position.x - Left + MinLeft, transform.position.y, transform.position.z);
         }
 
     }
@@ -56,15 +56,15 @@ public class SC_Palace_CameraLocker : MonoBehaviour
                     transform.position = new Vector3(transform.position.x, BasePos.y, transform.position.z);
                 }
 
-                if (Left != 0 && PlayerPos.x >= BasePos.x + Left && PlayerPos.x < BasePos.x - MinLeft)
-                {
-                    transform.position = new Vector3(PlayerPos.x + MinLeft, transform.position.y, transform.position.z);
-                }
-                else if (Right != 0 && PlayerPos.x <= BasePos.x + Right && PlayerPos.x > BasePos.x + MinRight)
+                if (Right != 0 && PlayerPos.x <= BasePos.x + Right && PlayerPos.x > BasePos.x + MinRight)
                 {
                     transform.position = new Vector3(PlayerPos.x - MinRight, transform.position.y, transform.position.z);
                 }
-                
+                else if (Left != 0 && PlayerPos.x >= BasePos.x - Left && PlayerPos.x < BasePos.x - MinLeft)
+                {
+                    transform.position = new Vector3(PlayerPos.x + MinLeft, transform.position.y, transform.position.z);
+                }
+
                 yield return new WaitForEndOfFrame();
             }
             transform.position = BasePos;
