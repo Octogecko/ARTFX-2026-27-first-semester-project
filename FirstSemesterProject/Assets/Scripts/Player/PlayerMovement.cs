@@ -337,7 +337,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ChangeDirection(Vector2 newDirection)
     {
-        if (!scimitar.attacking)
+        if (enabled && !scimitar.attacking)
         {
             direction = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
