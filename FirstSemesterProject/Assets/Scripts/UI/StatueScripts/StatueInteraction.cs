@@ -1,19 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class StatueInteraction : MonoBehaviour
+public class StatueInteraction : MonoBehaviour, IInteraction
 {
     public Canvas canvas;
     public bool inZoneStatue = false;
 
-    public void StatueInteract()
+    void IInteraction.Interact()
     {
-        if (inZoneStatue)
-        {
-            Debug.Log("You interacted with the fountain");
-            canvas.gameObject.SetActive(true);
-        }
+        canvas.gameObject.SetActive(true);
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

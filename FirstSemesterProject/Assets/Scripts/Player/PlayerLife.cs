@@ -63,7 +63,7 @@ public class PlayerLife : MonoBehaviour
     {
         isCalled = true;
         Debug.Log("max hp = " + maxHP);
-        while (hp <= maxHP && heartImage != 2)
+        while (hp <= maxHP && heartImage <= 2)
         {
             Heal();
             Debug.Log("WOWOWOW HEAL");
