@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Grappling Hook")]
 
     [SerializeField] private GameObject grapplingHook;
-    [SerializeField] private GameObject crosshair;
+    public GameObject crosshair;
     [SerializeField] private float hookCooldown = 1f;
     [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float attackBoost = 5f;
     [SerializeField] private float attackBoostDuration = 0.15f;
 
-    private Vector2 animationDirection;
+
     private Vector2 attackVelocity;
     private float attackBoostTimer;
 
@@ -127,8 +127,11 @@ public class PlayerMovement : MonoBehaviour
 
             return;
         }
-
-        _rb.MovePosition(_rb.position + MouvementDirection.normalized * speed * Time.fixedDeltaTime);
+        if (canMove)
+        {
+            _rb.MovePosition(_rb.position + MouvementDirection.normalized * speed * Time.fixedDeltaTime);
+        }
+        
     }
 
     public void OnMovement(InputAction.CallbackContext context)
@@ -334,7 +337,7 @@ public class PlayerMovement : MonoBehaviour
             crosshair.SetActive(true);
             canMove = false;
             directionIndicator.SetActive(false);
-            MouvementDirection = Vector3.zero;
+            
         }
         else if (context.canceled)
         {

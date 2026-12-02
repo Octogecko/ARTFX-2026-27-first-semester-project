@@ -68,6 +68,7 @@ public class AimingCrosshairMovement : MonoBehaviour
                 }
             }
             lockedObject = closestObject;
+
         }
 
         mousePosition = GetMousePosition();
