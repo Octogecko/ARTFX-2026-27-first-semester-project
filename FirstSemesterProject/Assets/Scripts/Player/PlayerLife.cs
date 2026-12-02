@@ -63,10 +63,23 @@ public class PlayerLife : MonoBehaviour
     {
         isCalled = true;
         Debug.Log("max hp = " + maxHP);
-        while (hp <= maxHP && heartImage <= 2)
+        /*while (hp <= maxHP && heartImage <= 2)
         {
             Heal();
             Debug.Log("WOWOWOW HEAL");
+        }*/
+        for (int i = hp - 1; hp <= maxHP; i++)
+        {
+            Debug.Log("i = " +  i);
+            if (heartImage != 2)
+            {
+               HealGainHPMax();
+            }
+            else
+            {
+                return;
+            }
+            break;
         }
         GameObject newHeart = Instantiate(heartPrefab);
         newHeart.transform.SetParent(hearts.transform);
@@ -74,13 +87,30 @@ public class PlayerLife : MonoBehaviour
         hp = maxHP;
     }
 
+    public void HealGainHPMax()
+    {
+        if (heartImage == 2 && hp == maxHP)
+            return;
+
+        heartImage += 1;
+        potionImage -= 1;
+
+        if (heartImage > 2)
+        {
+            hp += 1;
+            heartImage = 1;
+        }
+
+        hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
+        isCalled = false;
+    }
+
     public void Heal()
     {
-        Debug.Log("est appelé");
         if (heartImage == 2 && hp == maxHP)
             return;
         
-        if (potion > 0 || isCalled == true)
+        if (potion > 0)
         {
             heartImage += 1;
             potionImage -= 1;            
@@ -103,12 +133,11 @@ public class PlayerLife : MonoBehaviour
         {
             return;
         }
-        isCalled = false;
     }
 
     public void Hurt()
     {
-        Debug.Log("TEST " + heartImage);
+        //Debug.Log("TEST " + heartImage);
         hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = false;
         heartImage -= 1;
         if (heartImage == 0)
@@ -132,7 +161,7 @@ public class PlayerLife : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             Hurt();
-            Debug.Log(hp);
+            //Debug.Log(hp);
         }
     }
 
@@ -183,7 +212,7 @@ public class PlayerLife : MonoBehaviour
 
     public void SetHp(int savedHp, int savedHeartImage)
     {
-        Debug.Log(savedHeartImage);
+        //Debug.Log(savedHeartImage);
         hp = savedHp;
         heartImage = savedHeartImage;
 
