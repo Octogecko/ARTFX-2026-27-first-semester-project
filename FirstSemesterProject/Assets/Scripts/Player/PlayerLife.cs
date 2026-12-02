@@ -24,8 +24,8 @@ public class PlayerLife : MonoBehaviour
 
     private int heartImage;
     int hp;
-    
 
+    public bool isCalled = false;
     void Start()
     {
         /*Debug.Log("childCount: " + hearts.transform.childCount);
@@ -61,6 +61,7 @@ public class PlayerLife : MonoBehaviour
     
     public void GainHPMax()
     {
+        isCalled = true;
         Debug.Log("max hp = " + maxHP);
         while (hp <= maxHP && heartImage != 2)
         {
@@ -73,38 +74,27 @@ public class PlayerLife : MonoBehaviour
         hp = maxHP;
     }
 
-    public void GainPotionMax()
-    {
-        while (potion <= maxPotion && potionImage != 1)
-        {
-            potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = true;
-        }
-        GameObject newPotion = Instantiate(potionsPrefab);
-        newPotion.transform.SetParent(potions.transform);
-        maxPotion += 1;
-        potion = maxPotion;
-    }
-
     public void Heal()
     {
+        Debug.Log("est appelé");
         if (heartImage == 2 && hp == maxHP)
             return;
         
-        if (potion > 0)
+        if (potion > 0 || isCalled == true)
         {
             heartImage += 1;
-            potionImage -= 1;
+            potionImage -= 1;            
+
+            if (heartImage > 2)
+            {
+                hp += 1;
+                heartImage = 1; 
+            }
 
             if (potionImage == 0)
             {
                 potionImage = 1;
                 potion -= 1;
-            }
-
-            if (heartImage > 2)
-            {
-                hp += 1;
-                heartImage = 1;
             }
             hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
             potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
@@ -113,6 +103,7 @@ public class PlayerLife : MonoBehaviour
         {
             return;
         }
+        isCalled = false;
     }
 
     public void Hurt()

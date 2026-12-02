@@ -1417,6 +1417,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
+--- !u!1 &1234445406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
+  m_PrefabInstance: {fileID: 1234445405}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1451643407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1746,6 +1751,7 @@ GameObject:
   - component: {fileID: 1607008353}
   - component: {fileID: 1607008357}
   - component: {fileID: 1607008358}
+  - component: {fileID: 1607008359}
   m_Layer: 5
   m_Name: FountainInterface
   m_TagString: Untagged
@@ -1866,6 +1872,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveStatueBouttonScript
   button: {fileID: 433528055}
+--- !u!114 &1607008359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607008352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b59c03f06e29044887edf81bb302264, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  playerLife: {fileID: 2130978862}
 --- !u!1 &1637804710
 GameObject:
   m_ObjectHideFlags: 0
@@ -2413,6 +2432,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CameraSystem
       objectReference: {fileID: 0}
+    - target: {fileID: 1064971641693396913, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
+      propertyPath: crosshair
+      value: 
+      objectReference: {fileID: 1234445406}
     - target: {fileID: 1949304429272586014, guid: 247140c028ee3c34299f47b24a59897d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.39058
@@ -3307,7 +3330,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2069937282}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1607008359}
+        m_TargetAssemblyTypeName: ApricotButtonScript, Assembly-CSharp
+        m_MethodName: ApricotButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2069937282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3454,6 +3489,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
   m_PrefabInstance: {fileID: 1769957417}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2130978862 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
+  m_PrefabInstance: {fileID: 1769957417}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 902cc2a72f0f89c44a04490dcd397d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLife
 --- !u!1001 &239499443067978959
 PrefabInstance:
   m_ObjectHideFlags: 0
