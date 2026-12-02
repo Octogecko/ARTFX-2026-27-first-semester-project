@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
-    private Vector2 MouvementDirection;
+    public Vector2 MouvementDirection;
     public Vector2 SpriteDirection;
     private bool accelerating = false;
     private bool slowingDown = false;
@@ -327,11 +327,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.started)
         {
-            MouvementDirection = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
             canMove = false;
             directionIndicator.SetActive(false);
+            MouvementDirection = Vector3.zero;
         }
         else if (context.canceled)
         {

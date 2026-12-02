@@ -32,7 +32,7 @@ public class GrapplingHook : MonoBehaviour
         if(!targetObject) targetObject = ClosestLockableGameObject();
         if (targetObject == null || targetObject.CompareTag("Wall"))
         {
-            target = transform.position + new Vector3(player.GetComponent<PlayerMovement>().SpriteDirection.x, player.GetComponent<PlayerMovement>().SpriteDirection.y, 0) * range;
+            target = transform.position + (Vector3) player.GetComponent<PlayerMovement>().MouvementDirection.normalized * range;
         }
         else
         {

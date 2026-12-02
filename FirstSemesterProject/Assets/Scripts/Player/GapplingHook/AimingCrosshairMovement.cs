@@ -26,7 +26,7 @@ public class AimingCrosshairMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        transform.position = player.transform.position + player.transform.right * grapplingHookRange;
+        transform.position = player.transform.position + (Vector3)player.GetComponent<PlayerMovement>().MouvementDirection.normalized * grapplingHookRange;
         FollowCrosshair();
     }
 
@@ -71,6 +71,7 @@ public class AimingCrosshairMovement : MonoBehaviour
         }
 
         mousePosition = GetMousePosition();
+
     }
 
     private void FixedUpdate()
