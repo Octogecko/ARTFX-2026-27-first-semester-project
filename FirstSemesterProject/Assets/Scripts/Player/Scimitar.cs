@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Scimitar : MonoBehaviour
 {
@@ -8,7 +9,10 @@ public class Scimitar : MonoBehaviour
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
-    private Animator animator;
+    [SerializeField] private Animator animator;
+    [Header("Scimitar References")]
+    [SerializeField] private Collider2D attackCollider;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Attack Settings")]
     [SerializeField] private float attackDuration = 0.6f;
@@ -19,22 +23,37 @@ public class Scimitar : MonoBehaviour
     [Header("Combo System")]
     [SerializeField] private string attackAnimation = "swing";
     [SerializeField] private string backSwingAnimation = "backSwing";
-
-    private bool nextAttackIsBackSwing = false;
+    [SerializeField] private float comboDuration = 1.0f;
+    private Coroutine comboCoroutine;
+    public bool nextAttackIsBackSwing = false;
     private bool currentAttackIsBackSwing = false;
     
     private float nextAttackTime = 0f;
     private bool hasHitSomething = false;
-    public bool attacking = false;
-    public bool attackActive = false;
+    private bool _attacking = false;
 
+    public bool attacking
+    {
+        get => _attacking;
+        set
+        {
+            Debug.Log($"ATTACKING CHANGED TO {value}\n{Environment.StackTrace}");
+            _attacking = value;
+        }
+    }
+    public bool attackActive = false;
+    private void Start()
+    {
+        attackCollider.enabled = false;
+        spriteRenderer.enabled = false;
+    }
     private void Awake()
     {
         animator = GetComponent<Animator>();
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!attacking) return;
+        if (!attackActive) return;
 
         // Ignore player's own colliders
         if (other.transform.root == player.root) return;
@@ -48,7 +67,7 @@ public class Scimitar : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!attacking) return;
+        if (!attackActive) return;
 
         if (other.transform.root == player.root) return;
 
@@ -82,20 +101,19 @@ public class Scimitar : MonoBehaviour
             Debug.LogError("PlayerMovement component not found!", this);
             return;
         }
-
         hasHitSomething = false;
         attackActive = true;
-        attacking = true;
 
         attackRotation = player.rotation;
 
         Vector2 attackDirection = player.right;
-
         movement.ApplyAttackBoost(attackDirection);
+        Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
         currentAttackIsBackSwing = nextAttackIsBackSwing;
-        gameObject.SetActive(true);
+        attackCollider.enabled = true;
+        spriteRenderer.enabled = true;
         if (currentAttackIsBackSwing)
         {
             Debug.Log("Current Attack is BackSwing");
@@ -104,38 +122,52 @@ public class Scimitar : MonoBehaviour
         }
         else
         {
-            Debug.Log("Current Attack is BackSwing");
+            Debug.Log("Current Attack is Swing");
             animator.Play(attackAnimation, 0, 0f);
+            nextAttackIsBackSwing = false;
         }
-
-
         StartCoroutine(StopAttacking());
     }
-
     private IEnumerator StopAttacking()
     {
         yield return new WaitForSeconds(attackDuration);
 
         attackActive = false;
 
+
+        Debug.Log("HasHitSomething: " + hasHitSomething);
+        Debug.Log("CurrentAttackIsBackSwing: " + currentAttackIsBackSwing);
+
         if (hasHitSomething)
         {
-            // Only a successful normal attack enables BackSwing
             if (!currentAttackIsBackSwing)
             {
                 nextAttackIsBackSwing = true;
+
+                Debug.Log("Starting ResetCombo coroutine!");
+
+                comboCoroutine = StartCoroutine(ResetCombo(comboDuration));
             }
         }
         else
         {
-            // A missed attack resets the combo
             nextAttackIsBackSwing = false;
         }
 
         float cooldown = hasHitSomething ? hitCooldown : missCooldown;
-
         nextAttackTime = Time.time + cooldown;
 
-        gameObject.SetActive(false);
+        attackCollider.enabled = false;
+        spriteRenderer.enabled = false;
+    }
+    private IEnumerator ResetCombo(float comboDuration)
+    {
+        Debug.Log("ResetCombo STARTED!");
+        yield return new WaitForSeconds(comboDuration);
+
+        nextAttackIsBackSwing = false;
+        comboCoroutine = null;
+
+        Debug.Log("Combo expired!");
     }
 }
