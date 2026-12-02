@@ -117,13 +117,15 @@ public class Scimitar : MonoBehaviour
         if (currentAttackIsBackSwing)
         {
             Debug.Log("Current Attack is BackSwing");
-            animator.Play(backSwingAnimation, 0, 0f);
+            animator.SetBool("BackSwing", true);
+            animator.SetBool("Swing", false);
             nextAttackIsBackSwing = false;
         }
         else
         {
             Debug.Log("Current Attack is Swing");
             animator.Play(attackAnimation, 0, 0f);
+            animator.SetBool("Swing", true);
             nextAttackIsBackSwing = false;
         }
         StartCoroutine(StopAttacking());
