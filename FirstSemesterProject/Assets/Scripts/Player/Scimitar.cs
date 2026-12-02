@@ -106,7 +106,7 @@ public class Scimitar : MonoBehaviour
 
         attackRotation = player.rotation;
 
-        Vector2 attackDirection = player.right;
+        Vector2 attackDirection = player.up;
         movement.ApplyAttackBoost(attackDirection);
         Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);

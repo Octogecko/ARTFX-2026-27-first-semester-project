@@ -14,7 +14,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
-    private Vector2 direction;
+    private Vector2 MouvementDirection;
+    private Vector2 SpriteDirection;
     private bool accelerating = false;
     private bool slowingDown = false;
     private bool nowCardinal = false;
@@ -50,9 +51,8 @@ public class PlayerMovement : MonoBehaviour
     private float attackBoostTimer;
 
     [Header("Animation")]
-    [SerializeField] private Animator playerAnimator;
-    [SerializeField] private SpriteRenderer playerSprite;
-    [SerializeField] private Transform playerVisuals;
+    private Animator playerAnimator;
+    private SpriteRenderer playerSprite;
 
     [Header("References")]
     [SerializeField] private GameObject directionIndicator;
@@ -69,6 +69,10 @@ public class PlayerMovement : MonoBehaviour
         scimitar = transform.GetChild(0).GetComponent<Scimitar>();
         speed = baseSpeed;
         Debug.Log("STARTUP attacking: " + scimitar.attacking);
+
+
+        playerAnimator = GetComponent<Animator>();
+        playerSprite = GetComponent<SpriteRenderer>();
     }
 
 
@@ -100,10 +104,10 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                direction = Vector2.zero;
+                MouvementDirection = Vector2.zero;
                 speed = baseSpeed;
                 slowingDown = false;
-                // GetComponent<Animator>().SetBool("walking", false);
+                
             }
         }
         UpdateAnimation();
@@ -123,11 +127,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        _rb.MovePosition(_rb.position + direction.normalized * speed * Time.fixedDeltaTime);
-    }
-    private void LateUpdate()
-    {
-        playerVisuals.rotation = Quaternion.identity;
+        _rb.MovePosition(_rb.position + MouvementDirection.normalized * speed * Time.fixedDeltaTime);
     }
 
     public void OnMovement(InputAction.CallbackContext context)
@@ -139,7 +139,6 @@ public class PlayerMovement : MonoBehaviour
             if (context.started)
             {
                 speed = baseSpeed;
-                // GetComponent<Animator>().SetBool("walking", true);
             }
 
             if (!context.canceled && input != Vector2.zero)
@@ -148,7 +147,7 @@ public class PlayerMovement : MonoBehaviour
 
                 slowingDown = false;
                 accelerating = true;
-                wasDiagonal = direction.x != 0 && direction.y != 0;
+                wasDiagonal = MouvementDirection.x != 0 && MouvementDirection.y != 0;
                 nowCardinal = (input.x == 0) != (input.y == 0);
                 returningStick = input.magnitude < lastMagnitude - 0.01f;
                 lastMagnitude = input.magnitude;
@@ -162,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
                 else
                 {
                     isChanging = false;
-                    direction = input;
+                    MouvementDirection = input;
                 }
             }
             else
@@ -216,7 +215,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void LockMovement()
     {
-        direction = Vector2.zero;
+        MouvementDirection = Vector2.zero;
 
         accelerating = false;
         slowingDown = false;
@@ -232,26 +231,29 @@ public class PlayerMovement : MonoBehaviour
             UpdateAimAnimation();
             return;
         }
-        if (direction == Vector2.zero)
+        if (MouvementDirection == Vector2.zero)
         {
             playerAnimator.SetBool("IsMoving", false);
             directionIndicator.SetActive(false);
             return;
         }
 
-        playerAnimator.SetBool("IsMoving", true);
+        GetComponent<Animator>().SetBool("IsMoving", true);
         directionIndicator.SetActive(true);
 
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+        if (Mathf.Abs(MouvementDirection.x) > Mathf.Abs(MouvementDirection.y))
         {
             playerAnimator.SetInteger("MoveY", 0);
 
-            playerSprite.flipX = direction.x > 0;
+            playerSprite.flipX = MouvementDirection.x > 0;
+            SpriteDirection = new Vector2(0, 0);
         }
         else
         {
-            playerAnimator.SetInteger("MoveY", direction.y > 0 ? 1 : -1);
+            playerAnimator.SetInteger("MoveY", MouvementDirection.y > 0 ? 1 : -1);
+            SpriteDirection = new Vector2(0, MouvementDirection.y > 0 ? 1 : -1);
         }
+
     }
     private void UpdateAimAnimation()
     {
@@ -315,7 +317,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             changingDirection = Vector3.zero;
-            direction = Vector3.zero;
+            MouvementDirection = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
             canMove = false;
@@ -338,7 +340,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!scimitar.attacking)
         {
-            direction = newDirection;
+            MouvementDirection = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, alpha);
         }
