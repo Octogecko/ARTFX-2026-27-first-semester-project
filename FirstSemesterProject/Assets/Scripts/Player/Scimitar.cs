@@ -21,7 +21,7 @@ public class Scimitar : MonoBehaviour
     [SerializeField] private float missCooldown = 0.5f;
     [SerializeField] private LayerMask ignoredAttackLayers;
     [Header("Combo System")]
-    [SerializeField] private string attackAnimation = "swing";
+    [SerializeField] private string swingAnimation = "swing";
     [SerializeField] private string backSwingAnimation = "backSwing";
     [SerializeField] private float comboDuration = 1.0f;
     private Coroutine comboCoroutine;
@@ -79,6 +79,11 @@ public class Scimitar : MonoBehaviour
 
     public void Attack()
     {
+        if (comboCoroutine != null)
+        {
+            StopCoroutine(comboCoroutine);
+            comboCoroutine = null;
+        }
         if (attackActive || Time.time < nextAttackTime)
             return;
 
@@ -111,22 +116,22 @@ public class Scimitar : MonoBehaviour
         Debug.Log("Attack boost applied in " + attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
-        currentAttackIsBackSwing = nextAttackIsBackSwing;
         attackCollider.enabled = true;
         spriteRenderer.enabled = true;
+
+        currentAttackIsBackSwing = nextAttackIsBackSwing;
+
         if (currentAttackIsBackSwing)
         {
             Debug.Log("Current Attack is BackSwing");
-            animator.SetBool("BackSwing", true);
-            animator.SetBool("Swing", false);
+            animator.Play(backSwingAnimation, 0, 0f);
             nextAttackIsBackSwing = false;
         }
         else
         {
             Debug.Log("Current Attack is Swing");
-            animator.Play(attackAnimation, 0, 0f);
-            animator.SetBool("Swing", true);
-            nextAttackIsBackSwing = false;
+            animator.Play(swingAnimation, 0, 0f);
+            nextAttackIsBackSwing = true;
         }
         StartCoroutine(StopAttacking());
     }
@@ -136,24 +141,27 @@ public class Scimitar : MonoBehaviour
 
         attackActive = false;
 
-
         Debug.Log("HasHitSomething: " + hasHitSomething);
         Debug.Log("CurrentAttackIsBackSwing: " + currentAttackIsBackSwing);
 
-        if (hasHitSomething)
+        if (hasHitSomething && !currentAttackIsBackSwing)
         {
-            if (!currentAttackIsBackSwing)
+            if (comboCoroutine != null)
             {
-                nextAttackIsBackSwing = true;
-
-                Debug.Log("Starting ResetCombo coroutine!");
-
-                comboCoroutine = StartCoroutine(ResetCombo(comboDuration));
+                StopCoroutine(comboCoroutine);
             }
+
+            comboCoroutine = StartCoroutine(ResetCombo(comboDuration));
         }
-        else
+        else if (!hasHitSomething)
         {
             nextAttackIsBackSwing = false;
+
+            if (comboCoroutine != null)
+            {
+                StopCoroutine(comboCoroutine);
+                comboCoroutine = null;
+            }
         }
 
         float cooldown = hasHitSomething ? hitCooldown : missCooldown;
