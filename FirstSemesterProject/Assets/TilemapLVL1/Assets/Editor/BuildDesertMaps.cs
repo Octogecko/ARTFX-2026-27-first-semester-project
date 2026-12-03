@@ -1,4 +1,5 @@
 // Placer ce fichier dans Assets/Editor/ puis menu : Tools > Desert > Build maps prefab
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -10,7 +11,15 @@ public class BuildDesertMaps : EditorWindow
     public Sprite canyonSprite; // Desertlvl_CanyonTop_Night01
     public Sprite linkSprite;      // Desertlvl_CanyonSide_Night02
     public Sprite groundSprite;    // Desertlvl_CanyonFloor_Night04 tel quel (540x540 = 3x3 cases)
+    // Variantes supplementaires (optionnelles) pour chaque categorie
+    public List<Sprite> wallExtra = new List<Sprite>();
+    public List<Sprite> canyonExtra = new List<Sprite>();
+    public List<Sprite> linkExtra = new List<Sprite>();
+    public List<Sprite> groundExtra = new List<Sprite>();
     public string outputFolder = "Assets/MapTiles";
+    public int seed = 12345;
+    public bool randomSeed = false;
+    System.Random rng;
 
     struct M { public string g, n; public float x, y, w, h; public M(string g, string n, float x, float y, float w, float h) { this.g = g; this.n = n; this.x = x; this.y = y; this.w = w; this.h = h; } }
     const float CELL = 1.8f;
@@ -18,17 +27,41 @@ public class BuildDesertMaps : EditorWindow
     [MenuItem("Tools/Desert/Build maps prefab")]
     static void Open() { GetWindow<BuildDesertMaps>("Desert maps"); }
 
+    Vector2 scroll;
+
+    static void DrawCategory(string label, ref Sprite main, List<Sprite> extras)
+    {
+        main = (Sprite)EditorGUILayout.ObjectField(label, main, typeof(Sprite), false);
+        EditorGUI.indentLevel++;
+        for (int i = 0; i < extras.Count; i++)
+        {
+            EditorGUILayout.BeginHorizontal();
+            extras[i] = (Sprite)EditorGUILayout.ObjectField("Variante " + (i + 1), extras[i], typeof(Sprite), false);
+            if (GUILayout.Button("-", GUILayout.Width(24))) { extras.RemoveAt(i); i--; }
+            EditorGUILayout.EndHorizontal();
+        }
+        if (GUILayout.Button("+ Ajouter une variante (" + label + ")")) extras.Add(null);
+        EditorGUI.indentLevel--;
+        EditorGUILayout.Space();
+    }
+
     void OnGUI()
     {
-        wallSprite = (Sprite)EditorGUILayout.ObjectField("Wall", wallSprite, typeof(Sprite), false);
-        canyonSprite = (Sprite)EditorGUILayout.ObjectField("Canyon (above Link)", canyonSprite, typeof(Sprite), false);
-        linkSprite = (Sprite)EditorGUILayout.ObjectField("Link (CanyonSide)", linkSprite, typeof(Sprite), false);
-        groundSprite = (Sprite)EditorGUILayout.ObjectField("Ground (CanyonFloor)", groundSprite, typeof(Sprite), false);
+        scroll = EditorGUILayout.BeginScrollView(scroll);
+        DrawCategory("Wall", ref wallSprite, wallExtra);
+        DrawCategory("Canyon (above Link)", ref canyonSprite, canyonExtra);
+        DrawCategory("Link (CanyonSide)", ref linkSprite, linkExtra);
+        DrawCategory("Ground (CanyonFloor)", ref groundSprite, groundExtra);
         outputFolder = EditorGUILayout.TextField("Output folder", outputFolder);
-        EditorGUILayout.HelpBox("Ground : mettez le sprite tel quel, sans le decouper. S'il fait 540x540 (3x3 cases), il est pose une fois par bloc de 3x3 cases.", MessageType.Info);
+        randomSeed = EditorGUILayout.Toggle("Seed aleatoire a chaque build", randomSeed);
+        GUI.enabled = !randomSeed;
+        seed = EditorGUILayout.IntField("Seed", seed);
+        GUI.enabled = true;
+        EditorGUILayout.HelpBox("Pour chaque categorie, un sprite est tire au hasard parmi le principal + ses variantes. Les variantes vides sont ignorees. Ground : mettez le sprite tel quel, sans le decouper. S'il fait 540x540 (3x3 cases), il est pose une fois par bloc de 3x3 cases ; les variantes doivent avoir la meme taille.", MessageType.Info);
         GUI.enabled = wallSprite != null && canyonSprite != null && linkSprite != null && groundSprite != null;
         if (GUILayout.Button("Build prefab")) Build();
         GUI.enabled = true;
+        EditorGUILayout.EndScrollView();
     }
 
     static void EnsureFolder(string path)
@@ -48,13 +81,30 @@ public class BuildDesertMaps : EditorWindow
         return t;
     }
 
+    // Cree un asset Tile pour le sprite principal (nom de base) et pour chaque variante (nom_1, nom_2...)
+    List<Tile> MakeTiles(string baseName, Sprite main, List<Sprite> extras, Tile.ColliderType ct)
+    {
+        var list = new List<Tile> { MakeTile(baseName, main, ct) };
+        int k = 1;
+        foreach (var e in extras)
+        {
+            if (e == null) continue;
+            list.Add(MakeTile(baseName + "_" + k, e, ct));
+            k++;
+        }
+        return list;
+    }
+
+    TileBase Pick(List<Tile> list) { return list[list.Count == 1 ? 0 : rng.Next(list.Count)]; }
+
     void Build()
     {
         EnsureFolder(outputFolder + "/Tiles"); EnsureFolder(outputFolder + "/Prefabs");
-        var wallT = MakeTile("Wall", wallSprite, Tile.ColliderType.Grid);
-        var canyonT = MakeTile("Canyon", canyonSprite, Tile.ColliderType.Grid);
-        var linkT = MakeTile("Link", linkSprite, Tile.ColliderType.Grid);
-        var groundT = MakeTile("Ground", groundSprite, Tile.ColliderType.None);
+        rng = new System.Random(randomSeed ? System.Environment.TickCount : seed);
+        var wallT = MakeTiles("Wall", wallSprite, wallExtra, Tile.ColliderType.Grid);
+        var canyonT = MakeTiles("Canyon", canyonSprite, canyonExtra, Tile.ColliderType.Grid);
+        var linkT = MakeTiles("Link", linkSprite, linkExtra, Tile.ColliderType.Grid);
+        var groundT = MakeTiles("Ground", groundSprite, groundExtra, Tile.ColliderType.None);
         int n = Mathf.Max(1, Mathf.RoundToInt(groundSprite.bounds.size.x / CELL)); // 3 pour 540 px, 1 pour 180 px
         int off = n / 2;
 
@@ -80,7 +130,7 @@ public class BuildDesertMaps : EditorWindow
                 if (isWall)
                 {
                     bool below = r < H - 1 && MAP[r + 1][c] == '1';
-                    walls.SetTile(pos, below ? (TileBase)linkT : wallT);
+                    walls.SetTile(pos, below ? Pick(linkT) : Pick(wallT));
                 }
             }
         }
@@ -99,7 +149,7 @@ public class BuildDesertMaps : EditorWindow
                 {
                     int y = H - 1 - r;
                     Vector3Int abovePos = new Vector3Int(c, y + 1, 0);
-                    walls.SetTile(abovePos, canyonT);
+                    walls.SetTile(abovePos, Pick(canyonT));
                 }
             }
         }
@@ -115,7 +165,7 @@ public class BuildDesertMaps : EditorWindow
                         int rr = H - 1 - (y + dy), cc = c + dx;
                         if (rr >= 0 && rr < H && cc >= 0 && cc < W && MAP[rr][cc] != '0') any = true;
                     }
-                if (any) ground.SetTile(new Vector3Int(c, y, 0), groundT);
+                if (any) ground.SetTile(new Vector3Int(c, y, 0), Pick(groundT));
             }
         var groups = new System.Collections.Generic.Dictionary<string, Transform>();
         foreach (var m in MARKERS)
