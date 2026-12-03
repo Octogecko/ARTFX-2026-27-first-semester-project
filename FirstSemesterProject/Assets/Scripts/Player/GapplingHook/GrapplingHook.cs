@@ -4,7 +4,7 @@ using UnityEngine;
 public class GrapplingHook : MonoBehaviour
 {
     public float range;
-    [SerializeField] float expandSpeed;
+    public float expandSpeed;
     [SerializeField] float xOffset;
     [SerializeField] float boxHeight = 2;
     [SerializeField] float endingEnemyDistance = 1f;
