@@ -958,11 +958,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
---- !u!1 &882796061 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7841852746184950828, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-  m_PrefabInstance: {fileID: 2277888533549472660}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &897925862
 GameObject:
   m_ObjectHideFlags: 0
@@ -2831,42 +2826,6 @@ PrefabInstance:
       propertyPath: crosshair
       value: 
       objectReference: {fileID: 2047077116}
-    - target: {fileID: -1432871428341596050, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: directionIndicator
-      value: 
-      objectReference: {fileID: 882796061}
-    - target: {fileID: -1432871428341596050, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: grapplingHookUnlocked
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 775112026336393157, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 900088182315565601, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443650893332169986, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2850704769180842971, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Color.a
-      value: 0.105882354
-      objectReference: {fileID: 0}
-    - target: {fileID: 2850704769180842971, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Color.b
-      value: 0.8745098
-      objectReference: {fileID: 0}
-    - target: {fileID: 2850704769180842971, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Color.g
-      value: 0.832499
-      objectReference: {fileID: 0}
-    - target: {fileID: 2850704769180842971, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Color.r
-      value: 0.12941176
-      objectReference: {fileID: 0}
     - target: {fileID: 6427183098148776496, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -2908,10 +2867,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: maxHP
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: hearts
       value: 
       objectReference: {fileID: 2013080974}
@@ -2919,26 +2874,10 @@ PrefabInstance:
       propertyPath: GameOver
       value: 
       objectReference: {fileID: 88454923}
-    - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: startingHP
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: heartPrefab
-      value: 
-      objectReference: {fileID: 4828455439390927346, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
-    - target: {fileID: 7841852746184950828, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Name
-      value: DirectionIndicator
-      objectReference: {fileID: 0}
     - target: {fileID: 8122748249362387926, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 8416143759913885486, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 7154014959401260535, guid: fb876231adfa6934c96f9a2c048efb76, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
