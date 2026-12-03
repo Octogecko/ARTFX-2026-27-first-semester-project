@@ -46,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Attack Momentum")]
     [SerializeField] private float attackBoost = 5f;
     [SerializeField] private float attackBoostDuration = 0.15f;
+    private Vector2 previousMovementDirection;
 
 
     private Vector2 attackVelocity;
@@ -127,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
 
             return;
         }
-        if (canMove)
+        if (canMove && !scimitar.attackActive)
         {
             _rb.MovePosition(_rb.position + MouvementDirection.normalized * speed * Time.fixedDeltaTime);
         }
@@ -206,6 +207,24 @@ public class PlayerMovement : MonoBehaviour
 
         scimitar.attacking = false;
         attackLockCoroutine = null;
+        canMove = true;
+
+        MouvementDirection = previousMovementDirection;
+
+        if (MouvementDirection != Vector2.zero)
+        {
+            accelerating = true;
+            slowingDown = false;
+            CameraMovement.state = CameraMovement.CameraState.MOVING;
+
+            float alpha = Mathf.Atan2(
+                MouvementDirection.y,
+                MouvementDirection.x
+            ) * Mathf.Rad2Deg;
+
+            directionIndicator.transform.parent.rotation =
+                Quaternion.Euler(0, 0, alpha);
+        }
     }
     public void ApplyAttackBoost(Vector2 attackDirection, float multiplier = 1f)
     {
@@ -220,6 +239,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void LockMovement()
     {
+        previousMovementDirection = MouvementDirection;
         MouvementDirection = Vector2.zero;
 
         accelerating = false;
