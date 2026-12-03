@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class GrapplingHook : MonoBehaviour
 {
-    [SerializeField] float expandSpeed;
+    public float range;
+    public float expandSpeed;
     [SerializeField] float xOffset;
-    [SerializeField] float range;
     [SerializeField] float boxHeight = 2;
     [SerializeField] float endingEnemyDistance = 1f;
     [SerializeField] float endingWallDistance = 1f;
@@ -14,12 +14,13 @@ public class GrapplingHook : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private GameObject player;
+    private PlayerMovement playerMouv;
 
     private Vector3 target;
     private GameObject targetObject;
     private float distanceToTarget;
-    private bool dragging = false;
-    private bool approaching = false;
+    public bool dragging = false;
+    public bool approaching = false;
     private float opposite;
     private float adjacent;
     private float alpha;
@@ -29,16 +30,32 @@ public class GrapplingHook : MonoBehaviour
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
-        targetObject = ClosestLockableGameObject();
-        if (targetObject == null || targetObject.CompareTag("Wall"))
+        playerMouv = player.GetComponent<PlayerMovement>();
+
+        if (CameraMovement.state == CameraMovement.CameraState.AIMING && targetObject == null)
         {
-            target = transform.position - transform.right * range;
+            target = player.GetComponent<PlayerMovement>().crosshair.transform.position;
         }
+        else if (targetObject == null || targetObject.CompareTag("Wall"))
+        {
+            if (player.GetComponent<PlayerMovement>().MouvementDirection == Vector2.zero)
+            {
+
+                target = transform.position + (Vector3)playerMouv.SpriteDirection.normalized * range;
+            }
+            else
+            {
+
+                target = transform.position + (Vector3)playerMouv.MouvementDirection.normalized * range;
+            }
+        }
+
         else
         {
             target = targetObject.transform.position;
         }
 
+        //if (!targetObject) targetObject = ClosestLockableGameObject();
         spriteRenderer = GetComponent<SpriteRenderer>();
         transform.localPosition = new Vector3(xOffset, transform.localPosition.y);
     }
@@ -62,15 +79,14 @@ public class GrapplingHook : MonoBehaviour
         }
         else
         {
-            spriteRenderer.size = new Vector2(spriteRenderer.size.x - expandSpeed * Time.deltaTime, spriteRenderer.size.y); 
+            spriteRenderer.size = new Vector2(spriteRenderer.size.x - expandSpeed * Time.deltaTime, spriteRenderer.size.y);
         }
-
         if (Mathf.Abs(spriteRenderer.size.x) >= distanceToTarget && (targetObject == null || !targetObject.CompareTag("Wall")))
         {
             reachedTarget = true;
-            if (targetObject != null && targetObject.CompareTag("Enemy") && !dragging)
+            if (targetObject != null && !targetObject.CompareTag("Wall"))
             {
-                DragEnemy(targetObject);
+                targetObject.GetComponent<IGrab>().Grabbed(this);
             }
         }
 
@@ -80,7 +96,7 @@ public class GrapplingHook : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, alpha);
 
         
-        if (Mathf.Abs(spriteRenderer.size.x) < 0.5 && reachedTarget)
+        if (Mathf.Abs(spriteRenderer.size.x) < 1 && reachedTarget)
         {
             Destroy(transform.parent.gameObject);
         }
@@ -109,31 +125,31 @@ public class GrapplingHook : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Wall"))
         {
-            if (collision.gameObject == targetObject && targetObject.CompareTag("Wall"))
-            {
-                reachedTarget = true;
-                ApproachTarget(targetObject);
-            }
+            reachedTarget = true;
+            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
+        }
+        else if (collision.gameObject.layer == 3 ) // 3 =< Lockabke
+        {
+            reachedTarget = true; 
+            targetObject = collision.gameObject;
+            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
     }
 
     private void OnDestroy()
     {
-        if (targetObject != null && !targetObject.CompareTag("Wall"))
+        player.GetComponent<PlayerMovement>().enabled = true;
+        if (targetObject != null && targetObject.CompareTag("Enemy"))
         {
             targetObject.GetComponent<IEnemyMovement>().SetMovementEnabled(true);
-        }
-        else if (targetObject != null && targetObject.CompareTag("Wall"))
-        {
-            player.GetComponent<PlayerMovement>().enabled = true;
         }
     }
 
     private GameObject ClosestLockableGameObject()
     {
-        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - transform.right * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - transform.right * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
+        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
         if (objects.Length == 0)
         {
             return null;
@@ -154,15 +170,8 @@ public class GrapplingHook : MonoBehaviour
         return closestObject.gameObject;
     }
 
-    private void DragEnemy(GameObject enemy)
+    public void SetTarget(GameObject newTarget)
     {
-        targetObject.GetComponent<IEnemyMovement>().SetMovementEnabled(false);
-        dragging = true;
-    }
-
-    private void ApproachTarget(GameObject target)
-    {
-        player.GetComponent<PlayerMovement>().enabled = false;
-        approaching = true;
+        targetObject = newTarget;
     }
 }
