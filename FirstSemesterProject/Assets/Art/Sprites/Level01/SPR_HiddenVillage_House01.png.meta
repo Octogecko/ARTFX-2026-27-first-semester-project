@@ -96,27 +96,414 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_1084_0
+      name: SPR_HiddenVillage_House01_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 3
-        width: 516
-        height: 1021
+        y: 854
+        width: 172
+        height: 170
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e09f46804d5b8e420800000000000000
-      internalID: 2659575502240807182
+      spriteID: 3516aac2ccf9308469daca8fc0205894
+      internalID: -1147100519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_1
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 854
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd634e023a96f844a781627e31f1695
+      internalID: -290170826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_2
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 854
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f87bdfdd21d57084e9bcc42af95f1014
+      internalID: 1561328433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 684
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebdf32e0c5c53f546a5d2a4bd92d3170
+      internalID: 1881621380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_4
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 684
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a9f14a603ebe549b39258211848d01
+      internalID: 2060740438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 684
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38cb80f8ba157ac49bb6ee359a93277e
+      internalID: 997463966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7c8011c79c62142a36b9d41c84e449
+      internalID: -44106067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_7
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 514
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d505a7bc4d360a40bfd17a7092b07e1
+      internalID: 1807414362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_8
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 514
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a7dadc8e32fb6441918d182afeababb
+      internalID: 1253465442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 344
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8b0d1c5811fae4dbc130af2edafd5b
+      internalID: -797720282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_10
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 344
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6929c3bff4c7b242a39b52b2cc6d6c4
+      internalID: -2003201405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_11
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 344
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a504d1a9f343ea84db1be52096f5a5a6
+      internalID: -881676531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd751d56d9b1036448ded1e275085dd3
+      internalID: 1998925426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_13
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 174
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b1e0bfdeb90f954791d1477755f4e50
+      internalID: 1987885159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_14
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 174
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b44c1a1a3e96f894d816223aaa9ff646
+      internalID: -1319358377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a612e7e67527ca4c974cfb68b1f0f65
+      internalID: 1700430072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_16
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 4
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb639cbcc0abf74468388bb8b74306c7
+      internalID: -1737638838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_HiddenVillage_House01_17
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 4
+        width: 172
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e23f2dd932fb4ae43964a07083e7fb06
+      internalID: -1238152126
       vertices: []
       indices: 
       edges: []
@@ -125,7 +512,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8aeb03ffd4fcc6f44a2b7dcd86ac4555
     internalID: 0
     vertices: []
     indices: 
@@ -133,9 +520,28 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":6.0},"gridSpriteSize":{"x":172.0,"y":170.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      IMG_1084_0: 2659575502240807182
+      SPR_HiddenVillage_House01_0: -1147100519
+      SPR_HiddenVillage_House01_1: -290170826
+      SPR_HiddenVillage_House01_10: -2003201405
+      SPR_HiddenVillage_House01_11: -881676531
+      SPR_HiddenVillage_House01_12: 1998925426
+      SPR_HiddenVillage_House01_13: 1987885159
+      SPR_HiddenVillage_House01_14: -1319358377
+      SPR_HiddenVillage_House01_15: 1700430072
+      SPR_HiddenVillage_House01_16: -1737638838
+      SPR_HiddenVillage_House01_17: -1238152126
+      SPR_HiddenVillage_House01_2: 1561328433
+      SPR_HiddenVillage_House01_3: 1881621380
+      SPR_HiddenVillage_House01_4: 2060740438
+      SPR_HiddenVillage_House01_5: 997463966
+      SPR_HiddenVillage_House01_6: -44106067
+      SPR_HiddenVillage_House01_7: 1807414362
+      SPR_HiddenVillage_House01_8: 1253465442
+      SPR_HiddenVillage_House01_9: -797720282
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
