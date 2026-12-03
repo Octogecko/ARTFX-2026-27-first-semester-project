@@ -37,7 +37,7 @@ public class SC_MainMenu_Parallax : MonoBehaviour
     }
     public void OnStickMove(InputAction.CallbackContext context)
     {
-        input = context.ReadValue<Vector2>();  
+        input = context.ReadValue<Vector2>().normalized;  
         IsMoving = true;
     }
 
