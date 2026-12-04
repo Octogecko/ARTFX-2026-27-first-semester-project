@@ -173,7 +173,8 @@ GameObject:
   - component: {fileID: 5844712716601572682}
   - component: {fileID: 1754002413544711541}
   - component: {fileID: 2602582955524511488}
-  m_Layer: 0
+  - component: {fileID: 6063711895245748814}
+  m_Layer: 3
   m_Name: Thief
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -366,3 +367,15 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6063711895245748814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434972520082791850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
