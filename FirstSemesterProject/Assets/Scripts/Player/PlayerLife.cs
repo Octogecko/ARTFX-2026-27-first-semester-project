@@ -76,7 +76,7 @@ public class PlayerLife : MonoBehaviour
 
     public void Heal()
     {
-        Debug.Log("est appelé");
+        Debug.Log("est appelE");
         if (heartImage == 2 && hp == maxHP)
             return;
         
