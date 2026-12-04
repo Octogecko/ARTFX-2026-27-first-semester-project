@@ -10,7 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6072681979174903928}
   - component: {fileID: 2978141558863394165}
-  - component: {fileID: 5691786317011132631}
+  - component: {fileID: 7836848390638044354}
+  - component: {fileID: 5209351630616681508}
+  - component: {fileID: 5844712716601572682}
   m_Layer: 0
   m_Name: Thief
   m_TagString: Untagged
@@ -82,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8667143626108665378, guid: e612236162f49c246b898d95873c60ae, type: 3}
+  m_Sprite: {fileID: 5225382143828581143, guid: 4452171c9e6ce184da44b005d981a6ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -93,7 +95,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &5691786317011132631
+--- !u!114 &7836848390638044354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434972520082791850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f817e86bca40347b9598a3822a6641, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThievesBehavior
+  thiefTransform: {fileID: 6072681979174903928}
+  thiefAnimator: {fileID: 5209351630616681508}
+  movementSpeed: 2
+  movementDuration: 0.1
+  idleDuration: 1
+  returnSpeed: 3
+  attackDuration: 1
+--- !u!95 &5209351630616681508
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -115,3 +136,40 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!70 &5844712716601572682
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434972520082791850}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.016261876}
+  m_Size: {x: 0.9096203, y: 1.8225707}
+  m_Direction: 0
