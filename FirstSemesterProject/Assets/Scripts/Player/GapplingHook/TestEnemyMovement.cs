@@ -1,9 +1,15 @@
 using UnityEngine;
 
-public class TestEnemyMovement : MonoBehaviour, IEnemyMovement
+public class TestEnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
 {
-    void IEnemyMovement.SetMovementEnabled(bool enabled)
+    void IEnemyMovement.SetMovementEnabled(bool enableMovement)
     {
-        this.enabled = enabled;
+        enabled = enabled;
+    }
+
+    void IGrab.Grabbed(GrapplingHook grapplingHook)
+    {
+        enabled = false;
+        grapplingHook.dragging = true;
     }
 }

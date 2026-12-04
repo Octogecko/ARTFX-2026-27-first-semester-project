@@ -1,21 +1,33 @@
+using JetBrains.Annotations;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerLife : MonoBehaviour
 {
     [SerializeField] private int startingHP;
-    [SerializeField] private int maxHP = 3;
+    [SerializeField] private int maxHP = 2;
+    [SerializeField] private int maxPotion = 2;
 
     public Canvas GameOver;
     public GameObject hearts;
+    public GameObject heartPrefab;
+
+    public GameObject potions;
+    public GameObject potionsPrefab;
 
     //List<Image> heart = new List<Image>();
     //List<List<Image>> listHearts = new List<List<Image>>();
-   
+
+    private int potionImage;
+    int potion;
+
+    private int baseHealing; 
+
     private int heartImage;
     int hp;
-    
 
+    public bool isCalled = false;
     void Start()
     {
         /*Debug.Log("childCount: " + hearts.transform.childCount);
@@ -40,31 +52,116 @@ public class PlayerLife : MonoBehaviour
         Debug.Log("il y a en tout " + heartImage + " images.");*/
 
 
-                //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
-           // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
+        //Ce qu'il faut faire pour la prochaine fois pour le player life (je n'en peux plus) 
+        // Dans ce start faire avec le load -> recupérer l'état des coeur en fonction des hp et du coup ou on en est avec "heartImage". -> a voir plus tard pour savoir comment l'implémenter... Sinon je vais crashout...
         hp = maxHP;
         heartImage = 2;
+
+        potion = maxPotion;
+        potionImage = 1;
+
+        baseHealing = 1;
     }
     
-    public void Heal()
+    public void GainHPMax()
     {
-        Debug.Log("gaigned life !");
-        if (hp < maxHP)
+        isCalled = true;
+        Debug.Log("max hp = " + maxHP);
+        /*while (hp <= maxHP && heartImage <= 2)
         {
-            heartImage += 1;
+            Heal();
+            Debug.Log("WOWOWOW HEAL");
+        }*/
+        for (int i = hp - 1; i <= maxHP; i++)
+        {
+            Debug.Log("i = " +  i);
+            if (heartImage != 2)
+            {
+               HealGainHPMax();
+            }
+            else
+            {
+                return;
+            }
+            break;
+        }
+        GameObject newHeart = Instantiate(heartPrefab);
+        newHeart.transform.SetParent(hearts.transform);
+        maxHP += 1;
+        hp = maxHP;
+    }
+
+    public void HealingCapacityUpgrade()
+    {
+        for (int i = potion - 1; i<= maxPotion - 1; i++)
+        {
+            if (potionImage != 1)
+            {
+                potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = true;
+            }
+
+            else if (potionImage == 1)
+            {
+                potion += 1;
+                potionImage = 0;
+            }
+        }
+        baseHealing += 1;
+        Debug.Log("Healing is now " +  baseHealing + " half of hearts");
+    }
+
+    public void HealGainHPMax()
+    {
+        if (heartImage == 2 && hp == maxHP)
+            return;
+
+        for (int i = 0; i <= baseHealing - 1; i++)
+        {
+            heartImage += baseHealing;
+            potionImage -= 1;
+
             if (heartImage > 2)
             {
                 hp += 1;
-                heartImage = 1;                
+                heartImage = 1;
+            }
+
+            hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
+            isCalled = false;
+        }        
+    }
+
+    public void Heal()
+    {
+        if (heartImage == 2 && hp == maxHP)
+            return;
+
+        if (potion > 0)
+        {
+            heartImage += 1;
+            potionImage -= 1;
+            if (heartImage > 2)
+            {
+                hp += 1;
+                heartImage = 1;
+            }
+            if (potionImage == 0)
+            {
+                potionImage = 1;
+                potion -= 1;
             }
             hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
+            potions.transform.GetChild(potion - 1).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
         }
-        
-           
+        else
+        {
+            return;
+        }           
     }
 
     public void Hurt()
     {
+        //Debug.Log("TEST " + heartImage);
         hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = false;
         heartImage -= 1;
         if (heartImage == 0)
@@ -72,7 +169,7 @@ public class PlayerLife : MonoBehaviour
             hp -= 1;
             heartImage = 2;
         }
-        if (hp == 0)
+        if (hp <= 0)
         {
             Death();
         }
@@ -80,7 +177,6 @@ public class PlayerLife : MonoBehaviour
 
     public void Death()
     {
-        hp = maxHP;
         GameOver.GetComponent<eventSystemScript>().OpenCanva();
     }
 
@@ -89,7 +185,7 @@ public class PlayerLife : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             Hurt();
-            Debug.Log(hp);
+            //Debug.Log(hp);
         }
     }
 
@@ -99,6 +195,7 @@ public class PlayerLife : MonoBehaviour
         {
             Heal();
             collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
         }
     }
 
@@ -107,8 +204,59 @@ public class PlayerLife : MonoBehaviour
         return hp;
     }
 
-    public void SetHp(int savedHp)
+    public int GetPotion()
     {
+        return potion;
+    }
+
+    public int GetHeartImage()
+    {
+        return heartImage;
+    }
+
+    public int GetPotionImage()
+    {
+        return potionImage;
+    }
+
+    public void SetPotion(int savedPotion, int savedPotionImage)
+    {
+        potion = savedPotion;
+        potionImage = savedPotionImage;
+
+        for (int i = potions.transform.childCount - 1; i >= 0; i--)
+        {
+            if (i > potion - 1)
+            {
+                potions.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
+                continue;
+            }
+        }
+    }
+
+    public void SetHp(int savedHp, int savedHeartImage)
+    {
+        //Debug.Log(savedHeartImage);
         hp = savedHp;
+        heartImage = savedHeartImage;
+
+        for (int i = hearts.transform.childCount - 1; i >= 0; i--)
+        {
+            if (i > hp - 1)
+            {
+                hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
+                hearts.transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().enabled = false;
+                continue;
+            }
+
+            else
+            {
+                if (heartImage < 2)
+                {
+                    hearts.transform.GetChild(i).transform.GetChild(2).GetComponent<Image>().enabled = false;
+                }
+                break;
+            }                        
+        }
     }
 }

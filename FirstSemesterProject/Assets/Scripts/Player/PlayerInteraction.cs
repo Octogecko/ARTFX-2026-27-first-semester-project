@@ -1,35 +1,58 @@
-using Unity.GraphToolkit.Editor;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    public StatueInteraction interaction;
+    private List<GameObject>  interactableObjects = new List<GameObject>();
+    private GameObject lockedObject;
 
-    void Start()
+    private void Update()
     {
-        
+        lockedObject = ClosestInteractableObject();
     }
 
-    void Update()
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        if (collision.gameObject.GetComponent<IInteraction>() != null)
+        {
+            interactableObjects.Add(collision.gameObject);
+        }
     }
 
-    public void Interaction(InputAction.CallbackContext context) 
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<IInteraction>() != null && interactableObjects.Find(a => a == collision.gameObject) != null)
+        {
+            interactableObjects.Remove(collision.gameObject);
+        }
+
+        if (collision.gameObject == lockedObject)
+        {
+            lockedObject = null;
+        }
+    }
+
+    public void OnInteraction(InputAction.CallbackContext context)
     {
         if (context.started)
         {
-            if (interaction.inZoneS)
-            {
-                interaction.StatueInteract();
-                Time.timeScale = 0;
-            }
-            else
-            {
-                ;
-            }
-            
+            lockedObject.GetComponent<IInteraction>().Interact();
         }
+    }
+
+    private GameObject ClosestInteractableObject()
+    {
+        if (interactableObjects.Count == 0) return null;
+
+        GameObject closestObject = (lockedObject ? lockedObject : interactableObjects[0]);
+        foreach (GameObject obj in interactableObjects)
+        {
+            if (Vector3.Distance(transform.position, obj.transform.position) < Vector3.Distance(transform.position, closestObject.transform.position))
+            {
+                closestObject = obj;
+            }
+        }
+        return closestObject;
     }
 }
