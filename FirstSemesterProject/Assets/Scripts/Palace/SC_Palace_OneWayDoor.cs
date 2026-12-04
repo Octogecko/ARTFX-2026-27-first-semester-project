@@ -6,11 +6,9 @@ public class SC_Palace_OneWayDoor : MonoBehaviour, IInteraction
 
     void IInteraction.Interact()
     {
-        foreach (Collider2D collider in GetComponents<Collider2D>())
-        {
-            collider.enabled = false;
-        }
-        GetComponent<SpriteRenderer>().enabled = false;
+        GetComponent<Collider2D>().enabled = false;
+        transform.parent.GetComponent<Collider2D>().enabled = false;
+        transform.parent.GetComponent<SpriteRenderer>().enabled = false;
         }
     }
 
