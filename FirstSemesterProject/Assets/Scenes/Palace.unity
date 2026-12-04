@@ -1196,11 +1196,11 @@ PrefabInstance:
     - target: {fileID: 4772463668407396718, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: LockTarget1
       value: 
-      objectReference: {fileID: 1215021172}
+      objectReference: {fileID: 1424959470}
     - target: {fileID: 4772463668407396718, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: LockTarget2
       value: 
-      objectReference: {fileID: 446368860}
+      objectReference: {fileID: 1295859396}
     - target: {fileID: 6498798175380152323, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: m_Name
       value: P_RoomSwitcher_Garden-GardenRoom04
@@ -2349,6 +2349,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b5063ed01f789094f9d74f1fcd567d09, type: 3}
+--- !u!1 &850818725 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7769107049689449166, guid: b5063ed01f789094f9d74f1fcd567d09, type: 3}
+  m_PrefabInstance: {fileID: 850818724}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &854788966 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8898902449073927504, guid: aac82c6c4c35c6a469ff4d2f2e40095a, type: 3}
@@ -69196,11 +69201,11 @@ PrefabInstance:
     - target: {fileID: 4772463668407396718, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: LockTarget1
       value: 
-      objectReference: {fileID: 1215021172}
+      objectReference: {fileID: 850818725}
     - target: {fileID: 4772463668407396718, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: LockTarget2
       value: 
-      objectReference: {fileID: 446368860}
+      objectReference: {fileID: 1295859396}
     - target: {fileID: 6498798175380152323, guid: 636cb5af342416a4d9a335f2f5e5bbf9, type: 3}
       propertyPath: m_Name
       value: P_RoomSwitcher_Garden-GardenRoom03
@@ -69501,6 +69506,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b5063ed01f789094f9d74f1fcd567d09, type: 3}
+--- !u!1 &1424959470 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7769107049689449166, guid: b5063ed01f789094f9d74f1fcd567d09, type: 3}
+  m_PrefabInstance: {fileID: 1424959469}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1429938582
 GameObject:
   m_ObjectHideFlags: 0
@@ -81491,6 +81501,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 55, y: 75, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 19
+      m_TileSpriteIndex: 19
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 1
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1
   - first: {x: -15, y: 76, z: 0}
     second:
       serializedVersion: 2
@@ -84221,8 +84241,8 @@ Tilemap:
     m_RefCount: 189
     m_Data: {fileID: 11400000, guid: 03d855a1d8ab9aa49b8de12096068b05, type: 2}
   - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 56aab636974e18f449222a486de614c3, type: 2}
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 02f3dcf3b43d6e34fbf853434dd51a2d, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 95
@@ -84281,9 +84301,12 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 38
     m_Data: {fileID: 1446266225, guid: 95f18200992f67341b3f14223d624a1f, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: 7482667652216324306, guid: cd1d771738b7d0944818bf3523b2088b, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 1236
+    m_RefCount: 1237
     m_Data:
       e00: 1
       e01: 0
@@ -84305,6 +84328,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1236
     m_Data: {r: 1, g: 1, b: 1, a: 1}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {r: 0.9622642, g: 0.76708794, b: 0.76708794, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
