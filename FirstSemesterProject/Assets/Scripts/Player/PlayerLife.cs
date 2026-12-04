@@ -1,5 +1,4 @@
-using JetBrains.Annotations;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +14,11 @@ public class PlayerLife : MonoBehaviour
 
     public GameObject potions;
     public GameObject potionsPrefab;
+
+    public Animator heartsAnimator;
+
+    public bool left;
+    public bool right;
 
     //List<Image> heart = new List<Image>();
     //List<List<Image>> listHearts = new List<List<Image>>();
@@ -62,7 +66,7 @@ public class PlayerLife : MonoBehaviour
 
         baseHealing = 1;
     }
-    
+
     public void GainHPMax()
     {
         isCalled = true;
@@ -151,7 +155,7 @@ public class PlayerLife : MonoBehaviour
                 potion -= 1;
             }
             hearts.transform.GetChild(hp - 1).transform.GetChild(heartImage).GetComponent<Image>().enabled = true;
-            potions.transform.GetChild(potion - 1).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
+            potions.transform.GetChild(potion).transform.GetChild(potionImage).GetComponent<Image>().enabled = false;
         }
         else
         {
