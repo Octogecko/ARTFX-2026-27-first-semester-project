@@ -93,7 +93,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 ChangeDirection(changingDirection);
                 isChanging = false;
-                MouvementDirection = fixDirection;
+                movementDirection = fixDirection;
 
                 UpdateMovementState();
             }
@@ -160,7 +160,7 @@ public class PlayerMovement : MonoBehaviour
         {
             accelerating = true;
 
-            wasDiagonal = MouvementDirection.x != 0 && MouvementDirection.y != 0;
+            wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
             nowCardinal = (input.x == 0) != (input.y == 0);
 
             returningStick = input.magnitude < lastMagnitude - 0.01f;
@@ -168,7 +168,6 @@ public class PlayerMovement : MonoBehaviour
 
             if ((wasDiagonal && nowCardinal) || returningStick)
             {
-<<<<<<< HEAD
                 speed = baseSpeed;
             }
 
@@ -194,16 +193,11 @@ public class PlayerMovement : MonoBehaviour
                     isChanging = false;
                     ChangeDirection(input);
                 }
-=======
-                fixDirection = input;
-                changeTimer = timeBeforeDirectionChange;
-                isChanging = true;
->>>>>>> Zone-3
             }
             else
             {
                 isChanging = false;
-                MouvementDirection = input;
+                movementDirection = input;
                 UpdateMovementState();
             }
 
@@ -220,7 +214,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void UpdateMovementState()
     {
-        if (MouvementDirection != Vector2.zero)
+        if (movementDirection != Vector2.zero)
         {
             CameraMovement.state = CameraMovement.CameraState.MOVING;
             directionIndicator.SetActive(true);
@@ -269,7 +263,7 @@ public class PlayerMovement : MonoBehaviour
         attackLockCoroutine = null;
         canMove = true;
 
-        MouvementDirection = currentInputDirection;
+        movementDirection = currentInputDirection;
 
         if (currentInputDirection != Vector2.zero)
         {
@@ -278,12 +272,12 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            MouvementDirection = Vector2.zero;
+            movementDirection = Vector2.zero;
             accelerating = false;
             slowingDown = false;
         }
 
-        UpdateDirectionIndicator(MouvementDirection);
+        UpdateDirectionIndicator(movementDirection);
         UpdateMovementState();
     }
     public void ApplyAttackBoost(Vector2 attackDirection, float multiplier = 1f)
@@ -299,12 +293,9 @@ public class PlayerMovement : MonoBehaviour
     }
     public void LockMovement()
     {
-<<<<<<< HEAD
+
         movementDirection = Vector2.zero;
-=======
-        previousMovementDirection = MouvementDirection;
-        MouvementDirection = Vector2.zero;
->>>>>>> Zone-3
+
 
         accelerating = false;
         slowingDown = false;
@@ -422,7 +413,7 @@ public class PlayerMovement : MonoBehaviour
             canMove = false;
 
             currentInputDirection = Vector2.zero;
-            MouvementDirection = Vector2.zero;
+            movementDirection = Vector2.zero;
 
             accelerating = false;
             slowingDown = false;

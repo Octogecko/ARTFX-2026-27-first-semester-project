@@ -25,12 +25,9 @@ public class CameraMovement : MonoBehaviour
                 transform.position = player.transform.position;
                 break;
             case CameraState.MOVING:
-<<<<<<< HEAD
+
                 transform.position = player.transform.position + (Vector3)player.GetComponent<PlayerMovement>().movementDirection * distanceWhileMoving;
-=======
-                transform.position = player.transform.position +
-                    (Vector3)playerMovement.MouvementDirection.normalized * distanceWhileMoving;
->>>>>>> Zone-3
+
                 break;
             case CameraState.AIMING:
                 transform.position = (player.transform.position + crosshair.transform.position) / 2;
