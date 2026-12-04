@@ -4,6 +4,8 @@ public class CameraMovement : MonoBehaviour
 {
     private GameObject player;
     [SerializeField] private GameObject crosshair;
+    [SerializeField] private Transform directionIndicator;
+    private PlayerMovement playerMovement;
 
     public static CameraState state = CameraState.NORMAL;
 
@@ -12,6 +14,7 @@ public class CameraMovement : MonoBehaviour
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        playerMovement = player.GetComponent<PlayerMovement>();
     }
 
     void Update()
@@ -22,7 +25,8 @@ public class CameraMovement : MonoBehaviour
                 transform.position = player.transform.position;
                 break;
             case CameraState.MOVING:
-                transform.position = player.transform.position + (Vector3)player.GetComponent<PlayerMovement>().movementDirection * distanceWhileMoving;
+                transform.position = player.transform.position +
+                    (Vector3)playerMovement.MouvementDirection.normalized * distanceWhileMoving;
                 break;
             case CameraState.AIMING:
                 transform.position = (player.transform.position + crosshair.transform.position) / 2;

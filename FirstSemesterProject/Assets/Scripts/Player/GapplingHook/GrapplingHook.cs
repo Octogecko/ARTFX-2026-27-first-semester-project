@@ -38,7 +38,7 @@ public class GrapplingHook : MonoBehaviour
         }
         else if (targetObject == null || targetObject.CompareTag("Wall"))
         {
-            if (player.GetComponent<PlayerMovement>().movementDirection == Vector2.zero)
+            if (player.GetComponent<PlayerMovement>().MouvementDirection == Vector2.zero)
             {
 
                 target = transform.position + (Vector3)playerMouv.SpriteDirection.normalized * range;
@@ -46,7 +46,7 @@ public class GrapplingHook : MonoBehaviour
             else
             {
 
-                target = transform.position + (Vector3)playerMouv.movementDirection.normalized * range;
+                target = transform.position + (Vector3)playerMouv.MouvementDirection.normalized * range;
             }
         }
 
@@ -149,7 +149,7 @@ public class GrapplingHook : MonoBehaviour
 
     private GameObject ClosestLockableGameObject()
     {
-        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.movementDirection.normalized * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.movementDirection.normalized * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
+        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
         if (objects.Length == 0)
         {
             return null;
