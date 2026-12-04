@@ -4,7 +4,7 @@ using UnityEngine;
 public class GrapplingHook : MonoBehaviour
 {
     public float range;
-    [SerializeField] float expandSpeed;
+    public float expandSpeed;
     [SerializeField] float xOffset;
     [SerializeField] float boxHeight = 2;
     [SerializeField] float endingEnemyDistance = 1f;
@@ -14,6 +14,7 @@ public class GrapplingHook : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private GameObject player;
+    private PlayerMovement playerMouv;
 
     private Vector3 target;
     private GameObject targetObject;
@@ -29,16 +30,32 @@ public class GrapplingHook : MonoBehaviour
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
-        if(!targetObject) targetObject = ClosestLockableGameObject();
-        if (targetObject == null || targetObject.CompareTag("Wall"))
+        playerMouv = player.GetComponent<PlayerMovement>();
+
+        if (CameraMovement.state == CameraMovement.CameraState.AIMING && targetObject == null)
         {
-            target = transform.position - transform.right * range;
+            target = player.GetComponent<PlayerMovement>().crosshair.transform.position;
         }
+        else if (targetObject == null || targetObject.CompareTag("Wall"))
+        {
+            if (player.GetComponent<PlayerMovement>().MouvementDirection == Vector2.zero)
+            {
+
+                target = transform.position + (Vector3)playerMouv.SpriteDirection.normalized * range;
+            }
+            else
+            {
+
+                target = transform.position + (Vector3)playerMouv.MouvementDirection.normalized * range;
+            }
+        }
+
         else
         {
             target = targetObject.transform.position;
         }
 
+        //if (!targetObject) targetObject = ClosestLockableGameObject();
         spriteRenderer = GetComponent<SpriteRenderer>();
         transform.localPosition = new Vector3(xOffset, transform.localPosition.y);
     }
@@ -62,9 +79,8 @@ public class GrapplingHook : MonoBehaviour
         }
         else
         {
-            spriteRenderer.size = new Vector2(spriteRenderer.size.x - expandSpeed * Time.deltaTime, spriteRenderer.size.y); 
+            spriteRenderer.size = new Vector2(spriteRenderer.size.x - expandSpeed * Time.deltaTime, spriteRenderer.size.y);
         }
-
         if (Mathf.Abs(spriteRenderer.size.x) >= distanceToTarget && (targetObject == null || !targetObject.CompareTag("Wall")))
         {
             reachedTarget = true;
@@ -80,7 +96,7 @@ public class GrapplingHook : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, alpha);
 
         
-        if (Mathf.Abs(spriteRenderer.size.x) < 0.5 && reachedTarget)
+        if (Mathf.Abs(spriteRenderer.size.x) < 1 && reachedTarget)
         {
             Destroy(transform.parent.gameObject);
         }
@@ -114,12 +130,18 @@ public class GrapplingHook : MonoBehaviour
             reachedTarget = true;
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
+        else if (collision.gameObject.layer == 3 ) // 3 =< Lockabke
+        {
+            reachedTarget = true; 
+            targetObject = collision.gameObject;
+            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
+        }
     }
 
     private void OnDestroy()
     {
         player.GetComponent<PlayerMovement>().enabled = true;
-        if (targetObject != null && !targetObject.CompareTag("Wall"))
+        if (targetObject != null && targetObject.CompareTag("Enemy"))
         {
             targetObject.GetComponent<IEnemyMovement>().SetMovementEnabled(true);
         }
@@ -127,7 +149,7 @@ public class GrapplingHook : MonoBehaviour
 
     private GameObject ClosestLockableGameObject()
     {
-        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - transform.right * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - transform.right * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
+        Collider2D[] objects = Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, boxHeight), transform.rotation.eulerAngles.z, lockableObjects).Concat(Physics2D.OverlapBoxAll(transform.position - (Vector3)playerMouv.MouvementDirection.normalized * (range / 2), new Vector2(range, 0.72f), transform.rotation.eulerAngles.z, walls)).ToArray();
         if (objects.Length == 0)
         {
             return null;
