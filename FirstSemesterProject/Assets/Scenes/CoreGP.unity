@@ -594,10 +594,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Thief
       objectReference: {fileID: 0}
-    - target: {fileID: 1434972520082791850, guid: 4194fb99d966bac4fa4255c49e12d70b, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 6072681979174903928, guid: 4194fb99d966bac4fa4255c49e12d70b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3
@@ -641,10 +637,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1434972520082791850, guid: 4194fb99d966bac4fa4255c49e12d70b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1314839062}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4194fb99d966bac4fa4255c49e12d70b, type: 3}
 --- !u!1 &769872307
 GameObject:
@@ -1499,23 +1492,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8898902449073927504, guid: aac82c6c4c35c6a469ff4d2f2e40095a, type: 3}
   m_PrefabInstance: {fileID: 1729255625}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1314839054 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1434972520082791850, guid: 4194fb99d966bac4fa4255c49e12d70b, type: 3}
-  m_PrefabInstance: {fileID: 664676187}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1314839062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314839054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
 --- !u!1 &1333521113
 GameObject:
   m_ObjectHideFlags: 0
