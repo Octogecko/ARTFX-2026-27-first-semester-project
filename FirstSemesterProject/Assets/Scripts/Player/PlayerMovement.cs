@@ -4,6 +4,7 @@ using System.Security.Cryptography.X509Certificates;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -14,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
-    public Vector2 MouvementDirection;
+    public Vector2 movementDirection;
     public Vector2 SpriteDirection;
     private bool accelerating = false;
     private bool slowingDown = false;
@@ -29,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float timeBeforeDirectionChange = 0.08f;
     private float changeTimer;
     private bool isChanging = false;
+    private Vector2 changingDirection;
 
     [Header("Switches")]
 
@@ -85,6 +87,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (changeTimer <= 0)
             {
+                ChangeDirection(changingDirection);
                 isChanging = false;
             }
         }
@@ -104,7 +107,7 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                MouvementDirection = Vector2.zero;
+                movementDirection = Vector2.zero;
                 speed = baseSpeed;
                 slowingDown = false;
 
@@ -129,7 +132,7 @@ public class PlayerMovement : MonoBehaviour
         }
         if (canMove)
         {
-            _rb.MovePosition(_rb.position + MouvementDirection.normalized * speed * Time.fixedDeltaTime);
+            _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
         }
         
     }
@@ -151,7 +154,7 @@ public class PlayerMovement : MonoBehaviour
 
                 slowingDown = false;
                 accelerating = true;
-                wasDiagonal = MouvementDirection.x != 0 && MouvementDirection.y != 0;
+                wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
                 nowCardinal = (input.x == 0) != (input.y == 0);
                 returningStick = input.magnitude < lastMagnitude - 0.01f;
                 lastMagnitude = input.magnitude;
@@ -159,14 +162,13 @@ public class PlayerMovement : MonoBehaviour
                 if ((wasDiagonal && nowCardinal) || returningStick)
                 {
                     changeTimer = timeBeforeDirectionChange;
+                    changingDirection = input;
                     isChanging = true;
                 }
                 else
                 {
                     isChanging = false;
-                    MouvementDirection = input;
-                    float alpha = Mathf.Atan2(MouvementDirection.y, MouvementDirection.x) * Mathf.Rad2Deg;
-                    directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
+                    ChangeDirection(input);
                 }
             }
             else
@@ -220,7 +222,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void LockMovement()
     {
-        MouvementDirection = Vector2.zero;
+        movementDirection = Vector2.zero;
 
         accelerating = false;
         slowingDown = false;
@@ -236,7 +238,7 @@ public class PlayerMovement : MonoBehaviour
             UpdateAimAnimation();
             return;
         }
-        if (MouvementDirection == Vector2.zero)
+        if (movementDirection == Vector2.zero)
         {
             playerAnimator.SetBool("IsMoving", false);
             directionIndicator.SetActive(false);
@@ -246,16 +248,16 @@ public class PlayerMovement : MonoBehaviour
         GetComponent<Animator>().SetBool("IsMoving", true);
         directionIndicator.SetActive(true);
 
-        if (Mathf.Abs(MouvementDirection.x) > Mathf.Abs(MouvementDirection.y))
+        if (Mathf.Abs(movementDirection.x) > Mathf.Abs(movementDirection.y))
         {
             playerAnimator.SetInteger("MoveY", 0);
 
-            playerSprite.flipX = MouvementDirection.x > 0;
+            playerSprite.flipX = movementDirection.x > 0;
 
         }
         else
         {
-            playerAnimator.SetInteger("MoveY", MouvementDirection.y > 0 ? 1 : -1);
+            playerAnimator.SetInteger("MoveY", movementDirection.y > 0 ? 1 : -1);
         }
         if (playerAnimator.GetInteger("MoveY") == 0)
         {
@@ -348,7 +350,7 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetBool("AimDown", false);
             playerAnimator.SetBool("AimUp", false);
             canMove = true;
-            MouvementDirection = Vector2.zero;
+            movementDirection = Vector2.zero;
             directionIndicator.SetActive(true);
         }
     }
@@ -369,6 +371,16 @@ public class PlayerMovement : MonoBehaviour
         else if (hookTimeSinceUsed != 0)
         {
             hookTimeSinceUsed += Time.deltaTime;
+        }
+    }
+
+    private void ChangeDirection(Vector2 newDirection)
+    {
+        if (enabled && !scimitar.attacking)
+        {
+            movementDirection = newDirection;
+            float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
+            directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
         }
     }
 }
