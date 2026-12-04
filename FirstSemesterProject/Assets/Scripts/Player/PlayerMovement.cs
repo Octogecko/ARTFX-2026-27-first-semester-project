@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.ComponentModel;
 using System.Security.Cryptography.X509Certificates;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -24,6 +25,8 @@ public class PlayerMovement : MonoBehaviour
     private bool returningStick = false;
     private bool canMove = true;
     private float lastMagnitude = 0f;
+    private Vector2 fixDirection;
+    private Vector2 currentInputDirection;
 
     [Header("Time")]
 
@@ -48,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Attack Momentum")]
     [SerializeField] private float attackBoost = 5f;
     [SerializeField] private float attackBoostDuration = 0.15f;
+    private Vector2 previousMovementDirection;
 
 
     private Vector2 attackVelocity;
@@ -89,6 +93,9 @@ public class PlayerMovement : MonoBehaviour
             {
                 ChangeDirection(changingDirection);
                 isChanging = false;
+                MouvementDirection = fixDirection;
+
+                UpdateMovementState();
             }
         }
 
@@ -130,7 +137,7 @@ public class PlayerMovement : MonoBehaviour
 
             return;
         }
-        if (canMove)
+        if (canMove && !scimitar.attackActive)
         {
             _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
         }
@@ -139,12 +146,29 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        if (canMove && !scimitar.attacking)
-        {
-            Vector2 input = context.ReadValue<Vector2>();
+        Vector2 input = context.ReadValue<Vector2>();
+        currentInputDirection = input;
+        if (!canMove || scimitar.attacking)
+            return;
 
-            if (context.started)
+        if (context.started)
+        {
+            speed = baseSpeed;
+        }
+
+        if (!context.canceled && input != Vector2.zero)
+        {
+            accelerating = true;
+
+            wasDiagonal = MouvementDirection.x != 0 && MouvementDirection.y != 0;
+            nowCardinal = (input.x == 0) != (input.y == 0);
+
+            returningStick = input.magnitude < lastMagnitude - 0.01f;
+            lastMagnitude = input.magnitude;
+
+            if ((wasDiagonal && nowCardinal) || returningStick)
             {
+<<<<<<< HEAD
                 speed = baseSpeed;
             }
 
@@ -170,18 +194,53 @@ public class PlayerMovement : MonoBehaviour
                     isChanging = false;
                     ChangeDirection(input);
                 }
+=======
+                fixDirection = input;
+                changeTimer = timeBeforeDirectionChange;
+                isChanging = true;
+>>>>>>> Zone-3
             }
             else
             {
-                CameraMovement.state = CameraMovement.CameraState.NORMAL;
-                lastMagnitude = 0f;
                 isChanging = false;
-                slowingDown = true;
-                accelerating = false;
+                MouvementDirection = input;
+                UpdateMovementState();
             }
+
+            UpdateDirectionIndicator(input);
+        }
+        else
+        {
+            CameraMovement.state = CameraMovement.CameraState.NORMAL;
+            lastMagnitude = 0f;
+            isChanging = false;
+            slowingDown = true;
+            accelerating = false;
         }
     }
+    private void UpdateMovementState()
+    {
+        if (MouvementDirection != Vector2.zero)
+        {
+            CameraMovement.state = CameraMovement.CameraState.MOVING;
+            directionIndicator.SetActive(true);
+        }
+        else
+        {
+            CameraMovement.state = CameraMovement.CameraState.NORMAL;
+            directionIndicator.SetActive(false);
+        }
+    }
+    private void UpdateDirectionIndicator(Vector2 direction)
+    {
+        if (direction == Vector2.zero)
+            return;
 
+        float alpha = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        directionIndicator.transform.parent.rotation =
+            Quaternion.Euler(0, 0, alpha);
+    }
     public void OnAttack(InputAction.CallbackContext context)
     {
         if (context.started && CameraMovement.state != CameraMovement.CameraState.AIMING)
@@ -208,6 +267,24 @@ public class PlayerMovement : MonoBehaviour
 
         scimitar.attacking = false;
         attackLockCoroutine = null;
+        canMove = true;
+
+        MouvementDirection = currentInputDirection;
+
+        if (currentInputDirection != Vector2.zero)
+        {
+            accelerating = true;
+            slowingDown = false;
+        }
+        else
+        {
+            MouvementDirection = Vector2.zero;
+            accelerating = false;
+            slowingDown = false;
+        }
+
+        UpdateDirectionIndicator(MouvementDirection);
+        UpdateMovementState();
     }
     public void ApplyAttackBoost(Vector2 attackDirection, float multiplier = 1f)
     {
@@ -222,7 +299,12 @@ public class PlayerMovement : MonoBehaviour
     }
     public void LockMovement()
     {
+<<<<<<< HEAD
         movementDirection = Vector2.zero;
+=======
+        previousMovementDirection = MouvementDirection;
+        MouvementDirection = Vector2.zero;
+>>>>>>> Zone-3
 
         accelerating = false;
         slowingDown = false;
@@ -334,12 +416,19 @@ public class PlayerMovement : MonoBehaviour
     public void OnAim(InputAction.CallbackContext context)
     {
         if (context.started)
-        { 
+        {
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
             canMove = false;
+
+            currentInputDirection = Vector2.zero;
+            MouvementDirection = Vector2.zero;
+
+            accelerating = false;
+            slowingDown = false;
+            isChanging = false;
+
             directionIndicator.SetActive(false);
-            
         }
         else if (context.canceled)
         {
