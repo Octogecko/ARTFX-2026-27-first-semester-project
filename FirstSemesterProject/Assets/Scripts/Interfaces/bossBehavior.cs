@@ -19,6 +19,7 @@ public class bossBehavior : MonoBehaviour
     }
     // Thrusting atk
 
+
     // Swipe atk
 
     // 
