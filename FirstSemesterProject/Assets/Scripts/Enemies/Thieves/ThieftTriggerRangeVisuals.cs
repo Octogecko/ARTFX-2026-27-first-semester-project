@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer), typeof(PolygonCollider2D))]
 public class ThieftTriggerRangeVisuals : MonoBehaviour
 {
     [SerializeField] private float viewRadius = 5f;
@@ -8,17 +8,35 @@ public class ThieftTriggerRangeVisuals : MonoBehaviour
     [SerializeField] private int segments = 30;
 
     private Mesh mesh;
+    private PolygonCollider2D polygon;
+    private ThieveBehavior thief;
 
-    private void Start()
+    private void Awake()
     {
+        thief = GetComponentInParent<ThieveBehavior>();
+
+        polygon = GetComponent<PolygonCollider2D>();
+        polygon.isTrigger = true;
+
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
 
         GenerateMesh();
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player"))
+            return;
+
+        if (thief != null)
+            thief.StartChasing(other.transform);
+    }
+
     private void GenerateMesh()
     {
+        segments = Mathf.Max(3, segments);
+
         Vector3[] vertices = new Vector3[segments + 2];
         int[] triangles = new int[segments * 3];
 
@@ -47,24 +65,21 @@ public class ThieftTriggerRangeVisuals : MonoBehaviour
             }
         }
 
-        // Generate visual mesh
         mesh.vertices = vertices;
         mesh.triangles = triangles;
         mesh.RecalculateNormals();
 
-        // Generate 2D collider
-        PolygonCollider2D polygon = GetComponent<PolygonCollider2D>();
-
         Vector2[] colliderPoints = new Vector2[segments + 2];
 
-        colliderPoints[0] = Vector2.zero;
-
-        for (int i = 0; i <= segments; i++)
-        {
-            colliderPoints[i + 1] = vertices[i + 1];
-        }
+        for (int i = 0; i < vertices.Length; i++)
+            colliderPoints[i] = vertices[i];
 
         polygon.points = colliderPoints;
-        polygon.isTrigger = true;
+    }
+
+    private void OnDestroy()
+    {
+        if (mesh != null)
+            Destroy(mesh);
     }
 }

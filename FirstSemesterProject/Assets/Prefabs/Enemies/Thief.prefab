@@ -65,7 +65,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1246915392553310368}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -173,7 +173,6 @@ GameObject:
   - component: {fileID: 5844712716601572682}
   - component: {fileID: 1754002413544711541}
   - component: {fileID: 2602582955524511488}
-  - component: {fileID: 6063711895245748814}
   m_Layer: 3
   m_Name: Thief
   m_TagString: Untagged
@@ -195,6 +194,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4254753140252185926}
+  - {fileID: 1386300249018987198}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2978141558863394165
@@ -313,8 +313,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.016261876}
-  m_Size: {x: 0.9096203, y: 1.8225707}
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1, y: 1.85}
   m_Direction: 0
 --- !u!114 &1754002413544711541
 MonoBehaviour:
@@ -330,16 +330,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThieveBehavior
   minWaitTime: 4
   maxWaitTime: 3
-  hoverRange: 5
+  hoverRange: 8
   movementSpeed: 2
+  patrolStepDistance: 3
   maxAttempts: 15
   destinationCheckRadius: 0.3
   walls:
     serializedVersion: 2
     m_Bits: 64
+  chaseSpeed: 3.5
+  maxAggroRange: 11
+  returnSpeed: 2.5
+  thieftPathFinding: {fileID: 8747975600206703616}
+  pathUpdateInterval: 0.25
+  waypointReachDistance: 0.1
+  targetRepathDistance: 0.5
   thiefAnimator: {fileID: 5209351630616681508}
   thiefSprite: {fileID: 2978141558863394165}
   visionArc: {fileID: 4254753140252185926}
+  stuckCheckInterval: 0.5
+  minimumMovementDistance: 0.05
 --- !u!50 &2602582955524511488
 Rigidbody2D:
   serializedVersion: 5
@@ -363,19 +373,59 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &6063711895245748814
+--- !u!1 &1735276131678849049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1386300249018987198}
+  - component: {fileID: 8747975600206703616}
+  m_Layer: 3
+  m_Name: ThieftPathFindingGrid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1386300249018987198
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735276131678849049}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6072681979174903928}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8747975600206703616
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434972520082791850}
+  m_GameObject: {fileID: 1735276131678849049}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
+  m_Script: {fileID: 11500000, guid: 85f502a3e3debd6448584e54ccca3cb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
+  m_EditorClassIdentifier: Assembly-CSharp::PathFinding
+  gridWorldSize: {x: 30, y: 30}
+  nodeSize: 0.1
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 80
+  agentSize: {x: 1.1, y: 1.95}
+  agentDirection: 0
+  targetSnapDistance: 1.5
