@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -92,13 +93,13 @@ public class PlayerLife : MonoBehaviour
             Animator heart;
             if (hp % 2 == 0)
             {
-                heart = hearts.transform.GetChild(hp / 2 + 1).GetComponent<Animator>();
+                heart = hearts.transform.GetChild(hp / 2).GetComponent<Animator>();
                 heart.SetTrigger("HealFully");
                 hp += 2;
             }
             else
             {
-                heart = hearts.transform.GetChild((hp + 1) / 2 + 1).GetComponent<Animator>();
+                heart = hearts.transform.GetChild((hp + 1) / 2).GetComponent<Animator>();
                 heart.SetTrigger("HealHalf");
                 hp++;
             }
@@ -180,14 +181,60 @@ public class PlayerLife : MonoBehaviour
 
     public void Hurt(int damage)
     {
-        //Debug.Log("TEST " + heartImage);
-        hearts.transform.GetChild(hp % 2).transform.GetChild(heartImage).GetComponent<Image>().enabled = false;
+        StartCoroutine(HurtUIAnimation(damage, hp));
         hp -= damage;
-
 
         if (hp <= 0)
         {
             Death();
+        }
+    }
+
+    IEnumerator HurtUIAnimation(int damage, int visualHP)
+    {
+        while (damage != 0)
+        {
+            Animator heart;
+            if (damage > 1)
+            {
+                if (hp % 2 == 0)
+                {
+                    heart = hearts.transform.GetChild(visualHP / 2 - 1).GetComponent<Animator>();
+                    heart.SetTrigger("DamageFully");
+                    damage -= 2;
+                    visualHP -= 2;
+                }
+                else
+                {
+                    heart = hearts.transform.GetChild((visualHP + 1) / 2 - 1).GetComponent<Animator>();
+                    heart.SetTrigger("DamageHalf");
+                    damage--;
+                    visualHP--;
+                }
+                while (!heart.GetBool("Done"))
+                {
+                    Debug.Log('a');
+                    yield return new WaitForEndOfFrame();
+                }
+                heart.SetBool("Done", false);
+            }
+            else
+            {
+                if (hp % 2 == 0)
+                {
+                    heart = hearts.transform.GetChild(visualHP / 2 - 1).GetComponent<Animator>();
+                    heart.SetTrigger("DamageRightHalf");
+                }
+                else
+                {
+                    heart = hearts.transform.GetChild((visualHP + 1) / 2 - 1).GetComponent<Animator>();
+                    Debug.Log(heart.name);
+                    heart.SetTrigger("DamageLeftHalf");
+                }
+                damage--;
+                visualHP--;
+            }
+
         }
     }
 
@@ -200,7 +247,7 @@ public class PlayerLife : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Hurt();
+            Hurt(2);
         }
     }
 
