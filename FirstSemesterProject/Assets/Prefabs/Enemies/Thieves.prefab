@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2753702794487955822}
   - component: {fileID: 7935516435336141005}
   - component: {fileID: 4874331544802335837}
+  - component: {fileID: 5831643065036844313}
   m_Layer: 3
   m_Name: Thieves
   m_TagString: Untagged
@@ -36,6 +37,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5281581552354201968}
+  - {fileID: 8389081289040717709}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5198345003969534080
@@ -136,11 +138,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b5b85a3de300c84bb1f07bfa5436003, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThievesBehavior
-  movementSpeed: 3
+  movementSpeed: 1
   patrolRadius: 9
   patrolStepDistance: 15
-  minWaitTime: 1
-  maxWaitTime: 1
+  minWaitTime: 3
+  maxWaitTime: 6
   arrivalDistance: 0.1
   maxAttempts: 20
   pathfinding: {fileID: 8649334019157801309}
@@ -151,7 +153,15 @@ MonoBehaviour:
     m_Bits: 64
   thiefAnimator: {fileID: 5198345003969534080}
   thiefSprite: {fileID: 7935516435336141005}
-  visionArc: {fileID: 0}
+  visionArc: {fileID: 8389081289040717709}
+  chaseSpeed: 2.5
+  maxAggroRange: 20
+  maxAttackRange: 1.5
+  chasePathUpdateInterval: 0.3
+  movingAggroRange: 12
+  attackRangeStep: 0.1
+  attackRangeRetryInterval: 0.5
+  maxFailedAttackPositionAttempts: 3
 --- !u!212 &7935516435336141005
 SpriteRenderer:
   serializedVersion: 3
@@ -224,6 +234,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e8bf27ababefb4e80291d72b1e8f8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMovement
+--- !u!114 &5831643065036844313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759452731954580509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 391e55c06307eba4297dc1b877c6f67e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThiefVision
+  visionRadius: 6
+  visionAngle: 90
+  proximityRadius: 0.1
+  visionDirection: {fileID: 8389081289040717709}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &2258543606552869926
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,9 +297,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85f502a3e3debd6448584e54ccca3cb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
-  gridWorldSize: {x: 30, y: 30}
+  gridWorldSize: {x: 40, y: 40}
   nodeSize: 0.4
   walls:
     serializedVersion: 2
     m_Bits: 64
   agentSize: {x: 1, y: 1.8}
+  targetSnapDistance: 1.5
+--- !u!1 &2493353470252306384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8389081289040717709}
+  m_Layer: 3
+  m_Name: VisionArc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8389081289040717709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2493353470252306384}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 96387095675253325}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

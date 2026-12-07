@@ -30,6 +30,27 @@ public class ThieveBehavior : MonoBehaviour
     [SerializeField] private SpriteRenderer thiefSprite;
     [SerializeField] private Transform visionArc;
 
+    [Header("Aggro Settings")]
+    [SerializeField] private float chaseSpeed = 3.5f;
+    [SerializeField] private float maxAggroRange = 7f;
+    [SerializeField] private float maxAttackRange = 1.5f;
+    [SerializeField] private float chasePathUpdateInterval = 0.3f;
+    [SerializeField] private float movingAggroRange = 5f;
+
+    [Header("Attack Position Fallback")]
+    [SerializeField] private float attackRangeStep = 0.1f;
+    [SerializeField] private float attackRangeRetryInterval = 0.5f;
+    [SerializeField] private int maxFailedAttackPositionAttempts = 3;
+
+    private int failedAttackPositionAttempts;
+    private float nextAttackPositionRetry;
+    private float currentAttackRange;
+
+    bool isChasing = false;
+
+    private Transform playerTarget;
+    private float nextChasePathUpdate;
+
     private Vector2 facingDirection = Vector2.down;
     private Rigidbody2D rb;
     private CapsuleCollider2D capsuleCollider;
@@ -64,8 +85,14 @@ public class ThieveBehavior : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isChasing)
+        {
+            ChasePlayer();
+            return;
+        }
+
         if (isMoving)
-            MoveAlongPath();
+            MoveAlongPath(movementSpeed);
     }
 
     // =========================
@@ -83,13 +110,15 @@ public class ThieveBehavior : MonoBehaviour
             yield return new WaitForSeconds(
                 Random.Range(minWaitTime, maxWaitTime)
             );
+            if (isChasing)
+                continue;
 
             if (!FindDestination())
                 continue;
 
             isMoving = true;
 
-            while (isMoving)
+            while (isMoving && !isChasing)
                 yield return null;
         }
     }
@@ -160,25 +189,29 @@ public class ThieveBehavior : MonoBehaviour
         nextPathRefresh = Time.time + pathRefreshInterval;
     }
 
-    private void MoveAlongPath()
+    private void MoveAlongPath(float speed)
     {
-        if (Time.time >= nextPathRefresh)
+        // Only refresh paths during patrol.
+        // ChasePlayer() manages its own path refresh.
+        if (!isChasing && Time.time >= nextPathRefresh)
         {
             RefreshPath();
 
             if (currentPath == null || currentPath.Count == 0)
             {
                 rb.linearVelocity = Vector2.zero;
+                SetMovingAnimation(false);
                 return;
             }
         }
+
         if (currentPath == null || currentPath.Count == 0)
         {
             StopMovement();
             return;
         }
 
-        // Skip waypoints already reached.
+        // Skip reached waypoints.
         while (currentWaypoint < currentPath.Count &&
                Vector2.Distance(
                    rb.position,
@@ -188,7 +221,7 @@ public class ThieveBehavior : MonoBehaviour
             currentWaypoint++;
         }
 
-        // Destination reached.
+        // Path completed.
         if (currentWaypoint >= currentPath.Count)
         {
             StopMovement();
@@ -196,13 +229,14 @@ public class ThieveBehavior : MonoBehaviour
         }
 
         Vector2 target = currentPath[currentWaypoint];
-
         Vector2 direction = target - rb.position;
 
         if (direction.sqrMagnitude > 0.001f)
         {
             direction.Normalize();
-            rb.linearVelocity = direction * movementSpeed;
+
+            rb.linearVelocity = direction * speed;
+
             UpdateAnimation(direction);
             SetMovingAnimation(true);
         }
@@ -222,6 +256,199 @@ public class ThieveBehavior : MonoBehaviour
         isMoving = false;
 
         SetMovingAnimation(false);
+    }
+
+    ///=========================
+    /// AGGRO
+    ///=========================
+
+    public void StartChasing(Transform player)
+    {
+        if (player == null || isChasing)
+            return;
+
+        playerTarget = player;
+        isChasing = true;
+
+        // Cancel current patrol path.
+        currentPath = null;
+        currentWaypoint = 0;
+
+        rb.linearVelocity = Vector2.zero;
+
+        nextChasePathUpdate = 0f;
+
+        SetMovingAnimation(false);
+
+        Debug.Log("THIEF ENTERED CHASE STATE");
+    }
+
+    private void ChasePlayer()
+    {
+        if (playerTarget == null)
+        {
+            StopChasing();
+            return;
+        }
+
+        float distanceFromThief = Vector2.Distance(
+        rb.position,
+        playerTarget.position
+        );
+
+        float distanceFromStart = Vector2.Distance(
+            startingPosition,
+            playerTarget.position
+        );
+
+        // Original range has absolute priority.
+        if (distanceFromStart > maxAggroRange)
+        {
+            StopChasing();
+            return;
+        }
+
+        // Moving range controls the active chase.
+        if (distanceFromThief > movingAggroRange)
+        {
+            StopChasing();
+            return;
+        }
+
+        // Already within attack distance.
+        if (distanceFromThief <= maxAttackRange)
+        {
+            rb.linearVelocity = Vector2.zero;
+            currentPath = null;
+            currentWaypoint = 0;
+
+            SetMovingAnimation(false);
+            return;
+        }
+
+        // Calculate direction only once per path calculation.
+        if (currentPath == null ||
+            Time.time >= nextChasePathUpdate)
+        {
+            nextChasePathUpdate =
+                Time.time + chasePathUpdateInterval;
+
+            // Always retry the preferred attack distance first.
+            currentAttackRange = maxAttackRange;
+
+            Vector2 direction =
+                (rb.position - (Vector2)playerTarget.position).normalized;
+
+            // Start with the preferred attack distance.
+            if (currentPath == null)
+            {
+                currentAttackRange = maxAttackRange;
+                failedAttackPositionAttempts = 0;
+            }
+
+            bool foundPath = false;
+
+            // Try progressively smaller distances.
+            while (currentAttackRange >= 0f)
+            {
+                Vector2 attackPosition =
+                    (Vector2)playerTarget.position +
+                    direction * currentAttackRange;
+                Debug.Log(
+                $"TRYING ATTACK RANGE: {currentAttackRange:F1} | " +
+                $"TARGET: {attackPosition}"
+);
+
+                List<Vector2> newPath = pathfinding.FindPath(
+                    rb.position,
+                    attackPosition
+                );
+
+                if (newPath != null && newPath.Count > 0)
+                {
+                    currentPath = newPath;
+                    currentWaypoint = 0;
+                    foundPath = true;
+
+                    Debug.Log(
+                        $"CHASE PATH FOUND | Attack distance: {currentAttackRange:F1}"
+                    );
+
+                    break;
+                }
+                Debug.Log(
+                $"FAILED AT RANGE: {currentAttackRange:F1}"
+                );
+                currentAttackRange -= attackRangeStep;
+                currentAttackRange = Mathf.Max(0f, currentAttackRange);
+
+                if (currentAttackRange == 0f)
+                {
+                    List<Vector2> finalPath = pathfinding.FindPath(
+                        rb.position,
+                        (Vector2)playerTarget.position
+                    );
+
+                    if (finalPath != null && finalPath.Count > 0)
+                    {
+                        currentPath = finalPath;
+                        currentWaypoint = 0;
+                        foundPath = true;
+                    }
+
+                    break;
+                }
+            }
+
+            if (!foundPath)
+            {
+                failedAttackPositionAttempts++;
+
+                currentPath = null;
+
+                Debug.LogWarning(
+                    $"NO CHASE PATH | Attempt: {failedAttackPositionAttempts}"
+                );
+
+                if (failedAttackPositionAttempts >= maxFailedAttackPositionAttempts)
+                {
+                    StopChasing();
+                    return;
+                }
+
+                nextChasePathUpdate =
+                    Time.time + attackRangeRetryInterval;
+
+                return;
+            }
+        }
+
+        if (currentPath != null && currentPath.Count > 0)
+        {
+            MoveAlongPath(chaseSpeed);
+        }
+    }
+
+    private void StopChasing()
+    {
+        isChasing = false;
+        playerTarget = null;
+
+        currentPath = null;
+        currentWaypoint = 0;
+
+        rb.linearVelocity = Vector2.zero;
+
+        isMoving = false;
+
+        failedAttackPositionAttempts = 0;
+        currentAttackRange = maxAttackRange;
+
+        nextPathRefresh = 0f;
+
+        SetMovingAnimation(false);
+
+        Debug.Log("THIEF RETURNED TO PATROL");
     }
 
     ///=========================
@@ -301,6 +528,12 @@ public class ThieveBehavior : MonoBehaviour
 
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(center, patrolRadius);
+
+        Gizmos.color = Color.indianRed;
+        Gizmos.DrawWireSphere(center, maxAggroRange);
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(transform.position, movingAggroRange);
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(destination, 0.15f);

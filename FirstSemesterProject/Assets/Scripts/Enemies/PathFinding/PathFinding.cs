@@ -13,6 +13,7 @@ public class Pathfinding : MonoBehaviour
 
     [Header("Agent Dimensions")]
     [SerializeField] private Vector2 agentSize = new Vector2(1.1f, 1.95f);
+    [SerializeField] private float targetSnapDistance = 1.5f;
     private CapsuleDirection2D agentDirection =
         CapsuleDirection2D.Vertical;
 
@@ -255,7 +256,9 @@ public class Pathfinding : MonoBehaviour
     private Node GetNearestWalkableNode(Vector2 position)
     {
         Node closestNode = null;
-        float closestDistance = float.MaxValue;
+
+        float closestDistance =
+            targetSnapDistance * targetSnapDistance;
 
         foreach (Node node in grid)
         {
