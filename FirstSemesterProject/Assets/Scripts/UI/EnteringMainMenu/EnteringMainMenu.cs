@@ -1,27 +1,28 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class EnteringMainMenu : MonoBehaviour, IInteraction
+public class EnteringMainMenu : MonoBehaviour
 {
-    public Button enterMainMenu;
-    public Animator animator;
+    public Image blackScreen;
 
-    public IEnumerator FadingScreen(Animator animator, string state)
+    public void ScreenFade()
     {
-        animator.Play(state);
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(state));
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0));
-
-        gameObject.transform.GetChild(0).GetComponent<Animator>().Play("BlackScreenFade");
+        Invoke("GoBlack", 1f);
     }
 
-    void IInteraction.Interact()
+    /*public IEnumerator FadingScreen(Animator animator, string state)
+     {
+         animator.Play(state);
+         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(state));
+         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0));
+
+         //gameObject.transform.GetChild(0).GetComponent<Animator>().Play("BlackScreenFade");
+     }*/
+
+    public void GoBlack()
     {
-        //Lancement de l'animation
-        StartCoroutine(FadingScreen(animator, "METTRE LE NOM DE L'ETAT DE L'ANIM"));
+        blackScreen.color = new Color(0, 0, 0, Mathf.MoveTowards(blackScreen.GetComponent<Image>().color.a, 1f, Time.deltaTime / 1.5f));
         SceneManager.LoadScene("Main menu");
     }
-
 }
