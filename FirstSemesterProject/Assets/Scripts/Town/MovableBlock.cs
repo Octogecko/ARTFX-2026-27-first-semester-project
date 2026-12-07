@@ -1,51 +1,68 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class MovableBlock : MonoBehaviour, IGrab
 {
-    enum Direction { Top, Bottom, Right, Left };
+    [SerializeField] private float Distance = 4f;     
+    [SerializeField] private float PullSpeed = 5f;     
+    [SerializeField] private LayerMask obstacleLayers; 
 
-    private bool dragging;
-    [SerializeField] private float Distance;
-    [SerializeField] private Direction direction;
-    private Vector3 BasePos;
-    private Vector3 MouvementDirection;
+    private Collider2D col;
+    private ContactFilter2D filter;
+    private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
+    private const float Skin = 0.01f;
 
-    private void Start()
+    void Awake()
     {
-        BasePos = transform.parent.position;
+        col = GetComponent<Collider2D>();
 
-        switch (direction)
-        {
-            case Direction.Top:
-                MouvementDirection = new Vector3(0, Distance, 0);
-                break;
-            case Direction.Bottom:
-                MouvementDirection = new Vector3(0, -Distance, 0);
-                break;
-            case Direction.Right:
-                MouvementDirection = new Vector3(Distance, 0, 0);
-                break;
-            case Direction.Left:
-                MouvementDirection = new Vector3(-Distance, 0, 0);
-                break;
-        }
+        filter = new ContactFilter2D();
+        filter.useTriggers = false;
+        filter.useLayerMask = true;
+        filter.SetLayerMask(obstacleLayers);
     }
+
     void IGrab.Grabbed(GrapplingHook grapplingHook)
     {
         StopAllCoroutines();
-        StartCoroutine(Move(grapplingHook));
-    }
-    IEnumerator Move(GrapplingHook grapplingHook)
-    {
-        while (Vector3.Distance(BasePos, transform.position) < Distance)
-        {
-            Debug.Log(Vector3.Distance(BasePos, transform.position));
-            transform.parent.position += MouvementDirection.normalized  * Time.fixedDeltaTime;
-            yield return new WaitForEndOfFrame();
-        }
-       
+        StartCoroutine(Pull(grapplingHook));
     }
 
+    IEnumerator Pull(GrapplingHook grapplingHook)
+    {
+        Transform block = transform.parent;
+
+        Vector3 dir = grapplingHook.transform.position - block.position;
+        dir.z = 0f;
+        dir.Normalize();
+
+        float remaining = Distance;
+
+        while (remaining > 0f)
+        {
+            float step = Mathf.Min(PullSpeed * Time.deltaTime, remaining);
+
+            
+            int count = col.Cast(dir, filter, hits, step + Skin);
+            float allowed = step;
+            bool blocked = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                
+                if (hits[i].collider.transform.IsChildOf(block)) continue;
+
+                allowed = Mathf.Min(allowed, Mathf.Max(0f, hits[i].distance - Skin));
+                blocked = true;
+            }
+
+            block.position += dir * allowed;
+            Physics2D.SyncTransforms();
+
+            if (blocked) yield break;   
+
+            remaining -= step;
+            yield return null;
+        }
+    }
 }
