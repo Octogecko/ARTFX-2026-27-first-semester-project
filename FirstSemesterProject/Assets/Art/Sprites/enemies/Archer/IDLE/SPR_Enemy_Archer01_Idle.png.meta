@@ -125,12 +125,12 @@ TextureImporter:
       name: SPR_Enemy_Archer01_Idle_0
       rect:
         serializedVersion: 2
-        x: 37
-        y: 15
-        width: 171
-        height: 325
+        x: 0
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,12 +147,12 @@ TextureImporter:
       name: SPR_Enemy_Archer01_Idle_1
       rect:
         serializedVersion: 2
-        x: 313
-        y: 15
-        width: 165
-        height: 330
+        x: 270
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -169,12 +169,12 @@ TextureImporter:
       name: SPR_Enemy_Archer01_Idle_2
       rect:
         serializedVersion: 2
-        x: 585
-        y: 15
-        width: 163
-        height: 335
+        x: 540
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,12 +191,12 @@ TextureImporter:
       name: SPR_Enemy_Archer01_Idle_3
       rect:
         serializedVersion: 2
-        x: 847
-        y: 15
-        width: 171
-        height: 325
+        x: 810
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a0b24a6193ed1d94e8318ac6c824b745
     internalID: 0
     vertices: []
     indices: 
@@ -221,7 +221,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":270.0,"y":360.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       SPR_Enemy_Archer01_Idle_0: 3799771932053163724
       SPR_Enemy_Archer01_Idle_1: -4951878002912834410
