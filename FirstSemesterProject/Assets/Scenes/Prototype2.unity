@@ -985,7 +985,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
   m_PrefabInstance: {fileID: 1234445405}
   m_PrefabAsset: {fileID: 0}
-
 --- !u!1 &1374572033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1131,7 +1130,7 @@ RectTransform:
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 1989436660}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1628,7 +1627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: maxHP
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: hearts
@@ -1644,7 +1643,7 @@ PrefabInstance:
       objectReference: {fileID: 3920077295843228777}
     - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: startingHP
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6929902144012400160, guid: 72f4b5643ebfa214ba9e27aec3dcf386, type: 3}
       propertyPath: heartPrefab
@@ -3272,3 +3271,4 @@ SceneRoots:
   - {fileID: 721611395}
   - {fileID: 1801761614}
   - {fileID: 1374572036}
+  - {fileID: 1451643408}
