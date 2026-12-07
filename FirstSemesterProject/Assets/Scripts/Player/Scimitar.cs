@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Scimitar : MonoBehaviour
 {
-    public Quaternion attackRotation;
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
@@ -87,10 +86,18 @@ public class Scimitar : MonoBehaviour
         attackActive = true;
         attacking = true;
 
-        attackRotation = player.rotation;
 
-        Vector2 attackDirection = player.right;
-
+        Vector2 attackDirection = player.GetComponent<PlayerMovement>().SpriteDirection;
+        float angle;
+        if (attackDirection == Vector2.down)
+        {
+            angle = -90f;
+        }
+        else
+        {
+            angle = Vector2.Angle(player.transform.right, attackDirection);
+        }
+        transform.parent.rotation = Quaternion.Euler(0, 0, angle);
         movement.ApplyAttackBoost(attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
