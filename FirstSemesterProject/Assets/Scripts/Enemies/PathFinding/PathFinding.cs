@@ -1,5 +1,6 @@
-using UnityEngine;
+
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Pathfinding : MonoBehaviour
 {
@@ -8,42 +9,39 @@ public class Pathfinding : MonoBehaviour
     [SerializeField] private float nodeSize = 0.5f;
 
     [Header("Obstacle Settings")]
-    [SerializeField] private LayerMask obstacleLayers;
+    [SerializeField] private LayerMask walls;
+
     [Header("Agent Dimensions")]
     [SerializeField] private Vector2 agentSize = new Vector2(1.1f, 1.95f);
-    [SerializeField]
     private CapsuleDirection2D agentDirection =
         CapsuleDirection2D.Vertical;
-    [SerializeField] private float targetSnapDistance = 1.5f;
-
-    private Node[,] grid;
-
-    private int gridSizeX;
-    private int gridSizeY;
 
     private class Node
     {
-        public Vector2 worldPosition;
+        public Vector2 position;
         public bool walkable;
-
-        public int gridX;
-        public int gridY;
+        public int x;
+        public int y;
 
         public int gCost;
         public int hCost;
-
         public Node parent;
 
         public int fCost => gCost + hCost;
 
-        public Node(Vector2 position, bool isWalkable, int x, int y)
+        public Node(Vector2 position, bool walkable, int x, int y)
         {
-            worldPosition = position;
-            walkable = isWalkable;
-            gridX = x;
-            gridY = y;
+            this.position = position;
+            this.walkable = walkable;
+            this.x = x;
+            this.y = y;
         }
     }
+
+    private Node[,] grid;
+    private int gridX;
+    private int gridY;
+    private Vector2 bottomLeft;
 
     private void Awake()
     {
@@ -52,37 +50,34 @@ public class Pathfinding : MonoBehaviour
 
     private void CreateGrid()
     {
-        if (nodeSize <= 0)
-            return;
+        gridX = Mathf.CeilToInt(gridWorldSize.x / nodeSize);
+        gridY = Mathf.CeilToInt(gridWorldSize.y / nodeSize);
 
-        gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeSize);
-        gridSizeY = Mathf.RoundToInt(gridWorldSize.y / nodeSize);
+        grid = new Node[gridX, gridY];
 
-        grid = new Node[gridSizeX, gridSizeY];
+        bottomLeft = (Vector2)transform.position
+            - gridWorldSize / 2f;
 
-        Vector2 bottomLeft =
-            (Vector2)transform.position -
-            Vector2.right * gridWorldSize.x / 2f -
-            Vector2.up * gridWorldSize.y / 2f;
-
-        for (int x = 0; x < gridSizeX; x++)
+        for (int x = 0; x < gridX; x++)
         {
-            for (int y = 0; y < gridSizeY; y++)
+            for (int y = 0; y < gridY; y++)
             {
-                Vector2 worldPoint = bottomLeft +
-                    Vector2.right * (x * nodeSize + nodeSize / 2f) +
-                    Vector2.up * (y * nodeSize + nodeSize / 2f);
+                Vector2 position = bottomLeft +
+                    new Vector2(
+                        (x + 0.5f) * nodeSize,
+                        (y + 0.5f) * nodeSize
+                    );
 
                 bool walkable = !Physics2D.OverlapCapsule(
-                worldPoint,
-                agentSize,
-                agentDirection,
-                0f,
-                obstacleLayers
+                    position,
+                    agentSize,
+                    agentDirection,
+                    0f,
+                    walls
                 );
 
                 grid[x, y] = new Node(
-                    worldPoint,
+                    position,
                     walkable,
                     x,
                     y
@@ -93,53 +88,24 @@ public class Pathfinding : MonoBehaviour
 
     public List<Vector2> FindPath(Vector2 start, Vector2 target)
     {
-        return CalculatePath(start, target, false, Vector2.zero, 0f);
-    }
-
-    public List<Vector2> FindPatrolPath(
-        Vector2 start,
-        Vector2 target,
-        Vector2 patrolCenter,
-        float patrolRadius)
-    {
-        return CalculatePath(
-            start,
-            target,
-            true,
-            patrolCenter,
-            patrolRadius
-        );
-    }
-
-    private List<Vector2> CalculatePath(
-        Vector2 start,
-        Vector2 target,
-        bool restrictArea,
-        Vector2 areaCenter,
-        float areaRadius)
-    {
         Node startNode = GetNode(start);
 
-        if (startNode == null || !startNode.walkable)
+        if (startNode == null)
             return null;
 
-        Node targetNode = GetNode(target);
-
-        if (targetNode == null || !targetNode.walkable ||
-            (restrictArea && !IsInsideArea(targetNode, areaCenter, areaRadius)))
+        if (!startNode.walkable)
         {
-            targetNode = GetNearestWalkableNode(
-                target,
-                restrictArea,
-                areaCenter,
-                areaRadius
-            );
+            startNode = GetNearestWalkableNode(start);
         }
 
-        if (targetNode == null)
+        if (startNode == null)
+            return null;
+        Node targetNode = GetNode(target);
+
+        if (startNode == null || targetNode == null)
             return null;
 
-        if (restrictArea && !IsInsideArea(startNode, areaCenter, areaRadius))
+        if (!startNode.walkable || !targetNode.walkable)
             return null;
 
         foreach (Node node in grid)
@@ -152,48 +118,45 @@ public class Pathfinding : MonoBehaviour
         startNode.gCost = 0;
         startNode.hCost = GetDistance(startNode, targetNode);
 
-        List<Node> openSet = new List<Node>();
+        List<Node> openSet = new List<Node> { startNode };
         HashSet<Node> closedSet = new HashSet<Node>();
-
-        openSet.Add(startNode);
 
         while (openSet.Count > 0)
         {
-            Node currentNode = openSet[0];
+            Node current = openSet[0];
 
-            for (int i = 1; i < openSet.Count; i++)
+            foreach (Node node in openSet)
             {
-                if (openSet[i].fCost < currentNode.fCost ||
-                    (openSet[i].fCost == currentNode.fCost &&
-                     openSet[i].hCost < currentNode.hCost))
+                if (node.fCost < current.fCost ||
+                    (node.fCost == current.fCost &&
+                     node.hCost < current.hCost))
                 {
-                    currentNode = openSet[i];
+                    current = node;
                 }
             }
 
-            openSet.Remove(currentNode);
-            closedSet.Add(currentNode);
+            openSet.Remove(current);
+            closedSet.Add(current);
 
-            if (currentNode == targetNode)
+            if (current == targetNode)
                 return RetracePath(startNode, targetNode);
 
-            foreach (Node neighbour in GetNeighbours(currentNode))
+            foreach (Node neighbour in GetNeighbours(current))
             {
-                if (!neighbour.walkable || closedSet.Contains(neighbour))
+                if (!neighbour.walkable ||
+                    closedSet.Contains(neighbour))
                     continue;
 
-                if (restrictArea &&
-                    !IsInsideArea(neighbour, areaCenter, areaRadius))
-                    continue;
-
-                int newCost = currentNode.gCost +
-                    GetDistance(currentNode, neighbour);
+                int newCost = current.gCost +
+                    GetDistance(current, neighbour);
 
                 if (newCost < neighbour.gCost)
                 {
                     neighbour.gCost = newCost;
-                    neighbour.hCost = GetDistance(neighbour, targetNode);
-                    neighbour.parent = currentNode;
+                    neighbour.hCost =
+                        GetDistance(neighbour, targetNode);
+
+                    neighbour.parent = current;
 
                     if (!openSet.Contains(neighbour))
                         openSet.Add(neighbour);
@@ -204,99 +167,21 @@ public class Pathfinding : MonoBehaviour
         return null;
     }
 
-    private bool IsInsideArea(
-        Node node,
-        Vector2 center,
-        float radius)
+    private Node GetNode(Vector2 position)
     {
-        float safeRadius = Mathf.Max(
-            0f,
-            radius - nodeSize * 0.7071f
+        int x = Mathf.FloorToInt(
+            (position.x - bottomLeft.x) / nodeSize
         );
 
-        return (node.worldPosition - center).sqrMagnitude
-               <= safeRadius * safeRadius;
-    }
+        int y = Mathf.FloorToInt(
+            (position.y - bottomLeft.y) / nodeSize
+        );
 
-    private Node GetNearestWalkableNode(
-        Vector2 position,
-        bool restrictArea,
-        Vector2 areaCenter,
-        float areaRadius)
-    {
-        Node closestNode = null;
+        if (x < 0 || x >= gridX ||
+            y < 0 || y >= gridY)
+            return null;
 
-        float closestDistance = float.MaxValue;
-
-        foreach (Node node in grid)
-        {
-            if (!node.walkable)
-                continue;
-
-            if (restrictArea &&
-                !IsInsideArea(node, areaCenter, areaRadius))
-                continue;
-
-            float distance =
-                (node.worldPosition - position).sqrMagnitude;
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestNode = node;
-            }
-        }
-
-        return closestNode;
-    }
-
-    private Node GetNearestWalkableNode(Vector2 position)
-    {
-        Node closestNode = null;
-
-        float closestDistance = targetSnapDistance * targetSnapDistance;
-
-        foreach (Node node in grid)
-        {
-            if (!node.walkable)
-                continue;
-
-            float distance =
-                (node.worldPosition - position).sqrMagnitude;
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestNode = node;
-            }
-        }
-
-        return closestNode;
-    }
-
-    private List<Vector2> RetracePath(Node startNode, Node endNode)
-    {
-        if (startNode == endNode)
-        {
-            return new List<Vector2> { endNode.worldPosition };
-        }
-
-        List<Vector2> path = new List<Vector2>();
-
-        Node currentNode = endNode;
-
-        while (currentNode != startNode)
-        {
-            if (currentNode.parent == null)
-                return null;
-
-            path.Add(currentNode.worldPosition);
-            currentNode = currentNode.parent;
-        }
-
-        path.Reverse();
-
-        return path;
+        return grid[x, y];
     }
 
     private List<Node> GetNeighbours(Node node)
@@ -310,18 +195,18 @@ public class Pathfinding : MonoBehaviour
                 if (x == 0 && y == 0)
                     continue;
 
-                int checkX = node.gridX + x;
-                int checkY = node.gridY + y;
+                int checkX = node.x + x;
+                int checkY = node.y + y;
 
-                if (checkX < 0 || checkX >= gridSizeX ||
-                    checkY < 0 || checkY >= gridSizeY)
+                if (checkX < 0 || checkX >= gridX ||
+                    checkY < 0 || checkY >= gridY)
                     continue;
 
                 // Prevent diagonal corner cutting.
                 if (x != 0 && y != 0)
                 {
-                    if (!grid[node.gridX + x, node.gridY].walkable ||
-                        !grid[node.gridX, node.gridY + y].walkable)
+                    if (!grid[node.x + x, node.y].walkable ||
+                        !grid[node.x, node.y + y].walkable)
                         continue;
                 }
 
@@ -332,40 +217,62 @@ public class Pathfinding : MonoBehaviour
         return neighbours;
     }
 
-    private Node GetNode(Vector2 worldPosition)
-    {
-        Vector2 bottomLeft =
-            (Vector2)transform.position -
-            Vector2.right * gridWorldSize.x / 2f -
-            Vector2.up * gridWorldSize.y / 2f;
-
-        int x = Mathf.FloorToInt(
-            (worldPosition.x - bottomLeft.x) / nodeSize);
-
-        int y = Mathf.FloorToInt(
-            (worldPosition.y - bottomLeft.y) / nodeSize);
-
-        if (x < 0 || x >= gridSizeX ||
-            y < 0 || y >= gridSizeY)
-            return null;
-
-        return grid[x, y];
-    }
-
     private int GetDistance(Node a, Node b)
     {
-        int dstX = Mathf.Abs(a.gridX - b.gridX);
-        int dstY = Mathf.Abs(a.gridY - b.gridY);
+        int dx = Mathf.Abs(a.x - b.x);
+        int dy = Mathf.Abs(a.y - b.y);
 
-        int diagonal = Mathf.Min(dstX, dstY);
-        int straight = Mathf.Abs(dstX - dstY);
+        int diagonal = Mathf.Min(dx, dy);
+        int straight = Mathf.Abs(dx - dy);
 
         return diagonal * 14 + straight * 10;
+    }
+
+    private List<Vector2> RetracePath(Node start, Node end)
+    {
+        List<Vector2> path = new List<Vector2>();
+
+        Node current = end;
+
+        while (current != start)
+        {
+            if (current.parent == null)
+                return null;
+
+            path.Add(current.position);
+            current = current.parent;
+        }
+
+        path.Reverse();
+
+        return path;
     }
 
     public void RefreshGrid()
     {
         CreateGrid();
+    }
+    private Node GetNearestWalkableNode(Vector2 position)
+    {
+        Node closestNode = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Node node in grid)
+        {
+            if (!node.walkable)
+                continue;
+
+            float distance =
+                (node.position - position).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestNode = node;
+            }
+        }
+
+        return closestNode;
     }
 
     private void OnDrawGizmosSelected()
