@@ -474,5 +474,10 @@ public class PlayerMovement : MonoBehaviour
             grapplingHookUnlocked = true;
             Destroy(collision.gameObject);
         }
+        if (collision.gameObject.tag == "Crate")
+        {
+            grapplingHookUnlocked = true;
+            Destroy(collision.gameObject);
+        }
     }
 }
