@@ -7,20 +7,12 @@ public class eventSystemScript : MonoBehaviour
     public Canvas Canva;
     public Button boutton;
     public EventSystem eventSystem;
-
-    void Start()
-    {
-       
-    }
-    void Update()
-    {
-
-    }
         
     public void OpenCanva()
     {
         Time.timeScale = 0;
         gameObject.SetActive(true);
-        eventSystem.SetSelectedGameObject(boutton.gameObject);        
+        eventSystem.SetSelectedGameObject(boutton.gameObject);
+        Debug.Log("the button on first selected is : " + eventSystem.firstSelectedGameObject);
     }
 }
