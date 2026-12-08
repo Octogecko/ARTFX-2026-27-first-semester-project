@@ -62,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
     private SpriteRenderer playerSprite;
 
     [Header("References")]
-    [SerializeField] private GameObject directionIndicator;
+    private GameObject directionIndicator;
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
@@ -73,6 +73,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false; // This SHOULD move
 
         _rb = GetComponent<Rigidbody2D>();
+        directionIndicator = transform.GetChild(0).GetChild(0).gameObject;
         scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
         scimitar.gameObject.SetActive(false);
         speed = baseSpeed;

@@ -9,7 +9,8 @@ public class StatueInteraction : MonoBehaviour, IInteraction
     void IInteraction.Interact()
     {
         Time.timeScale = 0;
-        canvas.gameObject.SetActive(true);
+        canvas.GetComponent<eventSystemScript>().OpenCanva();
+        InteractionUI.Instance.HideInteraction();
     }
 
 
