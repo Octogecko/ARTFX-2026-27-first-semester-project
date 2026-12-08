@@ -464,4 +464,14 @@ public class PlayerMovement : MonoBehaviour
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
         }
     }
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Djinn")
+        {
+            grapplingHookUnlocked = true;
+            Destroy(collision.gameObject);
+        }
+    }
 }
