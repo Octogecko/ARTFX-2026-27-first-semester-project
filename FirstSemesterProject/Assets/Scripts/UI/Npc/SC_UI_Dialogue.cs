@@ -33,7 +33,7 @@ public class SC_UI_Dialogue : MonoBehaviour,IInteraction
         if (!inInteraction)
         {
             currentDialogue = 0;
-            Time.timeScale = 0;
+            //Time.timeScale = 0;
             dialogue = Instantiate(DialoguePrefab);
             dialogue.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = Dialogues[currentDialogue];
             inInteraction = true;
@@ -47,14 +47,10 @@ public class SC_UI_Dialogue : MonoBehaviour,IInteraction
             }
             else
             {
+                dialogue.GetComponent<Animator>().SetTrigger("Close");
                 Time.timeScale = 1;
-                Destroy(dialogue.gameObject);
+                inInteraction = false;
             }
         }
-
-        
-
-
-
     }
 }
