@@ -5,10 +5,27 @@ using UnityEngine.UI;
 public class EnteringMainMenu : MonoBehaviour
 {
     public Image blackScreen;
+    bool goFade = false;
 
     public void ScreenFade()
     {
-        Invoke("GoBlack", 1f);
+        goFade = true;
+    }
+
+    private void Update()
+    {
+        if (!goFade)
+        {
+            return;
+        }
+        Color color = blackScreen.color;
+        color.a = Mathf.MoveTowards(color.a, 1f, Time.deltaTime / 1.5f);
+        blackScreen.color = color;
+        if (color.a > 1f)
+        {
+            goFade = false;
+        }
+        Invoke("ChangeScene", 2.0f);
     }
 
     /*public IEnumerator FadingScreen(Animator animator, string state)
@@ -20,9 +37,8 @@ public class EnteringMainMenu : MonoBehaviour
          //gameObject.transform.GetChild(0).GetComponent<Animator>().Play("BlackScreenFade");
      }*/
 
-    public void GoBlack()
+    public void ChangeScene()
     {
-        blackScreen.color = new Color(0, 0, 0, Mathf.MoveTowards(blackScreen.GetComponent<Image>().color.a, 1f, Time.deltaTime / 1.5f));
         SceneManager.LoadScene("Main menu");
     }
 }
