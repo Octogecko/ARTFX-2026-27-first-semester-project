@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using TMPro;
 using UnityEngine;
 
 public class SC_UI_Dialogue : MonoBehaviour,IInteraction
 {
-    public Canvas dialogue;
+    [SerializeField] private Canvas DialoguePrefab;
+    private Canvas dialogue;
     [SerializeField] private string interactionName;
     [SerializeField] private List<string> Dialogues;
     private int currentDialogue;
+    private bool inInteraction;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -27,10 +30,30 @@ public class SC_UI_Dialogue : MonoBehaviour,IInteraction
 
     void IInteraction.Interact()
     {
-        currentDialogue = 0;
-        Time.timeScale = 0;
-        dialogue.gameObject.SetActive(true);
-        Debug.Log("Q");
+        if (!inInteraction)
+        {
+            currentDialogue = 0;
+            Time.timeScale = 0;
+            dialogue = Instantiate(DialoguePrefab);
+            dialogue.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = Dialogues[currentDialogue];
+            inInteraction = true;
+        }
+        else
+        {
+            if (Dialogues.Count -1 != currentDialogue)
+            {
+                currentDialogue ++;
+                dialogue.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = Dialogues[currentDialogue];
+            }
+            else
+            {
+                Time.timeScale = 1;
+                Destroy(dialogue.gameObject);
+            }
+        }
+
+        
+
 
 
     }
