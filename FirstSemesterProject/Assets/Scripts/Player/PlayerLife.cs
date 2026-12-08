@@ -45,7 +45,7 @@ public class PlayerLife : MonoBehaviour
 
     public void UpgradeMaxHP()
     {
-        PlayerStats.HPLvl += 1;
+        PlayerStats.HPLvl++;
         isCalled = true;
         maxHP += 2;
 
@@ -59,15 +59,11 @@ public class PlayerLife : MonoBehaviour
     }
    
 
-    public void HealingCapacityUpgrade()
-    {
-        PlayerStats.HealLvl += 1;
-    }
 
 
-    public void Heal()
+    public void UseHealCapacity()
     {
-        int healing = Mathf.Clamp(PlayerStats.HealStrenghList[PlayerStats.HealLvl], 0, maxHP - hp);
+        int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
         StartCoroutine(HealAnimation(healing, hp));
         hp += healing;
 
@@ -196,7 +192,7 @@ public class PlayerLife : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Life"))
         {
-            Heal();
+            UseHealCapacity();
             collision.gameObject.SetActive(false);
             Destroy(collision.gameObject);
         }
