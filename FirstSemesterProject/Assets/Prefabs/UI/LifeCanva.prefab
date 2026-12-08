@@ -140,8 +140,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 162.60992, y: -43.951294}
-  m_SizeDelta: {x: 325.2097, y: 66.2503}
+  m_AnchoredPosition: {x: 35.609924, y: -47.951294}
+  m_SizeDelta: {x: 71.2097, y: 74.2503}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4943029260948311011
 CanvasRenderer:
@@ -215,6 +215,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3985240588883285884}
     m_Modifications:
+    - target: {fileID: 1296164196310223405, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1405248992579124946, guid: 0c2cc0ae9f00eb8428205b8f0844a8f3, type: 3}
     - target: {fileID: 4828455439390927346, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
       propertyPath: m_Name
       value: Full heart (1)
@@ -317,6 +321,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3985240588883285884}
     m_Modifications:
+    - target: {fileID: 1296164196310223405, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1405248992579124946, guid: 0c2cc0ae9f00eb8428205b8f0844a8f3, type: 3}
     - target: {fileID: 1296164196310223405, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
       propertyPath: m_PreserveAspect
       value: 1

@@ -37,7 +37,7 @@ public class SaveController : MonoBehaviour
             playerPosition = player.transform.position,
             sceneName = player.scene.name,
             hp = player.GetComponent<PlayerLife>().GetHp(),
-            heartImage = player.GetComponent<PlayerLife>().GetHeartImage(),
+            //heartImage = player.GetComponent<PlayerLife>().GetHeartImage(),
             potion = player.GetComponent<PlayerLife>().GetPotion(),
             potionImage = player.GetComponent<PlayerLife>().GetPotionImage()
         };
@@ -62,7 +62,7 @@ public class SaveController : MonoBehaviour
         }
 
         player.transform.position = saveData.playerPosition;
-        player.GetComponent<PlayerLife>().SetHp(saveData.hp, saveData.heartImage);
+        //player.GetComponent<PlayerLife>().SetHp(saveData.hp, saveData.heartImage);
         player.GetComponent<PlayerLife>().SetPotion(saveData.potion, saveData.potionImage);
     }
 }

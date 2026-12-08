@@ -62,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
     private SpriteRenderer playerSprite;
 
     [Header("References")]
-    [SerializeField] private GameObject directionIndicator;
+    private GameObject directionIndicator;
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
@@ -73,6 +73,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false; // This SHOULD move
 
         _rb = GetComponent<Rigidbody2D>();
+        directionIndicator = transform.GetChild(1).GetChild(0).gameObject;
         scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
         scimitar.gameObject.SetActive(false);
         speed = baseSpeed;
@@ -148,6 +149,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnMovement(InputAction.CallbackContext context)
     {
         Vector2 input = context.ReadValue<Vector2>();
+        UpdateDirectionIndicator(input);
         currentInputDirection = input;
         if (!canMove || scimitar.attacking)
             return;
@@ -202,7 +204,7 @@ public class PlayerMovement : MonoBehaviour
                 UpdateMovementState();
             }
 
-            UpdateDirectionIndicator(input);
+
         }
         else
         {
@@ -233,8 +235,7 @@ public class PlayerMovement : MonoBehaviour
 
         float alpha = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        directionIndicator.transform.parent.rotation =
-            Quaternion.Euler(0, 0, alpha);
+        directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
