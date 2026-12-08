@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4685821546394649365}
   - component: {fileID: 6525019250005921874}
   - component: {fileID: 3405797447356599661}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Scimitar
   m_TagString: Scimitar
   m_Icon: {fileID: 0}
@@ -197,7 +197,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3762685647744971925}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Scimitar Rotator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 161173684617707244}
   - component: {fileID: 1845811709095020837}
   - component: {fileID: 3229945802560514544}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: InteractionRange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -358,7 +358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 150223459069817466}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Triangle Rotator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8719431829234008821}
   - component: {fileID: 1665578951163979664}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DirectionIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 6204680748692833731}
   - component: {fileID: 8709751913795857706}
   - component: {fileID: 3071530574271375554}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -669,7 +669,7 @@ MonoBehaviour:
   timeBeforeDirectionChange: 0.08
   grapplingHookUnlocked: 1
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
-  crosshair: {fileID: 0}
+  crosshair: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
   hookCooldown: 0.5
   hookTimeSinceUsed: 0
   range:
@@ -680,7 +680,6 @@ MonoBehaviour:
   grapplingHookLevel: 1
   attackBoost: 5
   attackBoostDuration: 0.15
-  directionIndicator: {fileID: 8520567381961999002}
   PauseMenu: {fileID: 0}
 --- !u!114 &3258054357121959934
 MonoBehaviour:

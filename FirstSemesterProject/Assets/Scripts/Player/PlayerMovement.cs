@@ -394,6 +394,11 @@ public class PlayerMovement : MonoBehaviour
             {
                 hook.GetComponentInChildren<GrapplingHook>().SetTarget(locked);
             }
+            hook.layer = gameObject.layer;
+            foreach (Transform child in hook.GetComponentInChildren<Transform>(true))
+            {
+                child.gameObject.layer = gameObject.layer;
+            }
         }
     }
 
