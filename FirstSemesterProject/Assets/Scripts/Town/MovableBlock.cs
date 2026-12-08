@@ -10,6 +10,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     [SerializeField] private LayerMask WallLayers;
 
+   [SerializeField] private LayerMask LockableLayers;
 
 
     
@@ -36,6 +37,8 @@ public class MovableBlock : MonoBehaviour, IGrab
         filter.useLayerMask = true;
 
         filter.SetLayerMask(WallLayers);
+
+        filter.SetLayerMask(LockableLayers);
 
     
     }
