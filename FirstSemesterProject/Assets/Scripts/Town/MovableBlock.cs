@@ -5,7 +5,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 {
     [SerializeField] private float Distance = 4f;     
 
-    [SerializeField] private float PullSpeed = 5f;    
+    [SerializeField] private float PullSpeed = 4f;    
 
     [SerializeField] private LayerMask WallLayers; 
 
@@ -98,5 +98,5 @@ public class MovableBlock : MonoBehaviour, IGrab
 
 
 
-    
+
 }
