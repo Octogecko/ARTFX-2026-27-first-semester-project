@@ -26,7 +26,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
 
 
-    void Awake()
+    void Start()
     {
         collider = GetComponent<Collider2D>();
 
@@ -42,6 +42,17 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     
     }
+
+
+    void Update()
+    {
+        
+
+
+
+    }
+
+
 
     void IGrab.Grabbed(GrapplingHook grapplingHook)
     {
@@ -69,7 +80,7 @@ public class MovableBlock : MonoBehaviour, IGrab
             float step = Mathf.Min(PullSpeed * Time.deltaTime, remaining);
 
             
-            int count = collider.Cast(dir, filter, hits, step + Skin);
+            int count = collider.Cast(dir, filter,hits, step + Skin);
 
             float allowed = step;
 
