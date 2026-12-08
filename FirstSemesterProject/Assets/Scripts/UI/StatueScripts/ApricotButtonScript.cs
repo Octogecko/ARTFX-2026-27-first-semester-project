@@ -3,15 +3,6 @@ using UnityEngine;
 public class ApricotButtonScript : MonoBehaviour
 {
     public PlayerLife playerLife;
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
-    }
 
     public void ApricotButton()
     {
