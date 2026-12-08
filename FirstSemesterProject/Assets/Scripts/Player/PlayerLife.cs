@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -80,10 +79,6 @@ public class PlayerLife : MonoBehaviour
         GameObject newHeart = Instantiate(heartPrefab, hearts.transform);
         maxHP += 2;
         StartCoroutine(HealAllHp());
-
-
-
-
     }
     IEnumerator HealAllHp()
     {
@@ -155,7 +150,6 @@ public class PlayerLife : MonoBehaviour
         int healing = Mathf.Clamp(PlayerHealingStrenghList[PlayerHealingStrengh], 0, maxHP - hp);
         StartCoroutine(HealAnimation(healing, hp));
         hp += healing;
-
     }
 
     IEnumerator HealAnimation(int healing, int visualHP)
