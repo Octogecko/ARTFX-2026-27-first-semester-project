@@ -74,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
 
         _rb = GetComponent<Rigidbody2D>();
         scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
+        scimitar.gameObject.SetActive(false);
         speed = baseSpeed;
         Debug.Log("STARTUP attacking: " + scimitar.attacking);
 
