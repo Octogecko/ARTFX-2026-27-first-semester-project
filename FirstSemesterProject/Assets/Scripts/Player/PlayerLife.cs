@@ -77,12 +77,6 @@ public class PlayerLife : MonoBehaviour
     public void GainHPMax()
     {
         isCalled = true;
-        Debug.Log("max hp = " + maxHP);
-        /*while (hp <= maxHP && heartImage <= 2)
-        {
-            Heal();
-            Debug.Log("WOWOWOW HEAL");
-        }*/
         GameObject newHeart = Instantiate(heartPrefab, hearts.transform);
         maxHP += 2;
         StartCoroutine(HealAllHp());
@@ -158,7 +152,57 @@ public class PlayerLife : MonoBehaviour
 
     public void Heal()
     {
-           
+        int healing = Mathf.Clamp(PlayerHealingStrenghList[PlayerHealingStrengh], 0, maxHP - hp);
+        StartCoroutine(HealAnimation(healing, hp));
+        hp += healing;
+
+    }
+
+    IEnumerator HealAnimation(int healing, int visualHP)
+    {
+        Animator heart;
+        while (healing != 0)
+        {
+            if (healing > 1)
+            {
+                if (visualHP % 2 == 0)
+                {
+                    heart = hearts.transform.GetChild(visualHP / 2).GetComponent<Animator>();
+                    heart.Play("HealFully");
+                    healing -= 2;
+                    visualHP += 2;
+                }
+                else
+                {
+                    heart = hearts.transform.GetChild((visualHP - 1) / 2).GetComponent<Animator>();
+                    heart.Play("HealHalf");
+                    healing--;
+                    visualHP++;
+                }
+                while (!heart.GetBool("Done"))
+                {
+                    yield return new WaitForEndOfFrame();
+                }
+                yield return new WaitForSeconds(heart.GetCurrentAnimatorStateInfo(0).length);
+                heart.SetBool("Done", false);
+            }
+        
+            else 
+            { 
+                if (visualHP % 2 == 0)
+                    {
+                    heart = hearts.transform.GetChild(visualHP / 2 ).GetComponent<Animator>();
+                        heart.Play("HealLeftHalf");
+                }
+                else
+                {
+                    heart = hearts.transform.GetChild((visualHP - 1) / 2).GetComponent<Animator>();
+                    heart.Play("HealRightHalf");
+                }
+                healing--;
+                visualHP++;
+            }
+        }
     }
 
     public void Hurt(int damage)
@@ -229,7 +273,7 @@ public class PlayerLife : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Hurt(3);
+            Heal();
         }
     }
 
