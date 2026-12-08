@@ -485,6 +485,7 @@ GameObject:
   - component: {fileID: 343563864454068995}
   - component: {fileID: 3917132827530500568}
   - component: {fileID: 2500320818968834623}
+  - component: {fileID: 6445884726928023992}
   - component: {fileID: 5382780453333077530}
   - component: {fileID: 3258054357121959934}
   - component: {fileID: 6204680748692833731}
@@ -648,6 +649,31 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.7856812}
   m_EdgeRadius: 0
+--- !u!114 &6445884726928023992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8595554118354388341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 880264ec1d3545c45b9c32fe27d695c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SC_Player_Stats
+  HealPriceByLvlList: []
+  DamagePriceByLvlList: []
+  LuckPriceByLvlList: []
+  HPPriceByLvlList: []
+  HealLvl: 0
+  DamageLvl: 0
+  LuckLvl: 0
+  HPLvl: 0
+  HealTalismans: 0
+  DamageTalismans: 0
+  LuckTalismans: 0
+  HPTalismans: 0
+  Coins: 0
 --- !u!114 &5382780453333077530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,7 +706,6 @@ MonoBehaviour:
   grapplingHookLevel: 1
   attackBoost: 5
   attackBoostDuration: 0.15
-  directionIndicator: {fileID: 8520567381961999002}
   PauseMenu: {fileID: 0}
 --- !u!114 &3258054357121959934
 MonoBehaviour:
