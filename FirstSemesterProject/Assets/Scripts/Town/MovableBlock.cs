@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -7,11 +8,11 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     [SerializeField] private float PullSpeed = 4f;    
 
-    [SerializeField] private LayerMask WallLayers; 
+    [SerializeField] private LayerMask WallLayers;
 
 
 
-
+    
 
     private Collider2D collider;
 
@@ -20,10 +21,6 @@ public class MovableBlock : MonoBehaviour, IGrab
     private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
 
     private const float Skin = 0.01f;
-
-
-
-
 
 
 
@@ -39,6 +36,8 @@ public class MovableBlock : MonoBehaviour, IGrab
         filter.useLayerMask = true;
 
         filter.SetLayerMask(WallLayers);
+
+    
     }
 
     void IGrab.Grabbed(GrapplingHook grapplingHook)
