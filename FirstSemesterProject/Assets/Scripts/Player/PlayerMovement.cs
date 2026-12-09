@@ -148,7 +148,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        Vector2 input = context.ReadValue<Vector2>();
+        Vector2 input = context.ReadValue<Vector2>().normalized;
         UpdateDirectionIndicator(input);
         currentInputDirection = input;
         if (!canMove || scimitar.attacking)
@@ -194,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
                 else
                 {
                     isChanging = false;
-                    ChangeDirection(input);
+                    ChangeDirection(currentInputDirection);
                 }
             }
             else
@@ -393,11 +393,6 @@ public class PlayerMovement : MonoBehaviour
             if (CameraMovement.state == CameraMovement.CameraState.AIMING && locked != null)
             {
                 hook.GetComponentInChildren<GrapplingHook>().SetTarget(locked);
-            }
-            hook.layer = gameObject.layer;
-            foreach (Transform child in hook.GetComponentInChildren<Transform>(true))
-            {
-                child.gameObject.layer = gameObject.layer;
             }
         }
     }

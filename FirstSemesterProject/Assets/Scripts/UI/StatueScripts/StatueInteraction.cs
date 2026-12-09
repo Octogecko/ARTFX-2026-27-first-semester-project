@@ -13,24 +13,17 @@ public class StatueInteraction : MonoBehaviour, IInteraction
         InteractionUI.Instance.HideInteraction();
     }
 
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    void IInteraction.EnterInteraction()
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("t'es dans la zone");
-            inZoneStatue = true;
-            InteractionUI.Instance.VisibleInteraction("Press");
-        }
+        Debug.Log("t'es dans la zone");
+        inZoneStatue = true;
+        InteractionUI.Instance.VisibleInteraction("Press");
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    void IInteraction.ExitInteraction()
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("t'es plus dans la zone");
-            inZoneStatue = false;
-            InteractionUI.Instance.HideInteraction();
-        }
+        Debug.Log("t'es plus dans la zone");
+        inZoneStatue = false;
+        InteractionUI.Instance.HideInteraction();
     }
 }
