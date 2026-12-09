@@ -6,7 +6,14 @@ public class DoorUnlock : MonoBehaviour
 
     [SerializeField] private Collider2D doorCollider;   
 
+
     private bool opened;
+
+    private Collider2D collider;
+
+
+
+
 
 
     void Update()
@@ -20,13 +27,16 @@ public class DoorUnlock : MonoBehaviour
         opened = true;
 
         if (doorCollider != null)
-
-            Destroy(doorCollider);      
-
+        
+        GetComponent<Collider2D>().enabled = false;
+              
         Debug.Log("Door unlocked");
+        
     }
 
 
 
     
 }
+
+

@@ -15,7 +15,7 @@ public class Teapot : MonoBehaviour, IInteraction
 
     public bool IsCorrect => index == correctIndex;
 
-    void Awake()
+    void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
 

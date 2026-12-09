@@ -44,13 +44,6 @@ public class MovableBlock : MonoBehaviour, IGrab
     }
 
 
-    void Update()
-    {
-        
-
-
-
-    }
 
 
 
