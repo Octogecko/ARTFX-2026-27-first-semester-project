@@ -1,72 +1,51 @@
 using UnityEngine;
 
-
-
-
-public class Teapot : MonoBehaviour
+public class Teapot : MonoBehaviour, IInteraction
 {
+    [SerializeField] private Sprite[] sprites;     
 
-    [SerializeField] private bool rotated;
+    [SerializeField] private int startIndex = 0;  
 
-    [SerializeField] private bool CheckedDirection;
+    [SerializeField] private int correctIndex = 0; 
 
-   [SerializeField] private bool CorrectDirection;
+    private SpriteRenderer spriteRenderer;
 
-   [SerializeField] private GameObject Player;
+    private int index;
 
 
+    public bool IsCorrect => index == correctIndex;
 
- 
-    void Start()
+    void Awake()
     {
-        
-        Player = GameObject.FindGameObjectWithTag ("Player");
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        index = startIndex;
+
+        Apply();
+    }
+
+
+    public void Interact()
+    {
+        if (sprites.Length == 0) return;
+
+        index = (index + 1) % sprites.Length;
+
+        Apply();
+    }
+
+
+
+    void Apply()
+    {
+        if (sprites.Length > 0)
+
+            spriteRenderer.sprite = sprites[index];
 
     }
 
 
 
 
-
-
-
-
-        void Update()
-    {
-        
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 }
-
-
-
-
-
-
-
-
-
