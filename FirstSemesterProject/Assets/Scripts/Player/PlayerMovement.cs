@@ -25,7 +25,6 @@ public class PlayerMovement : MonoBehaviour
     private bool returningStick = false;
     private bool canMove = true;
     private float lastMagnitude = 0f;
-    private Vector2 fixDirection;
     private Vector2 currentInputDirection;
 
     [Header("Time")]
@@ -73,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false; // This SHOULD move
 
         _rb = GetComponent<Rigidbody2D>();
-        directionIndicator = transform.GetChild(0).GetChild(0).gameObject;
+        directionIndicator = transform.GetChild(1).GetChild(0).gameObject;
         scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
         scimitar.gameObject.SetActive(false);
         speed = baseSpeed;
@@ -95,7 +94,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 ChangeDirection(changingDirection);
                 isChanging = false;
-                movementDirection = fixDirection;
 
                 UpdateMovementState();
             }
@@ -149,6 +147,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnMovement(InputAction.CallbackContext context)
     {
         Vector2 input = context.ReadValue<Vector2>();
+        UpdateDirectionIndicator(input);
         currentInputDirection = input;
         if (!canMove || scimitar.attacking)
             return;
@@ -160,56 +159,32 @@ public class PlayerMovement : MonoBehaviour
 
         if (!context.canceled && input != Vector2.zero)
         {
-            accelerating = true;
+            CameraMovement.state = CameraMovement.CameraState.MOVING;
 
+            slowingDown = false;
+            accelerating = true;
             wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
             nowCardinal = (input.x == 0) != (input.y == 0);
-
             returningStick = input.magnitude < lastMagnitude - 0.01f;
             lastMagnitude = input.magnitude;
 
             if ((wasDiagonal && nowCardinal) || returningStick)
             {
-                speed = baseSpeed;
-            }
-
-            if (!context.canceled && input != Vector2.zero)
-            {
-                CameraMovement.state = CameraMovement.CameraState.MOVING;
-
-                slowingDown = false;
-                accelerating = true;
-                wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
-                nowCardinal = (input.x == 0) != (input.y == 0);
-                returningStick = input.magnitude < lastMagnitude - 0.01f;
-                lastMagnitude = input.magnitude;
-
-                if ((wasDiagonal && nowCardinal) || returningStick)
-                {
-                    changeTimer = timeBeforeDirectionChange;
-                    changingDirection = input;
-                    isChanging = true;
-                }
-                else
-                {
-                    isChanging = false;
-                    ChangeDirection(input);
-                }
+                changeTimer = timeBeforeDirectionChange;
+                changingDirection = input;
+                isChanging = true;
             }
             else
             {
                 isChanging = false;
-                movementDirection = input;
-                UpdateMovementState();
+                ChangeDirection(input);
             }
-
-            UpdateDirectionIndicator(input);
         }
         else
         {
+            isChanging = false;
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             lastMagnitude = 0f;
-            isChanging = false;
             slowingDown = true;
             accelerating = false;
         }
@@ -234,8 +209,7 @@ public class PlayerMovement : MonoBehaviour
 
         float alpha = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        directionIndicator.transform.parent.rotation =
-            Quaternion.Euler(0, 0, alpha);
+        directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
@@ -468,6 +442,16 @@ public class PlayerMovement : MonoBehaviour
             movementDirection = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
+        }
+    }
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Djinn")
+        {
+            grapplingHookUnlocked = true;
+            Destroy(collision.gameObject);
         }
     }
 }
