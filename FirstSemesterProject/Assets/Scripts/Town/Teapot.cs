@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class Teapot : MonoBehaviour, IInteraction
 {
+
+
+
+
+
     [SerializeField] private Sprite[] sprites;     
 
     [SerializeField] private int startIndex = 0;  
@@ -15,6 +20,8 @@ public class Teapot : MonoBehaviour, IInteraction
 
     public bool IsCorrect => index == correctIndex;
 
+
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -23,6 +30,8 @@ public class Teapot : MonoBehaviour, IInteraction
 
         Apply();
     }
+
+
 
 
     public void Interact()
@@ -36,6 +45,8 @@ public class Teapot : MonoBehaviour, IInteraction
 
 
 
+
+
     void Apply()
     {
         if (sprites.Length > 0)
@@ -43,6 +54,10 @@ public class Teapot : MonoBehaviour, IInteraction
             spriteRenderer.sprite = sprites[index];
 
     }
+
+
+
+
 
 
 
