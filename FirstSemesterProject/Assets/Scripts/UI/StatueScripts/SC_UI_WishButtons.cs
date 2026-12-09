@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class SC_UI_WishButtons : MonoBehaviour
 {
-    private PlayerLife playerLife;
-    private SC_Player_Stats PlayerStats;
+    public PlayerLife playerLife;
+    public SC_Player_Stats PlayerStats;
 
     private void Start()
     {
