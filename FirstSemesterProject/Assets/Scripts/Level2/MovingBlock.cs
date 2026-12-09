@@ -4,7 +4,7 @@ using UnityEngine.Tilemaps;
 
 
 
-public class MovableBlock : MonoBehaviour, IEnemyMovement, IGrab
+public class MovingBlock : MonoBehaviour, IEnemyMovement, IGrab
 {
 
     private GameObject targetObject;

@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -52,10 +50,6 @@ public class PlayerLife : MonoBehaviour
         Instantiate(heartPrefab, hearts.transform);
         StartCoroutine(HealAnimation(maxHP-hp, hp));
         hp = maxHP;
-
-
-
-
     }
    
 

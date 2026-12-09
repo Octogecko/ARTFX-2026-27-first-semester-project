@@ -6,7 +6,7 @@ public class ApricotButtonScript : MonoBehaviour
 
     public void ApricotButton()
     {
-        playerLife.GainHPMax();
+        playerLife.UpgradeMaxHP();
         Time.timeScale = 1.0f;
         gameObject.SetActive(false);
     }
