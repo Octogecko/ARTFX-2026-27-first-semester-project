@@ -1,81 +1,60 @@
 using UnityEngine;
-using UnityEngine.AI;
+
+
+
+
 
 public class DoorUnlock : MonoBehaviour
 {
 
 
-    
-    [SerializeField] private Teapot[] teapots;  
-
-    [SerializeField] private Collider2D doorCollider;   
-
-    [SerializeField] private Collider2D lockCollider;
 
 
 
 
+    [SerializeField] private Teapot[] teapots;     
+
+    [SerializeField] private Collider2D doorCollider; 
 
 
 
-    private bool opened;
 
 
-    private Collider2D collider;
-
-    private bool locked = false;
-
-
-
+    private bool wasUnlocked;
 
 
     void Update()
     {
-        if ( opened ) return;
+        bool allCorrect = true;
 
-        foreach ( Teapot t in teapots )
+        foreach (Teapot t in teapots)
+        {
+            if (!t.IsCorrect)
+            {
+                allCorrect = false;
 
-            if (!t.IsCorrect) return;   
-
-        opened = true;
-
-        if ( doorCollider != null )
-        
-        GetComponent<Collider2D>().enabled = false;
-              
-        Debug.Log ("Door unlocked");
-
-
-
+                break;
+            }
+        }
 
        
-        if ( opened ) return;
-
-        foreach ( Teapot t in teapots )
-
-            if ( !t.IsCorrect ) return;
-
-        opened = true;
-
-        if ( lockCollider != null )
-
-        GetComponent<Collider2D>().enabled = true;
-
-        Debug.Log ("Door locked");
+        if (doorCollider != null)
 
 
+            doorCollider.enabled = !allCorrect;
 
         
-        
+        if (allCorrect != wasUnlocked)
+        {
+            Debug.Log(allCorrect ? "Door unlocked" : "Door locked");
+
+            wasUnlocked = allCorrect;
+
+        }
+
     }
 
 
 
 
-
-
-
-    
 }
-
-
