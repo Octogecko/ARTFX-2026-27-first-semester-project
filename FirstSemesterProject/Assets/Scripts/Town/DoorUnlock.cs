@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class DoorUnlock : MonoBehaviour
 {
@@ -7,8 +8,10 @@ public class DoorUnlock : MonoBehaviour
     
     [SerializeField] private Teapot[] teapots;  
 
-
     [SerializeField] private Collider2D doorCollider;   
+
+    [SerializeField] private Collider2D lockCollider;
+
 
 
 
@@ -20,6 +23,7 @@ public class DoorUnlock : MonoBehaviour
 
     private Collider2D collider;
 
+    private bool locked = false;
 
 
 
@@ -27,28 +31,39 @@ public class DoorUnlock : MonoBehaviour
 
     void Update()
     {
-        if (opened) return;
+        if ( opened ) return;
 
-        foreach (Teapot t in teapots)
+        foreach ( Teapot t in teapots )
 
             if (!t.IsCorrect) return;   
 
         opened = true;
 
-        if (doorCollider != null)
+        if ( doorCollider != null )
         
         GetComponent<Collider2D>().enabled = false;
               
         Debug.Log ("Door unlocked");
 
 
-        foreach (Teapot t in teapots)
 
-        if (GetComponent<Collider2D>().enabled = false && !t.IsCorrect) return;
+
+       
+        if ( opened ) return;
+
+        foreach ( Teapot t in teapots )
+
+            if ( !t.IsCorrect ) return;
+
+        opened = true;
+
+        if ( lockCollider != null )
 
         GetComponent<Collider2D>().enabled = true;
+
         Debug.Log ("Door locked");
-    
+
+
 
         
         

@@ -47,14 +47,14 @@ public class MovableBlock : MonoBehaviour, IGrab
 
 
 
-    void IGrab.Grabbed(GrapplingHook grapplingHook)
+    void IGrab.Grabbed( GrapplingHook grapplingHook )
     {
         StopAllCoroutines();
 
-        StartCoroutine(Pull(grapplingHook));
+        StartCoroutine( Pull (grapplingHook) );
     }
 
-    IEnumerator Pull(GrapplingHook grapplingHook)
+    IEnumerator Pull( GrapplingHook grapplingHook )
     {
         Transform block = transform.parent;
 
@@ -68,23 +68,23 @@ public class MovableBlock : MonoBehaviour, IGrab
 
         float remaining = Distance;
 
-        while (remaining > 0f)
+        while ( remaining > 0f )
         {
-            float step = Mathf.Min(PullSpeed * Time.deltaTime, remaining);
+            float step = Mathf.Min( PullSpeed * Time.deltaTime, remaining );
 
             
-            int count = collider.Cast(dir, filter,hits, step + Skin);
+            int count = collider.Cast( dir, filter,hits, step + Skin );
 
             float allowed = step;
 
             bool blocked = false;
 
-            for (int i = 0; i < count; i++)
+            for ( int i = 0; i < count; i++ )
             {
                 
-                if (hits[i].collider.transform.IsChildOf(block)) continue;
+                if ( hits[i].collider.transform.IsChildOf(block) ) continue;
 
-                allowed = Mathf.Min(allowed, Mathf.Max(0f, hits[i].distance - Skin));
+                allowed = Mathf.Min( allowed, Mathf.Max(0f, hits[i].distance - Skin) );
 
                 blocked = true;
             }
@@ -93,7 +93,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
             Physics2D.SyncTransforms();
 
-            if (blocked) yield break;   
+            if ( blocked ) yield break;   
 
             remaining -= step;
 
