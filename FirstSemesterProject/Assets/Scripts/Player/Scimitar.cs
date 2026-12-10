@@ -90,13 +90,13 @@ public class Scimitar : MonoBehaviour
             Debug.Log("Current Attack is BackSwing");
             animator.Play(backSwingAnimation, 0, 0f);
             nextAttackIsBackSwing = false;
-            transform.parent.GetComponentInChildren<ParticleSystem>().transform.localScale = new Vector3(1, -1, 1);
+            transform.parent.GetComponentInChildren<ParticleSystem>().transform.parent.localScale = new Vector3(1, -1, 1);
         }
         else
         {
             Debug.Log("Current Attack is BackSwing");
             animator.Play(attackAnimation, 0, 0f);
-            transform.parent.GetComponentInChildren<ParticleSystem>().transform.localScale = new Vector3(1, 1, 1);
+            transform.parent.GetComponentInChildren<ParticleSystem>().transform.parent.localScale = new Vector3(1, 1, 1);
 
         }
         transform.parent.GetComponentInChildren<ParticleSystem>().Play();
