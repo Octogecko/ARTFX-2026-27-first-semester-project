@@ -164,8 +164,8 @@ GameObject:
   - component: {fileID: 1200946842736610965}
   - component: {fileID: 3752325541816688754}
   - component: {fileID: 6738354011670288774}
-  - component: {fileID: 3449903669571273018}
-  - component: {fileID: 2365438388449219860}
+  - component: {fileID: 3246573406084198411}
+  - component: {fileID: -2251941210634712665}
   m_Layer: 5
   m_Name: P_Dialogue
   m_TagString: Untagged
@@ -215,7 +215,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &3752325541816688754
 MonoBehaviour:
@@ -257,7 +257,7 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!95 &3449903669571273018
+--- !u!95 &3246573406084198411
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -279,7 +279,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2365438388449219860
+--- !u!114 &-2251941210634712665
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
