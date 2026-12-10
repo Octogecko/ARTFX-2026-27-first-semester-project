@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +15,7 @@ public class PlayerLife : MonoBehaviour
     public GameObject potions;
     public GameObject potionsPrefab;
 
-    public Animator heartsAnimator;
+    //public Animator heartsAnimator;
 
     public bool left;
     public bool right;
@@ -32,6 +30,7 @@ public class PlayerLife : MonoBehaviour
 
 
     public bool isCalled = false;
+
     void Start()
     {
         maxHP = startingHP;
@@ -52,10 +51,6 @@ public class PlayerLife : MonoBehaviour
         Instantiate(heartPrefab, hearts.transform);
         StartCoroutine(HealAnimation(maxHP-hp, hp));
         hp = maxHP;
-
-
-
-
     }
    
 
