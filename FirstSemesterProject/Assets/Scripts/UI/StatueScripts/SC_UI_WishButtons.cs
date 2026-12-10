@@ -20,7 +20,7 @@ public class SC_UI_WishButtons : MonoBehaviour
     public void ApricotButton()
     {
         Level nextLevel = PlayerStats.HPPriceByLvlList[PlayerStats.HPLvl + 1];
-        if (nextLevel.CoinsPrice < PlayerStats.Coins && nextLevel.TalismanPrice < PlayerStats.HPTalismans)
+        if (nextLevel.CoinsPrice <= PlayerStats.Coins && nextLevel.TalismanPrice <= PlayerStats.HPTalismans)
         {
             PlayerStats.HPTalismans -= nextLevel.TalismanPrice;
             PlayerStats.Coins -= nextLevel.CoinsPrice;
@@ -37,7 +37,7 @@ public class SC_UI_WishButtons : MonoBehaviour
     public void BrancheButton()
     {
         Level nextLevel = PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl + 1];
-        if (nextLevel.CoinsPrice < PlayerStats.Coins && nextLevel.TalismanPrice < PlayerStats.HealTalismans)
+        if (nextLevel.CoinsPrice <= PlayerStats.Coins && nextLevel.TalismanPrice <= PlayerStats.HealTalismans)
         {
             PlayerStats.HealTalismans -= nextLevel.TalismanPrice;
             PlayerStats.Coins -= nextLevel.CoinsPrice;
@@ -53,7 +53,7 @@ public class SC_UI_WishButtons : MonoBehaviour
     public void CoinButton()
     {
         Level nextLevel = PlayerStats.LuckPriceByLvlList[PlayerStats.LuckLvl + 1];
-        if (nextLevel.CoinsPrice < PlayerStats.Coins && nextLevel.TalismanPrice < PlayerStats.LuckTalismans)
+        if (nextLevel.CoinsPrice <= PlayerStats.Coins && nextLevel.TalismanPrice <= PlayerStats.LuckTalismans)
         {
             PlayerStats.LuckTalismans -= nextLevel.TalismanPrice;
             PlayerStats.Coins -= nextLevel.CoinsPrice;
@@ -68,7 +68,7 @@ public class SC_UI_WishButtons : MonoBehaviour
     public void BraceletButton()
     {
         Level nextLevel = PlayerStats.DamagePriceByLvlList[PlayerStats.DamageLvl + 1];
-        if (nextLevel.CoinsPrice < PlayerStats.Coins && nextLevel.TalismanPrice < PlayerStats.DamageTalismans)
+        if (nextLevel.CoinsPrice <= PlayerStats.Coins && nextLevel.TalismanPrice <= PlayerStats.DamageTalismans)
         {
             PlayerStats.DamageTalismans -= nextLevel.TalismanPrice;
             PlayerStats.Coins -= nextLevel.CoinsPrice;
