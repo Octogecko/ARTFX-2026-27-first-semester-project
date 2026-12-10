@@ -3,6 +3,7 @@ using UnityEngine;
 public class SC_Palace_Lever : MonoBehaviour, IInteraction
 {
 
+
     [SerializeField] private GameObject Target;
     [SerializeField] private Sprite TargetNewSprite;
     public bool inZoneLever = false;

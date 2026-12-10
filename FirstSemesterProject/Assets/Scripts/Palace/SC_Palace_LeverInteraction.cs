@@ -5,6 +5,7 @@ public class SC_Palace_LeverInteraction : MonoBehaviour, IInteraction
 {
     public bool inZoneLever = false;
 
+
     void IInteraction.Interact()
     {
         Time.timeScale = 0;

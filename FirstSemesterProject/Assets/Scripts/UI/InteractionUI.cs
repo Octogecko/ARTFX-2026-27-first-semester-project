@@ -19,6 +19,7 @@ public class InteractionUI : MonoBehaviour
         UIInteractionMessage.SetActive(true);
     }
 
+
     public void HideInteraction()
     {
         UIInteractionMessage.SetActive(false);
