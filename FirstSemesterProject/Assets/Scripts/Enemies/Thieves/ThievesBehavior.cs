@@ -16,7 +16,7 @@ public class ThieveBehavior : MonoBehaviour
     [SerializeField] private int maxAttempts = 20;
 
     [Header("Pathfinding")]
-    [SerializeField] private Pathfinding pathfinding;
+    private Pathfinding pathfinding;
     [SerializeField] private float waypointReachDistance = 0.15f;
     [SerializeField] private float pathRefreshInterval = 0.5f;
 
@@ -26,9 +26,9 @@ public class ThieveBehavior : MonoBehaviour
     [SerializeField] private LayerMask walls;
 
     [Header("Animation Settings")]
-    [SerializeField] private Animator thiefAnimator;
-    [SerializeField] private SpriteRenderer thiefSprite;
-    [SerializeField] private Transform visionArc;
+    private Animator thiefAnimator;
+    private SpriteRenderer thiefSprite;
+    private Transform visionArc;
 
     [Header("Aggro Settings")]
     [SerializeField] private float chaseSpeed = 3.5f;
@@ -72,6 +72,10 @@ public class ThieveBehavior : MonoBehaviour
     private void Start()
     {
         startingPosition = rb.position;
+        thiefAnimator = GetComponent<Animator>();
+        thiefSprite = GetComponent<SpriteRenderer>();
+        visionArc = transform.GetChild(1);
+        pathfinding = GetComponentInChildren<Pathfinding>();
 
         if (pathfinding == null)
         {

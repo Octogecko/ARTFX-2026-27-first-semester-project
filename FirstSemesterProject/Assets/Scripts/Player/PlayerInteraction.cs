@@ -14,7 +14,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<IInteraction>() != null)
+        if (collision.gameObject.GetComponent<IInteraction>() != null && collision.tag != "Player")
         {
             interactableObjects.Add(collision.gameObject);
             collision.gameObject.GetComponent<IInteraction>().EnterInteraction();
@@ -23,7 +23,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<IInteraction>() != null && interactableObjects.Find(a => a == collision.gameObject) != null)
+        if (collision.gameObject.GetComponent<IInteraction>() != null && interactableObjects.Find(a => a == collision.gameObject) != null && collision.tag != "Player")
         {
             interactableObjects.Remove(collision.gameObject);
             collision.gameObject.GetComponent<IInteraction>().ExitInteraction();
