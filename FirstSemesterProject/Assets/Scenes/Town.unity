@@ -898,6 +898,10 @@ PrefabInstance:
       propertyPath: LockableLayers.m_Bits
       value: 72
       objectReference: {fileID: 0}
+    - target: {fileID: 2144089972608451576, guid: 341e7f47056dc4673a0fedaaa1a2b206, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.04
+      objectReference: {fileID: 0}
     - target: {fileID: 7083251632798895718, guid: 341e7f47056dc4673a0fedaaa1a2b206, type: 3}
       propertyPath: WallLayers.m_Bits
       value: 72
@@ -3103,7 +3107,7 @@ Transform:
   m_GameObject: {fileID: 707074075}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.0395317, y: -13.347063, z: 0}
+  m_LocalPosition: {x: 0.54, y: -12.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -47419,6 +47423,84 @@ Transform:
   m_Children: []
   m_Father: {fileID: 76021024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1161635276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1161635278}
+  - component: {fileID: 1161635277}
+  m_Layer: 0
+  m_Name: interior trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!61 &1161635277
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161635276}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.19599557, y: -0.32536268}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.3459325, y: 0.44139194}
+  m_EdgeRadius: 0
+--- !u!4 &1161635278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161635276}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.07, y: 15.33, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1167136373
 GameObject:
   m_ObjectHideFlags: 0
@@ -53147,11 +53229,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.92
+      value: 4.98
       objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.32
+      value: 24.58
       objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -54290,7 +54372,6 @@ SceneRoots:
   - {fileID: 955269971}
   - {fileID: 945023995}
   - {fileID: 1272235707}
-  - {fileID: 1411603381}
   - {fileID: 1337285720}
   - {fileID: 2941517079158207792}
   - {fileID: 973702546}
@@ -54305,4 +54386,6 @@ SceneRoots:
   - {fileID: 262311723}
   - {fileID: 1373247846}
   - {fileID: 1441192831}
+  - {fileID: 1161635278}
+  - {fileID: 1411603381}
   - {fileID: 707074077}

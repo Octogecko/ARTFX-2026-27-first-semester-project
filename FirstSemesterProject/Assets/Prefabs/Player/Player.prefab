@@ -259,6 +259,8 @@ GameObject:
   - component: {fileID: 161173684617707244}
   - component: {fileID: 1845811709095020837}
   - component: {fileID: 3229945802560514544}
+  - component: {fileID: 1081138455560588904}
+  - component: {fileID: 2641550909532360533}
   m_Layer: 9
   m_Name: InteractionRange
   m_TagString: Untagged
@@ -377,6 +379,45 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!50 &1081138455560588904
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864875178702248660}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
+--- !u!114 &2641550909532360533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864875178702248660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
 --- !u!1 &7248288166525954479
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,12 +555,12 @@ GameObject:
   - component: {fileID: 3917132827530500568}
   - component: {fileID: 6445884726928023992}
   - component: {fileID: 5382780453333077530}
-  - component: {fileID: 3258054357121959934}
   - component: {fileID: 6204680748692833731}
   - component: {fileID: 8709751913795857706}
   - component: {fileID: 3071530574271375554}
   - component: {fileID: 7419822493995068253}
   - component: {fileID: 5316320020996341668}
+  - component: {fileID: 4453111260917022974}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -543,6 +584,7 @@ Transform:
   - {fileID: 3762685647744971925}
   - {fileID: 150223459069817466}
   - {fileID: 161173684617707244}
+  - {fileID: 6242297604726018933}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &343563864454068995
@@ -592,7 +634,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7451869120130724309, guid: 28f81b10d0d9a464187d84634ddb87c3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -644,14 +686,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880264ec1d3545c45b9c32fe27d695c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SC_Player_Stats
-  HealPriceByLvlList: []
-  DamagePriceByLvlList: []
-  LuckPriceByLvlList: []
-  HPPriceByLvlList: []
+  HealPriceByLvlList:
+  - Strengh: 2
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 3
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 4
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 5
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 6
+    TalismanPrice: 0
+    CoinsPrice: 0
+  DamagePriceByLvlList:
+  - Strengh: 1
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 2
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 3
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 4
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 5
+    TalismanPrice: 0
+    CoinsPrice: 0
+  LuckPriceByLvlList:
+  - Strengh: 1
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 2
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 3
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 4
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 5
+    TalismanPrice: 0
+    CoinsPrice: 0
+  HPPriceByLvlList:
+  - Strengh: 6
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 8
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 10
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 12
+    TalismanPrice: 0
+    CoinsPrice: 0
+  - Strengh: 14
+    TalismanPrice: 0
+    CoinsPrice: 0
   HealLvl: 0
   DamageLvl: 0
   LuckLvl: 0
   HPLvl: 0
+  LuckStrengh: 0
   HealTalismans: 0
   DamageTalismans: 0
   LuckTalismans: 0
@@ -678,7 +781,7 @@ MonoBehaviour:
   timeBeforeDirectionChange: 0.08
   grapplingHookUnlocked: 1
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
-  crosshair: {fileID: 4146426660441530909, guid: 299fc85766e990a40bde31cf10e2795e, type: 3}
+  crosshair: {fileID: 0}
   hookCooldown: 0.5
   hookTimeSinceUsed: 0
   range:
@@ -690,18 +793,6 @@ MonoBehaviour:
   attackBoost: 5
   attackBoostDuration: 0.15
   PauseMenu: {fileID: 0}
---- !u!114 &3258054357121959934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8595554118354388341}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a4f3e35a6edf97439ca7530d6cfd781, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
 --- !u!114 &6204680748692833731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -721,7 +812,6 @@ MonoBehaviour:
   heartPrefab: {fileID: 4828455439390927346, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
   potions: {fileID: 0}
   potionsPrefab: {fileID: 0}
-  heartsAnimator: {fileID: 0}
   left: 0
   right: 0
   isCalled: 0
@@ -848,7 +938,7 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Aim[/Mouse/rightButton]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3258054357121959934}
+      - m_Target: {fileID: 2641550909532360533}
         m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
         m_MethodName: OnInteraction
         m_Mode: 0
@@ -900,7 +990,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8595554118354388341}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -967,3 +1057,77 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -0.53}
   m_Size: {x: 0.59, y: 0.22}
   m_Direction: 0
+--- !u!114 &4453111260917022974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8595554118354388341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2c07e7e73e58b345a8b520aa1cbbcaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+--- !u!1001 &8365950129095151422
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1464249833696095856}
+    m_Modifications:
+    - target: {fileID: 1068526466822522765, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_Name
+      value: VFX_dust_cloud
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.719
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+--- !u!4 &6242297604726018933 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2501973654916488267, guid: 1517f3dff18722f419606271fad52e93, type: 3}
+  m_PrefabInstance: {fileID: 8365950129095151422}
+  m_PrefabAsset: {fileID: 0}
