@@ -14,13 +14,24 @@ public class DoorUnlock : MonoBehaviour
 
     [SerializeField] private Teapot[] teapots;     
 
+
+
     [SerializeField] private Collider2D doorCollider; 
 
 
 
-
-
     private bool wasUnlocked;
+
+
+
+    void Start()
+    {
+        
+
+
+    }
+
+
 
 
     void Update()
@@ -53,6 +64,9 @@ public class DoorUnlock : MonoBehaviour
         }
 
     }
+
+
+
 
 
 

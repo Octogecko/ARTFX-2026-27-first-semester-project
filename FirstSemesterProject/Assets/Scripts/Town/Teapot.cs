@@ -31,14 +31,22 @@ public class Teapot : MonoBehaviour, IInteraction
         Apply();
     }
 
+    void Update()
+    {
+        
+        
+
+    }
+
+
 
 
 
     public void Interact()
     {
-        if (sprites.Length == 0) return;
+        if ( sprites.Length == 0 ) return;
 
-        index = (index + 1) % sprites.Length;
+        index = ( index + 1 ) % sprites.Length;
 
         Apply();
     }
@@ -49,7 +57,7 @@ public class Teapot : MonoBehaviour, IInteraction
 
     void Apply()
     {
-        if (sprites.Length > 0)
+        if ( sprites.Length > 0 )
 
             spriteRenderer.sprite = sprites[index];
 
