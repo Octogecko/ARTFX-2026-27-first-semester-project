@@ -446,7 +446,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    /*private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.tag == "Djinn")
         {
@@ -458,5 +458,5 @@ public class PlayerMovement : MonoBehaviour
             grapplingHookUnlocked = true;
             Destroy(collision.gameObject);
         }
-    }
+    }*/
 }
