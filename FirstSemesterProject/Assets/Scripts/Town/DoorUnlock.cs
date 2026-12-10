@@ -38,9 +38,9 @@ public class DoorUnlock : MonoBehaviour
     {
         bool allCorrect = true;
 
-        foreach (Teapot t in teapots)
+        foreach ( Teapot t in teapots )
         {
-            if (!t.IsCorrect)
+            if ( !t.IsCorrect )
             {
                 allCorrect = false;
 
@@ -55,11 +55,12 @@ public class DoorUnlock : MonoBehaviour
             doorCollider.enabled = !allCorrect;
 
         
-        if (allCorrect != wasUnlocked)
+        if ( allCorrect != wasUnlocked )
         {
-            Debug.Log(allCorrect ? "Door unlocked" : "Door locked");
-
             wasUnlocked = allCorrect;
+
+            Debug.Log ( allCorrect ? "Door unlocked" : "Door locked" );
+           
 
         }
 

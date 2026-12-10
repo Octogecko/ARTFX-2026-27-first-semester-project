@@ -22,6 +22,7 @@ public class Teapot : MonoBehaviour, IInteraction
 
 
 
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -31,12 +32,18 @@ public class Teapot : MonoBehaviour, IInteraction
         Apply();
     }
 
+
+
+
+
+
     void Update()
     {
         
-        
+
 
     }
+
 
 
 
@@ -50,6 +57,7 @@ public class Teapot : MonoBehaviour, IInteraction
 
         Apply();
     }
+
 
 
 
