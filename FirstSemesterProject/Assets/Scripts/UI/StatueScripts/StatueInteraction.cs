@@ -6,11 +6,25 @@ public class StatueInteraction : MonoBehaviour, IInteraction
     public Canvas canvas;
     public bool inZoneStatue = false;
 
+    [SerializeField] private Animator animator;
+
+    private bool hasLaunched = false;
+
     void IInteraction.Interact()
     {
-        Time.timeScale = 0;
-        canvas.GetComponent<eventSystemScript>().OpenCanva();
-        InteractionUI.Instance.HideInteraction();
+        Debug.Log("Interact");
+        if (hasLaunched)
+        {
+            Invoke("Interaction", 2f);
+        }
+        else
+        {
+            hasLaunched = true;
+            animator.SetTrigger("Launch");
+            animator.SetBool("Enabled", true);
+            Invoke("Interaction", 2f);
+        }
+            
     }
 
     void IInteraction.EnterInteraction()
@@ -24,6 +38,14 @@ public class StatueInteraction : MonoBehaviour, IInteraction
     {
         Debug.Log("t'es plus dans la zone");
         inZoneStatue = false;
+        InteractionUI.Instance.HideInteraction();
+    }
+
+    public void Interaction()
+    {
+        Debug.Log("UIopen");
+        Time.timeScale = 0;
+        canvas.GetComponent<eventSystemScript>().OpenCanva();
         InteractionUI.Instance.HideInteraction();
     }
 }
