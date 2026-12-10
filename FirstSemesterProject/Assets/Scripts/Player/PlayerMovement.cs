@@ -156,12 +156,11 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             speed = baseSpeed;
-            GetComponentInChildren<ParticleSystem>().Play();
+            transform.GetChild(3).GetComponent<ParticleSystem>().Play();
         }
         if (context.canceled)
         {
-            Debug.Log("a");
-            GetComponentInChildren<ParticleSystem>().Stop();
+            transform.GetChild(3).GetComponent<ParticleSystem>().Stop();
         }
         if (!context.canceled && input != Vector2.zero)
         {
