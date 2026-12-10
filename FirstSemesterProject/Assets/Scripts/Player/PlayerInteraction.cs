@@ -37,7 +37,7 @@ public class PlayerInteraction : MonoBehaviour
 
     public void OnInteraction(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (lockedObject && context.started)
         {
             lockedObject.GetComponent<IInteraction>().Interact();
         }
