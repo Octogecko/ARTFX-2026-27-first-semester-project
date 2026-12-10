@@ -141,6 +141,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
         }
+
         
     }
 
@@ -155,12 +156,16 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             speed = baseSpeed;
+            GetComponentInChildren<ParticleSystem>().Play();
         }
-
+        if (context.canceled)
+        {
+            Debug.Log("a");
+            GetComponentInChildren<ParticleSystem>().Stop();
+        }
         if (!context.canceled && input != Vector2.zero)
         {
             CameraMovement.state = CameraMovement.CameraState.MOVING;
-
             slowingDown = false;
             accelerating = true;
             wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
@@ -218,6 +223,7 @@ public class PlayerMovement : MonoBehaviour
             scimitar.Attack();
         }
     }
+    
     public void HandleAttackLock(float lockDuration)
     {
         if (attackLockCoroutine != null)
