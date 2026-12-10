@@ -17,6 +17,7 @@ public class PlayerInteraction : MonoBehaviour
         if (collision.gameObject.GetComponent<IInteraction>() != null)
         {
             interactableObjects.Add(collision.gameObject);
+            collision.gameObject.GetComponent<IInteraction>().EnterInteraction();
         }
     }
 
@@ -25,6 +26,7 @@ public class PlayerInteraction : MonoBehaviour
         if (collision.gameObject.GetComponent<IInteraction>() != null && interactableObjects.Find(a => a == collision.gameObject) != null)
         {
             interactableObjects.Remove(collision.gameObject);
+            collision.gameObject.GetComponent<IInteraction>().ExitInteraction();
         }
 
         if (collision.gameObject == lockedObject)

@@ -25,7 +25,14 @@ public class SC_Chest : MonoBehaviour, IInteraction
         {
 
         }
+    }
+    void IInteraction.EnterInteraction()
+    {
+        //InteractionUI.Instance.VisibleInteraction(interactionName);
+    }
 
-
+    void IInteraction.ExitInteraction()
+    {
+        //InteractionUI.Instance.HideInteraction();
     }
 }
