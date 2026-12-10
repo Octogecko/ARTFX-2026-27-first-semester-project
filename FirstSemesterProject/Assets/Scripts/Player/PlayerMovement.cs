@@ -25,7 +25,6 @@ public class PlayerMovement : MonoBehaviour
     private bool returningStick = false;
     private bool canMove = true;
     private float lastMagnitude = 0f;
-    private Vector2 fixDirection;
     private Vector2 currentInputDirection;
 
     [Header("Time")]
@@ -95,7 +94,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 ChangeDirection(changingDirection);
                 isChanging = false;
-                movementDirection = fixDirection;
 
                 UpdateMovementState();
             }
@@ -161,56 +159,32 @@ public class PlayerMovement : MonoBehaviour
 
         if (!context.canceled && input != Vector2.zero)
         {
-            accelerating = true;
+            CameraMovement.state = CameraMovement.CameraState.MOVING;
 
+            slowingDown = false;
+            accelerating = true;
             wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
             nowCardinal = (input.x == 0) != (input.y == 0);
-
             returningStick = input.magnitude < lastMagnitude - 0.01f;
             lastMagnitude = input.magnitude;
 
             if ((wasDiagonal && nowCardinal) || returningStick)
             {
-                speed = baseSpeed;
-            }
-
-            if (!context.canceled && input != Vector2.zero)
-            {
-                CameraMovement.state = CameraMovement.CameraState.MOVING;
-
-                slowingDown = false;
-                accelerating = true;
-                wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
-                nowCardinal = (input.x == 0) != (input.y == 0);
-                returningStick = input.magnitude < lastMagnitude - 0.01f;
-                lastMagnitude = input.magnitude;
-
-                if ((wasDiagonal && nowCardinal) || returningStick)
-                {
-                    changeTimer = timeBeforeDirectionChange;
-                    changingDirection = input;
-                    isChanging = true;
-                }
-                else
-                {
-                    isChanging = false;
-                    ChangeDirection(input);
-                }
+                changeTimer = timeBeforeDirectionChange;
+                changingDirection = input;
+                isChanging = true;
             }
             else
             {
                 isChanging = false;
-                movementDirection = input;
-                UpdateMovementState();
+                ChangeDirection(input);
             }
-
-
         }
         else
         {
+            isChanging = false;
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             lastMagnitude = 0f;
-            isChanging = false;
             slowingDown = true;
             accelerating = false;
         }
