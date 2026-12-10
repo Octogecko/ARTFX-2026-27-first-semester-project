@@ -64,10 +64,10 @@ public class SC_Chest : MonoBehaviour, IInteraction
             IsOpened = true;
             GetComponentInChildren<ParticleSystem>().Play();
         }
-<<<<<<< HEAD
 
 
-=======
+
+
     }
     void IInteraction.EnterInteraction()
     {
@@ -80,6 +80,6 @@ public class SC_Chest : MonoBehaviour, IInteraction
     void IInteraction.ExitInteraction()
     {
             InteractionUI.Instance.HideInteraction();
->>>>>>> origin/Zone-3
+
     }
 }

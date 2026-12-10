@@ -2839,7 +2839,7 @@ Transform:
   m_GameObject: {fileID: 666752457}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.16, y: 46.48, z: 0}
+  m_LocalPosition: {x: 10.67, y: 10.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46657,7 +46657,7 @@ Transform:
   m_GameObject: {fileID: 973702544}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34.59, y: 31.81, z: 0}
+  m_LocalPosition: {x: 15.09, y: 10.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -47994,7 +47994,7 @@ Transform:
   m_GameObject: {fileID: 1270325343}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.73, y: 58.04, z: 0}
+  m_LocalPosition: {x: 12.66, y: 10.06, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48696,7 +48696,7 @@ Transform:
   m_GameObject: {fileID: 1337285717}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.45, y: 61.47, z: 0}
+  m_LocalPosition: {x: 10.55, y: 14.92, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49317,7 +49317,7 @@ GameObject:
   - component: {fileID: 1441192831}
   - component: {fileID: 1441192830}
   m_Layer: 0
-  m_Name: GameObject (1)
+  m_Name: interior collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53227,13 +53227,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: SPR_Town_TeapotBlueBack_0
       objectReference: {fileID: 0}
+    - target: {fileID: 3387834250112601847, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.98
+      value: 8.34
       objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.58
+      value: 9.87
       objectReference: {fileID: 0}
     - target: {fileID: 4223658199348580631, guid: ff6974b5b812c466c9a196d1cdb95cd2, type: 3}
       propertyPath: m_LocalPosition.z

@@ -37,6 +37,8 @@ public class Teapot : MonoBehaviour, IInteraction
 
 
 
+
+
     void Update()
     {
         
@@ -44,12 +46,23 @@ public class Teapot : MonoBehaviour, IInteraction
 
     }
 
+    void IInteraction.EnterInteraction()
+    {
+        
+    }
+
+    void IInteraction.ExitInteraction()
+    {
+      
+    }
 
 
 
 
 
-    public void Interact()
+
+    void IInteraction.Interact()
+
     {
         if ( sprites.Length == 0 ) return;
 
