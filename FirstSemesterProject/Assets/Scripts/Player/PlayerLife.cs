@@ -30,6 +30,7 @@ public class PlayerLife : MonoBehaviour
 
 
     public bool isCalled = false;
+
     void Start()
     {
         maxHP = startingHP;

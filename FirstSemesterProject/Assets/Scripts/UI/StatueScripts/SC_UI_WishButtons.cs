@@ -17,6 +17,7 @@ public class SC_UI_WishButtons : MonoBehaviour
         Time.timeScale = 1.0f;
         gameObject.SetActive(false);
     }
+
     public void ApricotButton()
     {
         Level nextLevel = PlayerStats.HPPriceByLvlList[PlayerStats.HPLvl + 1];

@@ -4,10 +4,10 @@ using TMPro;
 public class GetPlayerInventoryScript : MonoBehaviour
 {
     public SC_Player_Stats stats;
-    public TextMeshPro apricot;
-    public TextMeshPro branch;
-    public TextMeshPro bracelet;
-    public TextMeshPro coin;
+    public TextMeshProUGUI apricot;
+    public TextMeshProUGUI branch;
+    public TextMeshProUGUI bracelet;
+    public TextMeshProUGUI coin;
 
     void Start()
     {
