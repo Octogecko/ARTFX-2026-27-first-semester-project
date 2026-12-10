@@ -22,6 +22,8 @@ public class DoorUnlock : MonoBehaviour
 
     private bool wasUnlocked;
 
+    private bool allCorrect;
+
 
 
     void Start()
@@ -63,6 +65,8 @@ public class DoorUnlock : MonoBehaviour
            
 
         }
+
+
 
     }
 
