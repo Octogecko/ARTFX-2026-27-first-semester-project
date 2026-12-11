@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f418bafd56c695f40a61cdb21db183f6
+guid: 7da2db2c380f00c49ae2213b3c04460b
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -14,6 +14,18 @@ TextureImporter:
   - first:
       213: 8055058255269340900
     second: Stand l_3
+  - first:
+      213: 2173780411709091074
+    second: Stand l_4
+  - first:
+      213: -8590236473399843519
+    second: Stand l_5
+  - first:
+      213: -4038641017797740131
+    second: Stand l_6
+  - first:
+      213: 2373719223640479443
+    second: Stand l_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -125,10 +137,10 @@ TextureImporter:
       name: Stand l_0
       rect:
         serializedVersion: 2
-        x: 62
-        y: 30
-        width: 197
-        height: 276
+        x: 126
+        y: 61
+        width: 289
+        height: 549
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,10 +159,10 @@ TextureImporter:
       name: Stand l_1
       rect:
         serializedVersion: 2
-        x: 332
-        y: 30
-        width: 197
-        height: 277
+        x: 511
+        y: 221
+        width: 6
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -169,10 +181,10 @@ TextureImporter:
       name: Stand l_2
       rect:
         serializedVersion: 2
-        x: 602
-        y: 30
-        width: 197
-        height: 275
+        x: 666
+        y: 61
+        width: 289
+        height: 551
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -191,10 +203,10 @@ TextureImporter:
       name: Stand l_3
       rect:
         serializedVersion: 2
-        x: 872
-        y: 30
-        width: 198
-        height: 274
+        x: 1051
+        y: 223
+        width: 6
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,6 +217,94 @@ TextureImporter:
       bones: []
       spriteID: 4e6286e3ec059cf60800000000000000
       internalID: 8055058255269340900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stand l_4
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 61
+        width: 289
+        height: 547
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d6f9b64c1da2e10800000000000000
+      internalID: 2173780411709091074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stand l_5
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 219
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145e562c07959c880800000000000000
+      internalID: -8590236473399843519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stand l_6
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 61
+        width: 289
+        height: 545
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99f7d6546dd3f7c0800000000000000
+      internalID: -4038641017797740131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stand l_7
+      rect:
+        serializedVersion: 2
+        x: 2131
+        y: 216
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d65b91be0521f020800000000000000
+      internalID: 2373719223640479443
       vertices: []
       indices: 
       edges: []
@@ -227,6 +327,10 @@ TextureImporter:
       Stand l_1: 25332731021640887
       Stand l_2: -5243227719387923502
       Stand l_3: 8055058255269340900
+      Stand l_4: 2173780411709091074
+      Stand l_5: -8590236473399843519
+      Stand l_6: -4038641017797740131
+      Stand l_7: 2373719223640479443
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
