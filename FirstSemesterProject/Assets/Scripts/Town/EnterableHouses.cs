@@ -34,9 +34,9 @@ public class EnterableHouses : MonoBehaviour
 
             UpdatePlayerPosition ( collision.gameObject );
 
-           // MapController_Manual.Instance?.HighlightArea ( mapBoundary.name );
+           //MapController_Manual.Instance?.HighlightArea ( mapBoundary.name );
 
-           // MapController_Dynamic.Instance?.UpdateCurrentArea ( mapBoundary.name );
+           //MapController_Dynamic.Instance?.UpdateCurrentArea ( mapBoundary.name );
             
 
 
@@ -50,6 +50,8 @@ public class EnterableHouses : MonoBehaviour
         {
             player.transform.position = teleportTargetPosition.position;
         }
+
+        
 
         Vector3 additivePos = player.transform.position;
 
