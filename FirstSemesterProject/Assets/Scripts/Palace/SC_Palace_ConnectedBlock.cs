@@ -17,7 +17,6 @@ public class SC_Palace_ConnectedBlock : MonoBehaviour, IGrab
         if (collision.gameObject == ButtonRef)
         {
             IsEnable = true;
-            DoorRef.UpdateDoor();
         }
 
     }
@@ -26,7 +25,6 @@ public class SC_Palace_ConnectedBlock : MonoBehaviour, IGrab
         if (collision.gameObject == ButtonRef)
         {
             IsEnable = true;
-            DoorRef.UpdateDoor();
         }
     }
 }

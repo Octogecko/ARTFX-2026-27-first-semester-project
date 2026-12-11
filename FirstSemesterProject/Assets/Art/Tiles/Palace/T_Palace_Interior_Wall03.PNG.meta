@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: 7f17158f86bded344be302ba1455ee06
+guid: ddc564c3dc9a06e4695a89a0e1239f7a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -298515594232070568
-    second: T_Palace_Interior_Wall03_0
+      213: -5103894707215704807
+    second: Dead 1_0
+  - first:
+      213: 1601184963730764816
+    second: Dead 1_1
+  - first:
+      213: 3418857538956928735
+    second: Dead 1_2
+  - first:
+      213: -7123117770376698220
+    second: Dead 1_3
+  - first:
+      213: 4214101715133599909
+    second: Dead 1_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +49,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -113,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_0
+      name: Dead 1_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 180
-        width: 180
-        height: 180
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,108 +140,108 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 85ef1ed06a57bdbf0800000000000000
-      internalID: -298515594232070568
+      spriteID: 91d596d2ec25b29b0800000000000000
+      internalID: -5103894707215704807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_1
+      name: Dead 1_1
       rect:
         serializedVersion: 2
-        x: 180
-        y: 180
-        width: 180
-        height: 180
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf5920e213e221943a506c3ca2f50706
-      internalID: 1796248728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_2
-      rect:
-        serializedVersion: 2
-        x: 360
-        y: 180
-        width: 180
-        height: 180
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ddec23e81414694bafecba7e49a5166
-      internalID: 1621338753
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_3
-      rect:
-        serializedVersion: 2
-        x: 0
+        x: 270
         y: 0
-        width: 180
-        height: 180
+        width: 270
+        height: 360
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 2dbd07facfbb3b74399275ae42cf8ef0
-      internalID: -444397875
+      spriteID: 0147ed6bd3d883610800000000000000
+      internalID: 1601184963730764816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_4
+      name: Dead 1_2
       rect:
         serializedVersion: 2
-        x: 180
+        x: 540
         y: 0
-        width: 180
-        height: 180
+        width: 270
+        height: 360
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 75a741da3800076489faeeb908e32d91
-      internalID: -407331312
+      spriteID: fd6a13b51d8327f20800000000000000
+      internalID: 3418857538956928735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: T_Palace_Interior_Wall03_5
+      name: Dead 1_3
       rect:
         serializedVersion: 2
-        x: 360
+        x: 810
         y: 0
-        width: 180
-        height: 180
+        width: 270
+        height: 360
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496ac63b02a952d90800000000000000
+      internalID: -7123117770376698220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead 1_4
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 270
+        height: 360
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a017e1ce2f7b7a30800000000000000
+      internalID: 4214101715133599909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead 1_5
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 0
+        width: 270
+        height: 360
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,8 +250,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 949168d6bfad44344ad93e6bffc6cdf1
-      internalID: 328851285
+      spriteID: 4022bacafdccc3b44996638b61ae6d18
+      internalID: 987895849
       vertices: []
       indices: 
       edges: []
@@ -248,7 +260,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 381ed9a7709802d4fb213169db3f3689
+    spriteID: dbe1db162cd3a3b44a7547185b97ca94
     internalID: 0
     vertices: []
     indices: 
@@ -258,14 +270,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":180.0,"y":180.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":270.0,"y":360.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      T_Palace_Interior_Wall03_0: -298515594232070568
-      T_Palace_Interior_Wall03_1: 1796248728
-      T_Palace_Interior_Wall03_2: 1621338753
-      T_Palace_Interior_Wall03_3: -444397875
-      T_Palace_Interior_Wall03_4: -407331312
-      T_Palace_Interior_Wall03_5: 328851285
+      Dead 1_0: -5103894707215704807
+      Dead 1_1: 1601184963730764816
+      Dead 1_2: 3418857538956928735
+      Dead 1_3: -7123117770376698220
+      Dead 1_4: 4214101715133599909
+      Dead 1_5: 987895849
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

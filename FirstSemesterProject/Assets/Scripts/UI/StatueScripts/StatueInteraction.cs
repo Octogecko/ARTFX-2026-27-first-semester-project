@@ -38,7 +38,7 @@ public class StatueInteraction : MonoBehaviour, IInteraction
     {
         Debug.Log("t'es dans la zone");
         inZoneStatue = true;
-        InteractionUI.Instance.VisibleInteraction("Press");
+        InteractionUI.Instance.VisibleInteraction("Interact");
     }
 
     void IInteraction.ExitInteraction()

@@ -15,7 +15,7 @@ public class GetPlayerInventoryScript : MonoBehaviour
     {
         stats = FindAnyObjectByType<SC_Player_Stats>();
     }
-    void Update()
+    private void Update()
     {
         apricot.text = stats.HPTalismans + "/1";
         branch.text = stats.HealTalismans + "/1";
