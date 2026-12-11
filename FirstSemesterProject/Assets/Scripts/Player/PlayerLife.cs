@@ -15,7 +15,7 @@ public class PlayerLife : MonoBehaviour
     public GameObject potions;
     public GameObject potionsPrefab;
 
-    //public Animator heartsAnimator;
+    public Animator heartsAnimator;
 
     public bool left;
     public bool right;
