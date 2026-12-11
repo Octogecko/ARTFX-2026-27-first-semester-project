@@ -32,4 +32,14 @@ public class SC_Palace_LeverInteraction : MonoBehaviour, IInteraction
             InteractionUI.Instance.HideInteraction();
         }
     }
+
+    public void EnterInteraction()
+    {
+        // Called when the player enters the interaction range (empty for now)
+    }
+
+    public void ExitInteraction()
+    {
+        // Called when the player leaves the interaction range (empty for now)
+    }
 }
