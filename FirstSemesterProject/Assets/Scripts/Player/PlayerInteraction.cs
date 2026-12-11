@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    private List<GameObject>  interactableObjects = new List<GameObject>();
+    private List<GameObject> interactableObjects = new List<GameObject>();
     private GameObject lockedObject;
 
     private void Update()
