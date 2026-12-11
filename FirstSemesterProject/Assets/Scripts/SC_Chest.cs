@@ -63,6 +63,7 @@ public class SC_Chest : MonoBehaviour, IInteraction
 
             IsOpened = true;
             GetComponentInChildren<ParticleSystem>().Play();
+            InteractionUI.Instance.HideInteraction();
         }
     }
     void IInteraction.EnterInteraction()

@@ -4,6 +4,7 @@ public class SC_Palace_OneWayDoor : MonoBehaviour, IInteraction
 {
 
 
+
     void IInteraction.Interact()
     {
         GetComponent<Collider2D>().enabled = false;
