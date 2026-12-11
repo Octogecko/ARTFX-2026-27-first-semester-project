@@ -12,17 +12,24 @@ public class SC_Palace_LeverInteraction : MonoBehaviour, IInteraction
         InteractionUI.Instance.HideInteraction();
     }
 
-    void IInteraction.EnterInteraction()
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("t'es dans la zone");
-        inZoneLever = true;
-        InteractionUI.Instance.VisibleInteraction("Activate lever with");
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Debug.Log("t'es dans la zone");
+            inZoneLever = true;
+            InteractionUI.Instance.VisibleInteraction("Activate lever with");
+        }
     }
 
-    void IInteraction.ExitInteraction()
+    private void OnTriggerExit2D(Collider2D collision)
     {
-        Debug.Log("t'es plus dans la zone");
-        inZoneLever = false;
-        InteractionUI.Instance.HideInteraction();
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Debug.Log("t'es plus dans la zone");
+            inZoneLever = false;
+            InteractionUI.Instance.HideInteraction();
+        }
     }
 }

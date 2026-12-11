@@ -164,8 +164,6 @@ GameObject:
   - component: {fileID: 1200946842736610965}
   - component: {fileID: 3752325541816688754}
   - component: {fileID: 6738354011670288774}
-  - component: {fileID: 3246573406084198411}
-  - component: {fileID: -2251941210634712665}
   m_Layer: 5
   m_Name: P_Dialogue
   m_TagString: Untagged
@@ -257,40 +255,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!95 &3246573406084198411
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4442589766121814576}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0747b1891dddb144eafc631644447365, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-2251941210634712665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4442589766121814576}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a63607f0736e61f48a1950c27044ccd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SC_UI_Dialogue_Destroy
 --- !u!1 &7742090543332429978
 GameObject:
   m_ObjectHideFlags: 0
