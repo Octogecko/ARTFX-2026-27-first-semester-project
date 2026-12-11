@@ -5,22 +5,33 @@ using UnityEngine.UI;
 public class InteractionUI : MonoBehaviour
 {
     public static InteractionUI Instance;
-    [SerializeField] private GameObject UIInteractionMessage;
+    public TextMeshProUGUI interactibleText;
+    public Image image;
 
     void Start()
     {
         Instance = this;
     }
 
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
 
     public void VisibleInteraction(string text)
     {
-        UIInteractionMessage.GetComponentInChildren<TMP_Text>().text = text;
-        UIInteractionMessage.SetActive(true);
+        Debug.Log(text);
+        image.gameObject.SetActive(true);
+        interactibleText.gameObject.SetActive(true);
+        interactibleText.text = text;
     }
+
 
     public void HideInteraction()
     {
-        UIInteractionMessage.SetActive(false);
+        Debug.Log("a plu le txt");        
+        interactibleText.gameObject.SetActive(false);
+        image.gameObject.SetActive(false);
     }
 }
