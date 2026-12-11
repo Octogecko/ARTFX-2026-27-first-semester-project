@@ -5,36 +5,22 @@ using UnityEngine.UI;
 public class InteractionUI : MonoBehaviour
 {
     public static InteractionUI Instance;
-    public TextMeshProUGUI interactibleText;
-    public Image image;
+    [SerializeField] private GameObject UIInteractionMessage;
 
-    void Awake()
+    void Start()
     {
         Instance = this;
-        SetVisible(false);
     }
 
-    void OnDestroy()
-    {
-        if (Instance == this) Instance = null;
-    }
 
     public void VisibleInteraction(string text)
     {
-        Debug.Log("Show prompt: " + text);
-        interactibleText.text = text;
-        SetVisible(true);
+        UIInteractionMessage.GetComponentInChildren<TMP_Text>().text = text;
+        UIInteractionMessage.SetActive(true);
     }
 
     public void HideInteraction()
     {
-        Debug.Log("Hide prompt");
-        SetVisible(false);
-    }
-
-    private void SetVisible(bool visible)
-    {
-        if (image != null) image.gameObject.SetActive(visible);
-        if (interactibleText != null) interactibleText.gameObject.SetActive(visible);
+        UIInteractionMessage.SetActive(false);
     }
 }
