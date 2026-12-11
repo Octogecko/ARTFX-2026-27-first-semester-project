@@ -3,13 +3,18 @@ using TMPro;
 
 public class GetPlayerInventoryScript : MonoBehaviour
 {
-    public SC_Player_Stats stats;
+    private SC_Player_Stats stats;
 
     public TextMeshProUGUI apricot;
     public TextMeshProUGUI branch;
     public TextMeshProUGUI bracelet;
     public TextMeshProUGUI coin;
 
+
+    private void Start()
+    {
+        stats = FindAnyObjectByType<SC_Player_Stats>();
+    }
     void Update()
     {
         apricot.text = stats.HPTalismans + "/1";
