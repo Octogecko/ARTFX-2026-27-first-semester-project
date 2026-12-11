@@ -14,8 +14,6 @@ public class DoorUnlock : MonoBehaviour
 
     [SerializeField] private Teapot[] teapots;     
 
-
-
     [SerializeField] private Collider2D doorCollider; 
 
 
