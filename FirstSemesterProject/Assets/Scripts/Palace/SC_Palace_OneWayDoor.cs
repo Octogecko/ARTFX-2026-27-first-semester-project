@@ -2,23 +2,20 @@ using UnityEngine;
 
 public class SC_Palace_OneWayDoor : MonoBehaviour, IInteraction
 {
-
-
-    void IInteraction.Interact()
+    public void Interact()
     {
         GetComponent<Collider2D>().enabled = false;
         transform.parent.GetComponent<Collider2D>().enabled = false;
         transform.parent.GetComponent<SpriteRenderer>().enabled = false;
     }
 
-    void IInteraction.EnterInteraction()
+    public void EnterInteraction()
     {
-        InteractionUI.Instance.VisibleInteraction("Open");
+        // Called when the player enters the interaction range (empty for now)
     }
 
-    void IInteraction.ExitInteraction()
+    public void ExitInteraction()
     {
-        InteractionUI.Instance.HideInteraction();
+        // Called when the player leaves the interaction range (empty for now)
     }
 }
-
