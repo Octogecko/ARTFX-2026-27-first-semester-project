@@ -81,7 +81,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 180
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -146,12 +146,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 7
-        width: 177
-        height: 309
+        x: 0
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +168,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_1
       rect:
         serializedVersion: 2
-        x: 364
-        y: 7
-        width: 200
-        height: 307
+        x: 360
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_2
       rect:
         serializedVersion: 2
-        x: 724
-        y: 7
-        width: 245
-        height: 301
+        x: 720
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_3
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 7
-        width: 315
-        height: 208
+        x: 1080
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +234,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_4
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 7
-        width: 152
-        height: 188
+        x: 1440
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +256,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_5
       rect:
         serializedVersion: 2
-        x: 1593
-        y: 5
-        width: 182
-        height: 147
+        x: 1800
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -278,12 +278,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_6
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 7
-        width: 152
-        height: 188
+        x: 2160
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -300,12 +300,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_7
       rect:
         serializedVersion: 2
-        x: 1953
-        y: 5
-        width: 182
-        height: 147
+        x: 2520
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -322,12 +322,12 @@ TextureImporter:
       name: SPR_Town_PotVFX_8
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 7
-        width: 152
-        height: 188
+        x: 2880
+        y: 0
+        width: 360
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -340,55 +340,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: SPR_Town_PotVFX_9
-      rect:
-        serializedVersion: 2
-        x: 2524
-        y: 7
-        width: 152
-        height: 188
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0bc57011405190110800000000000000
-      internalID: 1227535480644918448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_Town_PotVFX_10
-      rect:
-        serializedVersion: 2
-        x: 2886
-        y: 7
-        width: 148
-        height: 188
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 466d4a179c926c650800000000000000
-      internalID: 6252731077822305892
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: cbea13f4b84ca1f44bb8fd14060ed842
     internalID: 0
     vertices: []
     indices: 
@@ -396,11 +352,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":360.0,"y":360.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       SPR_Town_PotVFX_0: 9187372054867418506
       SPR_Town_PotVFX_1: 3128052599685341320
-      SPR_Town_PotVFX_10: 6252731077822305892
       SPR_Town_PotVFX_2: 5836134140414891979
       SPR_Town_PotVFX_3: 5708604272945591521
       SPR_Town_PotVFX_4: 2461608557128164193
@@ -408,7 +365,6 @@ TextureImporter:
       SPR_Town_PotVFX_6: -6935498854103724089
       SPR_Town_PotVFX_7: 744821964125766710
       SPR_Town_PotVFX_8: 6881344085355242320
-      SPR_Town_PotVFX_9: 1227535480644918448
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
