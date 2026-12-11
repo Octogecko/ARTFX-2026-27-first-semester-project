@@ -36,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Switches")]
 
-    [SerializeField] private bool grapplingHookUnlocked;
+    public bool grapplingHookUnlocked;
 
     [Header("Grappling Hook")]
 
@@ -442,16 +442,6 @@ public class PlayerMovement : MonoBehaviour
             movementDirection = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
-        }
-    }
-
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Djinn")
-        {
-            grapplingHookUnlocked = true;
-            Destroy(collision.gameObject);
         }
     }
 }
