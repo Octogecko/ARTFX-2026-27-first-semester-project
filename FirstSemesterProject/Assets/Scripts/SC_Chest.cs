@@ -25,7 +25,6 @@ public class SC_Chest : MonoBehaviour, IInteraction
     {
         if (!IsOpened)
         {
-
             SC_Player_Stats PlayerStats = FindAnyObjectByType<SC_Player_Stats>();
             GetComponent<SpriteRenderer>().sprite = OpenedChest;
             int luck;
@@ -63,6 +62,7 @@ public class SC_Chest : MonoBehaviour, IInteraction
             }
 
             IsOpened = true;
+            GetComponentInChildren<ParticleSystem>().Play();
         }
     }
     void IInteraction.EnterInteraction()
