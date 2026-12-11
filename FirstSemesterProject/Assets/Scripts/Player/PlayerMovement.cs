@@ -141,6 +141,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
         }
+
         
     }
 
@@ -155,12 +156,15 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             speed = baseSpeed;
+            transform.GetChild(3).GetComponent<ParticleSystem>().Play();
         }
-
+        if (context.canceled)
+        {
+            transform.GetChild(3).GetComponent<ParticleSystem>().Stop();
+        }
         if (!context.canceled && input != Vector2.zero)
         {
             CameraMovement.state = CameraMovement.CameraState.MOVING;
-
             slowingDown = false;
             accelerating = true;
             wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
@@ -218,6 +222,7 @@ public class PlayerMovement : MonoBehaviour
             scimitar.Attack();
         }
     }
+    
     public void HandleAttackLock(float lockDuration)
     {
         if (attackLockCoroutine != null)
@@ -444,4 +449,14 @@ public class PlayerMovement : MonoBehaviour
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
         }
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Djinn")
+        {
+            grapplingHookUnlocked = true;
+            Destroy(collision.gameObject);
+        }
+    }
+
 }
