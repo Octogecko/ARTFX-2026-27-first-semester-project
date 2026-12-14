@@ -26,8 +26,10 @@ public class tpHouse : MonoBehaviour
         if( collision.gameObject.tag == "Player")
         {
             player.transform.position = TPpoint.transform.position;
+            Debug.Log(TPpoint.transform.position);
             camera.transform.position = TPpoint.transform.position;
-            if(interior)
+            Debug.Log(TPpoint.transform.position);
+            if (interior)
             {
                 cam.Lens.OrthographicSize = 5f;
             }
