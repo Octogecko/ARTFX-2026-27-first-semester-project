@@ -31,4 +31,5 @@ public class SC_Player_Stats : MonoBehaviour
     public int LuckTalismans;
     public int HPTalismans;
     public int Coins;
+    public int keyParts;
 }
