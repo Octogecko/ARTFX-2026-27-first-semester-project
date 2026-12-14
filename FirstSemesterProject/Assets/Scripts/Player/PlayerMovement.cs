@@ -69,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        Cursor.visible = false; // This SHOULD move
+        Cursor.visible = false;
 
         _rb = GetComponent<Rigidbody2D>();
         directionIndicator = transform.GetChild(1).GetChild(0).gameObject;
@@ -444,6 +444,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (enabled && !scimitar.attacking)
         {
+            GetComponent<CollisionHandler>().resetPosition = transform.position;
             movementDirection = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
