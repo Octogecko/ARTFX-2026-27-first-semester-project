@@ -11,7 +11,7 @@ OcclusionCullingSettings:
   m_SceneGUID: 00000000000000000000000000000000
   m_OcclusionCullingData: {fileID: 0}
 --- !u!104 &2
-RenderSettings:
+RenderSettings:f
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
@@ -4831,11 +4831,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 76021024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!1001 &650653168
-=======
 --- !u!1001 &660602955
->>>>>>> Stashed changes
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -4843,7 +4840,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-<<<<<<< Updated upstream
     - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.94
@@ -4887,61 +4883,14 @@ PrefabInstance:
     - target: {fileID: 6844969973277472552, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
       propertyPath: m_Name
       value: P_Town_Pot
-=======
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 12.63
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.31
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 250098220296755657, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2165581932642747791, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
-      propertyPath: m_Name
-      value: Altar
->>>>>>> Stashed changes
+
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-<<<<<<< Updated upstream
   m_SourcePrefab: {fileID: 100100000, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-=======
-  m_SourcePrefab: {fileID: 100100000, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
->>>>>>> Stashed changes
+m_SourcePrefab: {fileID: 100100000, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
 --- !u!1 &666528403 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2936900960596516197, guid: 809d18966364a46419119c3a411b8351, type: 3}
@@ -5216,7 +5165,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1841093465876649697, guid: 2348bd22bcba74645a3e526f7f4c8ce2, type: 3}
   m_PrefabInstance: {fileID: 1689960567}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
+
+
 --- !u!1 &711512589
 GameObject:
   m_ObjectHideFlags: 0
@@ -5309,8 +5259,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 524008075}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-=======
->>>>>>> Stashed changes
+
 --- !u!1 &728203332 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2936900960596516197, guid: 809d18966364a46419119c3a411b8351, type: 3}
@@ -60243,7 +60192,6 @@ SceneRoots:
   - {fileID: 1229811018}
   - {fileID: 2076675061}
   - {fileID: 1411603381}
-<<<<<<< Updated upstream
   - {fileID: 1246606244}
   - {fileID: 650653168}
   - {fileID: 1381716782}
@@ -60252,6 +60200,3 @@ SceneRoots:
   - {fileID: 1006022055}
   - {fileID: 1364495599}
   - {fileID: 2080707016}
-=======
-  - {fileID: 660602955}
->>>>>>> Stashed changes
