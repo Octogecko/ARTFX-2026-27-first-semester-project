@@ -143,7 +143,7 @@ public class GrapplingHook : MonoBehaviour
         if (collision.gameObject.CompareTag("Wall"))
         {
             GetComponent<SpriteRenderer>().sprite = CloseHand;
-            reachedTarget = true;
+            reachedTarget = true;   
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
         else if (collision.gameObject.layer == 3 ) // 3 =< Lockabke
