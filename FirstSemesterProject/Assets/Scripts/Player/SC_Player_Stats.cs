@@ -23,11 +23,13 @@ public class SC_Player_Stats : MonoBehaviour
     public int DamageLvl;
     public int LuckLvl;
     public int HPLvl;
+    public float LuckStrengh;
 
-    [Header("Player Invetory")]
+    [Header("Player Inventory")]
     public int HealTalismans;
     public int DamageTalismans;
     public int LuckTalismans;
     public int HPTalismans;
     public int Coins;
+    public int keyParts;
 }

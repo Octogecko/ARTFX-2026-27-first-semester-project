@@ -3,6 +3,7 @@ using UnityEngine;
 public class SC_Palace_Lever : MonoBehaviour, IInteraction
 {
 
+
     [SerializeField] private GameObject Target;
     [SerializeField] private Sprite TargetNewSprite;
     public bool inZoneLever = false;
@@ -36,5 +37,14 @@ public class SC_Palace_Lever : MonoBehaviour, IInteraction
             inZoneLever = false;
             InteractionUI.Instance.HideInteraction();
         }
+    }
+    public void EnterInteraction()
+    {
+        // Called when the player enters the interaction range (empty for now)
+    }
+
+    public void ExitInteraction()
+    {
+        // Called when the player leaves the interaction range (empty for now)
     }
 }

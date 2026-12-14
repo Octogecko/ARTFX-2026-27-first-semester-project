@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 18abaeccce4d465449b6babd92dda36e
+guid: b37512f8ca9866547a9804e04401c36a
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -20,6 +20,21 @@ TextureImporter:
   - first:
       213: 8389684201196780727
     second: Walk f_5
+  - first:
+      213: 8239041733424804200
+    second: Walk f_6
+  - first:
+      213: -1758772511902828002
+    second: Walk f_7
+  - first:
+      213: -3491934411511450974
+    second: Walk f_8
+  - first:
+      213: 5465955733698273389
+    second: Walk f_9
+  - first:
+      213: 6089860474127309480
+    second: Walk f_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -66,7 +81,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -131,10 +146,10 @@ TextureImporter:
       name: Walk f_0
       rect:
         serializedVersion: 2
-        x: 49
-        y: 24
-        width: 164
-        height: 292
+        x: 100
+        y: 49
+        width: 324
+        height: 581
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,10 +168,10 @@ TextureImporter:
       name: Walk f_1
       rect:
         serializedVersion: 2
-        x: 319
-        y: 19
-        width: 164
-        height: 299
+        x: 640
+        y: 40
+        width: 324
+        height: 594
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -175,10 +190,10 @@ TextureImporter:
       name: Walk f_2
       rect:
         serializedVersion: 2
-        x: 590
-        y: 13
-        width: 163
-        height: 306
+        x: 1182
+        y: 28
+        width: 322
+        height: 608
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -197,10 +212,10 @@ TextureImporter:
       name: Walk f_3
       rect:
         serializedVersion: 2
-        x: 860
-        y: 15
-        width: 163
-        height: 304
+        x: 1722
+        y: 32
+        width: 322
+        height: 604
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -219,10 +234,10 @@ TextureImporter:
       name: Walk f_4
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 16
-        width: 161
-        height: 303
+        x: 2266
+        y: 34
+        width: 315
+        height: 602
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -241,10 +256,10 @@ TextureImporter:
       name: Walk f_5
       rect:
         serializedVersion: 2
-        x: 1401
-        y: 23
-        width: 162
-        height: 294
+        x: 2576
+        y: 411
+        width: 8
+        height: 28
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -255,6 +270,116 @@ TextureImporter:
       bones: []
       spriteID: 7bc7a0e94552e6470800000000000000
       internalID: 8389684201196780727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk f_6
+      rect:
+        serializedVersion: 2
+        x: 2804
+        y: 48
+        width: 313
+        height: 584
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8617762edc4f65270800000000000000
+      internalID: 8239041733424804200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk f_7
+      rect:
+        serializedVersion: 2
+        x: 3116
+        y: 411
+        width: 8
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a7f4308b59797e0800000000000000
+      internalID: -1758772511902828002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk f_8
+      rect:
+        serializedVersion: 2
+        x: 3114
+        y: 392
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2b5ee57282a8fc0800000000000000
+      internalID: -3491934411511450974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk f_9
+      rect:
+        serializedVersion: 2
+        x: 3112
+        y: 382
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d606819a7c9fadb40800000000000000
+      internalID: 5465955733698273389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk f_10
+      rect:
+        serializedVersion: 2
+        x: 3101
+        y: 239
+        width: 20
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aadc04f5d7838450800000000000000
+      internalID: 6089860474127309480
       vertices: []
       indices: 
       edges: []
@@ -275,10 +400,15 @@ TextureImporter:
     nameFileIdTable:
       Walk f_0: 1695027192752403512
       Walk f_1: 2284845723686376717
+      Walk f_10: 6089860474127309480
       Walk f_2: 3177272075316588299
       Walk f_3: -8141970084561186363
       Walk f_4: 755483102517121231
       Walk f_5: 8389684201196780727
+      Walk f_6: 8239041733424804200
+      Walk f_7: -1758772511902828002
+      Walk f_8: -3491934411511450974
+      Walk f_9: 5465955733698273389
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

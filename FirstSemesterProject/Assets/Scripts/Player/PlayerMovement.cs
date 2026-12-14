@@ -36,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Switches")]
 
-    [SerializeField] private bool grapplingHookUnlocked;
+    public bool grapplingHookUnlocked;
 
     [Header("Grappling Hook")]
 
@@ -69,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        Cursor.visible = false; // This SHOULD move
+        Cursor.visible = false;
 
         _rb = GetComponent<Rigidbody2D>();
         directionIndicator = transform.GetChild(1).GetChild(0).gameObject;
@@ -141,6 +141,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
         }
+
         
     }
 
@@ -155,12 +156,15 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             speed = baseSpeed;
+            transform.GetChild(3).GetComponent<ParticleSystem>().Play();
         }
-
+        if (context.canceled)
+        {
+            transform.GetChild(3).GetComponent<ParticleSystem>().Stop();
+        }
         if (!context.canceled && input != Vector2.zero)
         {
             CameraMovement.state = CameraMovement.CameraState.MOVING;
-
             slowingDown = false;
             accelerating = true;
             wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
@@ -218,6 +222,7 @@ public class PlayerMovement : MonoBehaviour
             scimitar.Attack();
         }
     }
+    
     public void HandleAttackLock(float lockDuration)
     {
         if (attackLockCoroutine != null)
@@ -361,7 +366,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
             hookTimeSinceUsed += Time.deltaTime;
-            GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
+            GameObject hook = Instantiate(grapplingHook, transform.position, Quaternion.Euler(0,0,0));
             hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
             GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
             if (CameraMovement.state == CameraMovement.CameraState.AIMING && locked != null)
@@ -439,12 +444,12 @@ public class PlayerMovement : MonoBehaviour
     {
         if (enabled && !scimitar.attacking)
         {
+            GetComponent<CollisionHandler>().resetPosition = transform.position;
             movementDirection = newDirection;
             float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
             directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
         }
     }
-
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -454,4 +459,5 @@ public class PlayerMovement : MonoBehaviour
             Destroy(collision.gameObject);
         }
     }
+
 }
