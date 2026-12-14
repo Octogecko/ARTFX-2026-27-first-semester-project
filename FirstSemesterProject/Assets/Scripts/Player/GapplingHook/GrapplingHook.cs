@@ -11,23 +11,29 @@ public class GrapplingHook : MonoBehaviour
     [SerializeField] float endingWallDistance = 1f;
     [SerializeField] LayerMask lockableObjects;
     [SerializeField] LayerMask walls;
+    [SerializeField] GameObject RemoveVFX;
+    [SerializeField] Sprite CloseHand;
 
     private SpriteRenderer spriteRenderer;
     private GameObject player;
     private PlayerMovement playerMouv;
+    private Rigidbody2D _rb;
 
     private Vector3 target;
     private GameObject targetObject;
     private float distanceToTarget;
+    private float distanceGrappleToTarget;
     public bool dragging = false;
     public bool approaching = false;
     private float opposite;
     private float adjacent;
     private float alpha;
     private bool reachedTarget = false;
+    private bool endOfGrapple = false;
 
     private void Start()
     {
+        _rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player");
         playerMouv = player.GetComponent<PlayerMovement>();
 
@@ -55,34 +61,39 @@ public class GrapplingHook : MonoBehaviour
         }
 
         //if (!targetObject) targetObject = ClosestLockableGameObject();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         transform.localPosition = new Vector3(xOffset, transform.localPosition.y);
     }
-
     void Update()
     {
-        transform.position = player.transform.position;
 
         if (targetObject != null)
         {
-            distanceToTarget = Vector3.Distance(targetObject.transform.position, transform.position);
+            distanceToTarget = Vector3.Distance(targetObject.transform.position, transform.parent.position);
         }
         else
         {
-            distanceToTarget = Vector3.Distance(target, transform.position);
+            distanceToTarget = Vector3.Distance(target, transform.parent.position);
+        }
+        distanceGrappleToTarget = Vector3.Distance(transform.parent.position, transform.position);
+
+
+        //transform.Translate((transform.position - player.transform.position).normalized * expandSpeed * Time.deltaTime);
+
+        if (endOfGrapple)
+        {
+            Instantiate(RemoveVFX, transform.position, transform.rotation);
+            Destroy(gameObject);
+        }
+        else if (!reachedTarget)
+        {
+            transform.Translate(-(transform.position - (targetObject != null ? targetObject.transform.position : target)).normalized * expandSpeed * Time.deltaTime);
         }
 
-        if (reachedTarget)
+        if (distanceGrappleToTarget >= distanceToTarget && (targetObject == null || !targetObject.CompareTag("Wall")))
         {
-            spriteRenderer.size = new Vector2(spriteRenderer.size.x + expandSpeed * Time.deltaTime, spriteRenderer.size.y);
-        }
-        else
-        {
-            spriteRenderer.size = new Vector2(spriteRenderer.size.x - expandSpeed * Time.deltaTime, spriteRenderer.size.y);
-        }
-        if (Mathf.Abs(spriteRenderer.size.x) >= distanceToTarget && (targetObject == null || !targetObject.CompareTag("Wall")))
-        {
-            reachedTarget = true;
+            endOfGrapple = true;
+            transform.rotation = Quaternion.Euler(0, 0, transform.rotation.z + 180);
             if (targetObject != null && !targetObject.CompareTag("Wall"))
             {
                 targetObject.GetComponent<IGrab>().Grabbed(this);
@@ -92,17 +103,22 @@ public class GrapplingHook : MonoBehaviour
         opposite = transform.position.y - target.y;
         adjacent = transform.position.x - target.x;
         alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, alpha);
+        //transform.rotation = Quaternion.Euler(0, 0, alpha);
 
         
-        if (Mathf.Abs(spriteRenderer.size.x) < 1 && reachedTarget)
+        if (Vector3.Distance(transform.position, player.transform.position) <= 1 && reachedTarget)
         {
+            Instantiate(RemoveVFX, transform.position, transform.rotation);
             Destroy(transform.parent.gameObject);
         }
     }
 
     private void FixedUpdate()
     {
+
+
+
+        
         if (targetObject && dragging && distanceToTarget > endingEnemyDistance)
         {
             targetObject.transform.position += transform.right * expandSpeed * Time.fixedDeltaTime;
@@ -114,9 +130,9 @@ public class GrapplingHook : MonoBehaviour
 
         if (approaching && distanceToTarget > endingWallDistance)
         {
-            player.transform.position -= transform.right * expandSpeed * Time.fixedDeltaTime;
+            player.transform.position += -(player.transform.position - transform.position).normalized * expandSpeed * Time.fixedDeltaTime;
         }
-        else if (approaching && distanceToTarget <= endingWallDistance)
+        else if (approaching && Vector3.Distance(target, player.transform.position) <= endingWallDistance)
         {
             approaching = false;
         }
@@ -126,6 +142,7 @@ public class GrapplingHook : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Wall"))
         {
+            GetComponent<SpriteRenderer>().sprite = CloseHand;
             reachedTarget = true;
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
