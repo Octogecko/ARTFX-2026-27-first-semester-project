@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9bd0894e1095e7447b6acb5784228d23
+guid: c5f2ecb948e473a449a2a42abc6faeac
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -14,6 +14,9 @@ TextureImporter:
   - first:
       213: -4265401483308645580
     second: Hurt b_3
+  - first:
+      213: 3610471396707113877
+    second: Hurt b_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +63,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -125,10 +128,10 @@ TextureImporter:
       name: Hurt b_0
       rect:
         serializedVersion: 2
-        x: 57
-        y: 21
-        width: 156
-        height: 294
+        x: 114
+        y: 44
+        width: 310
+        height: 584
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,10 +150,10 @@ TextureImporter:
       name: Hurt b_1
       rect:
         serializedVersion: 2
-        x: 328
-        y: 25
-        width: 169
-        height: 249
+        x: 1311
+        y: 615
+        width: 6
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -169,10 +172,10 @@ TextureImporter:
       name: Hurt b_2
       rect:
         serializedVersion: 2
-        x: 598
-        y: 24
-        width: 160
-        height: 287
+        x: 1732
+        y: 50
+        width: 322
+        height: 575
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -191,10 +194,10 @@ TextureImporter:
       name: Hurt b_3
       rect:
         serializedVersion: 2
-        x: 865
-        y: 24
-        width: 162
-        height: 289
+        x: 658
+        y: 50
+        width: 334
+        height: 498
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,6 +208,28 @@ TextureImporter:
       bones: []
       spriteID: 433c6f233ff3ec4c0800000000000000
       internalID: -4265401483308645580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hurt b_4
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 50
+        width: 320
+        height: 530
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b9f603b98fa1230800000000000000
+      internalID: 3610471396707113877
       vertices: []
       indices: 
       edges: []
@@ -227,6 +252,7 @@ TextureImporter:
       Hurt b_1: 7624976190169351545
       Hurt b_2: 1071755869141162154
       Hurt b_3: -4265401483308645580
+      Hurt b_4: 3610471396707113877
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
