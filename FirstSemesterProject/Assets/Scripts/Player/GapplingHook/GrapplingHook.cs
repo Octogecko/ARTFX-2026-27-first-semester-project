@@ -63,6 +63,16 @@ public class GrapplingHook : MonoBehaviour
         //if (!targetObject) targetObject = ClosestLockableGameObject();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         transform.localPosition = new Vector3(xOffset, transform.localPosition.y);
+        //Hand orientation
+        opposite = 0 - (playerMouv.movementDirection != Vector2.zero ? playerMouv.movementDirection.x : playerMouv.SpriteDirection.x);
+        adjacent = 1 - (playerMouv.movementDirection != Vector2.zero ? playerMouv.movementDirection.y : playerMouv.SpriteDirection.y);
+        alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
+        spriteRenderer.gameObject.transform.rotation = Quaternion.Euler(0, 0, alpha);
+        Debug.Log(alpha);
+        if (Mathf.Abs(alpha) > 180)
+        {
+            spriteRenderer.flipX = true;
+        }
     }
     void Update()
     {
@@ -100,10 +110,7 @@ public class GrapplingHook : MonoBehaviour
             }
         }
 
-        opposite = transform.position.y - target.y;
-        adjacent = transform.position.x - target.x;
-        alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
-        //transform.rotation = Quaternion.Euler(0, 0, alpha);
+
 
         
         if (Vector3.Distance(transform.position, player.transform.position) <= 1 && reachedTarget)
@@ -142,7 +149,7 @@ public class GrapplingHook : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Wall"))
         {
-            GetComponent<SpriteRenderer>().sprite = CloseHand;
+            spriteRenderer.sprite = CloseHand;
             reachedTarget = true;   
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
