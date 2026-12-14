@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 250098220296755657}
   - component: {fileID: 7514999371833738279}
   - component: {fileID: 786109051341976065}
+  - component: {fileID: 8369359329198748813}
   - component: {fileID: 6494771923943782904}
   - component: {fileID: 2589005693009175987}
   - component: {fileID: 2822410702480317488}
-  - component: {fileID: 5751027317874659223}
+  - component: {fileID: 8123354631185649449}
   m_Layer: 0
   m_Name: P_Altar_Zone-1
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2165581932642747791}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 156.98776, y: -305.50522, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
@@ -119,6 +120,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8369359329198748813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2165581932642747791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecbf4d073aad64547989e63bfd42ae5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::eventSystemScript
+  Canva: {fileID: 0}
+  boutton: {fileID: 0}
+  eventSystem: {fileID: 0}
 --- !u!114 &6494771923943782904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,6 +163,8 @@ MonoBehaviour:
   canvas: {fileID: 0}
   inZoneStatue: 0
   animator: {fileID: 786109051341976065}
+  reopenCooldown: 0.5
+  promptText: Interact
 --- !u!50 &2822410702480317488
 Rigidbody2D:
   serializedVersion: 5
@@ -174,8 +192,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!68 &5751027317874659223
-EdgeCollider2D:
+--- !u!58 &8123354631185649449
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -204,24 +222,9 @@ EdgeCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
-  m_Points:
-  - {x: -1.55, y: 0}
-  - {x: -1.4842718, y: -0.99999803}
-  - {x: -0.24179953, y: -1.8716817}
-  - {x: 0.6877353, y: -1.7487773}
-  - {x: 1.4256504, y: -0.9816467}
-  - {x: 1.4441847, y: -0.027484179}
-  - {x: 0.6195794, y: 0.5328388}
-  - {x: -0.4511094, y: 0.51351106}
-  - {x: -1.2911363, y: 0.081667}
-  - {x: -1.45, y: 0}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
+  m_Offset: {x: 0.0000006357829, y: -0.4203927}
+  m_Radius: 1.4196444
