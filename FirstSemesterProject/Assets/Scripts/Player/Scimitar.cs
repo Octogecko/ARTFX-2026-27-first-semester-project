@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Scimitar : MonoBehaviour
 {
-    public Quaternion attackRotation;
     [Header("Player References")]
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody2D _rb;
@@ -63,34 +62,24 @@ public class Scimitar : MonoBehaviour
         if (attackActive || Time.time < nextAttackTime)
             return;
 
-        if (player == null)
-        {
-            Debug.LogError("Player Transform is not assigned in Scimitar Inspector!", this);
-            return;
-        }
-
-        if (animator == null)
-        {
-            Debug.LogError("Animator component not found on Scimitar!", this);
-            return;
-        }
-
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
-
-        if (movement == null)
-        {
-            Debug.LogError("PlayerMovement component not found!", this);
-            return;
-        }
 
         hasHitSomething = false;
         attackActive = true;
         attacking = true;
 
-        attackRotation = player.rotation;
 
-        Vector2 attackDirection = player.right;
-
+        Vector2 attackDirection = player.GetComponent<PlayerMovement>().SpriteDirection;
+        float angle;
+        if (attackDirection == Vector2.down)
+        {
+            angle = -90f;
+        }
+        else
+        {
+            angle = Vector2.Angle(player.transform.right, attackDirection);
+        }
+        transform.parent.rotation = Quaternion.Euler(0, 0, angle);
         movement.ApplyAttackBoost(attackDirection);
         movement.HandleAttackLock(playerLockDuringAttack);
 
@@ -101,12 +90,17 @@ public class Scimitar : MonoBehaviour
             Debug.Log("Current Attack is BackSwing");
             animator.Play(backSwingAnimation, 0, 0f);
             nextAttackIsBackSwing = false;
+            transform.parent.GetComponentInChildren<ParticleSystem>().transform.parent.localScale = new Vector3(1, -1, 1);
         }
         else
         {
             Debug.Log("Current Attack is BackSwing");
             animator.Play(attackAnimation, 0, 0f);
+            transform.parent.GetComponentInChildren<ParticleSystem>().transform.parent.localScale = new Vector3(1, 1, 1);
+
         }
+        transform.parent.GetComponentInChildren<ParticleSystem>().Play();
+
 
 
         StartCoroutine(StopAttacking());

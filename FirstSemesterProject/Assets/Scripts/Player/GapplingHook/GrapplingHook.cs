@@ -103,7 +103,7 @@ public class GrapplingHook : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (dragging && distanceToTarget > endingEnemyDistance)
+        if (targetObject && dragging && distanceToTarget > endingEnemyDistance)
         {
             targetObject.transform.position += transform.right * expandSpeed * Time.fixedDeltaTime;
         }

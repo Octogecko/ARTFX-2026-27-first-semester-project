@@ -7,6 +7,7 @@ public class SaveStatueBouttonScript : MonoBehaviour
 
     public void SavingChangesStatue()
     {
+        SavingGame();
         Time.timeScale = 1;
         gameObject.SetActive(false);
     }

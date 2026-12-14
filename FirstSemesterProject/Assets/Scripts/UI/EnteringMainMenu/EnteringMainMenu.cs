@@ -1,27 +1,44 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class EnteringMainMenu : MonoBehaviour, IInteraction
+public class EnteringMainMenu : MonoBehaviour
 {
-    public Button enterMainMenu;
-    public Animator animator;
+    public Image blackScreen;
+    bool goFade = false;
 
-    public IEnumerator FadingScreen(Animator animator, string state)
+    public void ScreenFade()
     {
-        animator.Play(state);
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(state));
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0));
-
-        gameObject.transform.GetChild(0).GetComponent<Animator>().Play("BlackScreenFade");
+        goFade = true;
     }
 
-    void IInteraction.Interact()
+    private void Update()
     {
-        //Lancement de l'animation
-        StartCoroutine(FadingScreen(animator, "METTRE LE NOM DE L'ETAT DE L'ANIM"));
+        if (!goFade)
+        {
+            return;
+        }
+        Color color = blackScreen.color;
+        color.a = Mathf.MoveTowards(color.a, 1f, Time.deltaTime / 1.5f);
+        blackScreen.color = color;
+        if (color.a > 1f)
+        {
+            goFade = false;
+        }
+        Invoke("ChangeScene", 2.0f);
+    }
+
+    /*public IEnumerator FadingScreen(Animator animator, string state)
+     {
+         animator.Play(state);
+         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(state));
+         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0));
+
+         //gameObject.transform.GetChild(0).GetComponent<Animator>().Play("BlackScreenFade");
+     }*/
+
+    public void ChangeScene()
+    {
         SceneManager.LoadScene("Main menu");
     }
-
 }
