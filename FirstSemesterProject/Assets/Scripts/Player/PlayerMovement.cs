@@ -366,7 +366,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
             hookTimeSinceUsed += Time.deltaTime;
-            GameObject hook = Instantiate(grapplingHook, transform.position, transform.rotation);
+            GameObject hook = Instantiate(grapplingHook, transform.position, Quaternion.Euler(0,0,0));
             hook.GetComponentInChildren<GrapplingHook>().range = range[grapplingHookLevel];
             GameObject locked = crosshair.GetComponentInChildren<AimingCrosshairMovement>().lockedObject;
             if (CameraMovement.state == CameraMovement.CameraState.AIMING && locked != null)

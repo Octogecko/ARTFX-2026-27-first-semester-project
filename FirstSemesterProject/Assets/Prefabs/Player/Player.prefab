@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6525019250005921874}
   - component: {fileID: 3405797447356599661}
   - component: {fileID: 8762664139919129974}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scimitar
   m_TagString: Scimitar
   m_Icon: {fileID: 0}
@@ -594,6 +594,7 @@ GameObject:
   - component: {fileID: 7419822493995068253}
   - component: {fileID: 5316320020996341668}
   - component: {fileID: 4453111260917022974}
+  - component: {fileID: 1609319161403245788}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -667,7 +668,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7451869120130724309, guid: 28f81b10d0d9a464187d84634ddb87c3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -793,6 +794,7 @@ MonoBehaviour:
   LuckTalismans: 0
   HPTalismans: 0
   Coins: 0
+  keyParts: 0
 --- !u!114 &5382780453333077530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -812,7 +814,7 @@ MonoBehaviour:
   movementDirection: {x: 0, y: 0}
   SpriteDirection: {x: 0, y: 0}
   timeBeforeDirectionChange: 0.08
-  grapplingHookUnlocked: 1
+  grapplingHookUnlocked: 0
   grapplingHook: {fileID: 2332255821547202774, guid: dc6a2427dd3963045991d81e38cc70d3, type: 3}
   crosshair: {fileID: 0}
   hookCooldown: 0.5
@@ -844,7 +846,8 @@ MonoBehaviour:
   hearts: {fileID: 0}
   heartPrefab: {fileID: 4828455439390927346, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
   potions: {fileID: 0}
-  potionsPrefab: {fileID: 0}
+  potionsPrefab: {fileID: 4395415502338915763, guid: d9e3856f50aa38d4483db58a129cd754, type: 3}
+  heartsAnimator: {fileID: 0}
   left: 0
   right: 0
   isCalled: 0
@@ -1023,7 +1026,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8595554118354388341}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1102,6 +1105,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2c07e7e73e58b345a8b520aa1cbbcaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+--- !u!114 &1609319161403245788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8595554118354388341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed5b5d27dc977542b05993cf6dbf49c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraWarpOnTeleport
+  cam: {fileID: 0}
+  teleportDistance: 10
 --- !u!1001 &6475430513428745961
 PrefabInstance:
   m_ObjectHideFlags: 0
