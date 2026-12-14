@@ -1,5 +1,6 @@
-using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SC_Chest : MonoBehaviour, IInteraction
 {
@@ -22,8 +23,17 @@ public class SC_Chest : MonoBehaviour, IInteraction
     private SC_Player_Stats inventory;
     public Canvas itemGotten;
 
+    Image imgItem;
+    TextMeshPro txtItem;
+
     [Header("Sounds")]
     [SerializeField] private AudioSource OpeningSound;
+
+    private void Start()
+    {
+        imgItem = itemGotten.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+        txtItem = itemGotten.transform.GetChild(0).transform.GetChild(1).GetComponent<TextMeshPro>();
+    }
 
     void IInteraction.Interact()
     {
