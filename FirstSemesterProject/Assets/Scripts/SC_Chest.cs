@@ -14,12 +14,12 @@ public class SC_Chest : MonoBehaviour, IInteraction
 
 
     [SerializeField] Item item;
-    [SerializeField] int Quantity;
+    [SerializeField] private int Quantity;
     [SerializeField] private bool EnableLuckMutiplier;
     [SerializeField] private Sprite OpenedChest;
     private bool IsOpened;
 
-    public SC_Player_Stats inventory;
+    private SC_Player_Stats inventory;
     public Canvas itemGotten;
 
     [Header("Sounds")]
@@ -29,35 +29,33 @@ public class SC_Chest : MonoBehaviour, IInteraction
     {
         if (!IsOpened)
         {
-            inventory = GetComponent<SC_Player_Stats>();
+            inventory = FindAnyObjectByType<SC_Player_Stats>();
             GetComponent<SpriteRenderer>().sprite = OpenedChest;
             int luck;
             if (EnableLuckMutiplier)
             {
-                luck = (int)(inventory.LuckPriceByLvlList[inventory.LuckLvl].Strengh * inventory.LuckStrengh);
-            
+                luck = (int)(inventory.LuckPriceByLvlList[inventory.LuckLvl].Strengh);
             }
             else
             {
                 luck = 1;
             }
 
-            Array values = Enum.GetValues(typeof(Item));
+            /*Array values = Enum.GetValues(typeof(Item));
             System.Random rnd = new System.Random();
-            Item randomItem = (Item)
+            Item randomItem = (Item)values.GetValue(rnd.Next(values.Length));
+            Debug.Log(randomItem.ToString());*/
 
-
-
+            Debug.Log(item);
             switch (item)
             {
                 case Item.Coins:
-                    Debug.Log("coins collected");
+                    Debug.Log("coins collected " + Quantity);
                     inventory.Coins += Quantity * luck;
                     break;
 
                 case Item.HealthTalisman:
                     Debug.Log("health collected");
-
                     inventory.HealTalismans += Quantity * luck;
                     break;
 
