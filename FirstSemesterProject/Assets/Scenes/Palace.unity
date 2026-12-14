@@ -501,16 +501,28 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 426122426356289634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_Size.y
-      value: 1.3330631
+      value: 0.9922816
       objectReference: {fileID: 0}
     - target: {fileID: 426122426356289634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_Offset.y
-      value: 0.16653171
+      value: -0.33275273
       objectReference: {fileID: 0}
     - target: {fileID: 426122426356289634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 426122426356289634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 426122426356289634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.69
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000433220335046030, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4760314157114214826, guid: 6a5d0b806c079b740ae54aeafb03cfce, type: 3}
     - target: {fileID: 6137507409611681967, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_Name
       value: P_Palace_GardenRoom03_ConnectedDoor
@@ -525,7 +537,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8683659123961625634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 87.505
+      value: 88.527
       objectReference: {fileID: 0}
     - target: {fileID: 8683659123961625634, guid: 0bf4ea33fc64c554ab7dc836e98ecbef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -187648,17 +187660,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.26578355}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.32, y: 1.69}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 1.1239262}
   m_EdgeRadius: 0
 --- !u!212 &1274079942
 SpriteRenderer:
@@ -187709,7 +187721,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 4760314157114214826, guid: 6a5d0b806c079b740ae54aeafb03cfce, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -187729,8 +187741,8 @@ Transform:
   m_GameObject: {fileID: 1274079940}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.5, y: 17.5, z: 0}
-  m_LocalScale: {x: 1, y: 3, z: 1}
+  m_LocalPosition: {x: -17.5, y: 18.21, z: 0}
+  m_LocalScale: {x: 1.5262501, y: 2.6625, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
