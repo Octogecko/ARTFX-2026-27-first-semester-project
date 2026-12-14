@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    private List<GameObject>  interactableObjects = new List<GameObject>();
+    private List<GameObject> interactableObjects = new List<GameObject>();
     private GameObject lockedObject;
 
     private void Update()
@@ -17,6 +17,7 @@ public class PlayerInteraction : MonoBehaviour
         if (collision.gameObject.GetComponent<IInteraction>() != null && collision.tag != "Player")
         {
             interactableObjects.Add(collision.gameObject);
+            collision.gameObject.GetComponent<IInteraction>().EnterInteraction();
         }
     }
 
@@ -25,6 +26,7 @@ public class PlayerInteraction : MonoBehaviour
         if (collision.gameObject.GetComponent<IInteraction>() != null && interactableObjects.Find(a => a == collision.gameObject) != null && collision.tag != "Player")
         {
             interactableObjects.Remove(collision.gameObject);
+            collision.gameObject.GetComponent<IInteraction>().ExitInteraction();
         }
 
         if (collision.gameObject == lockedObject)
