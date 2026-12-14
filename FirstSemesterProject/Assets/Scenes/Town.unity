@@ -11,7 +11,7 @@ OcclusionCullingSettings:
   m_SceneGUID: 00000000000000000000000000000000
   m_OcclusionCullingData: {fileID: 0}
 --- !u!104 &2
-RenderSettings:f
+RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
@@ -4831,66 +4831,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 76021024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &650653168
---- !u!1001 &660602955
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.94
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 15.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145192041084690329, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6844969973277472552, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-      propertyPath: m_Name
-      value: P_Town_Pot
-
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a56ce43d0b8f95e43bc30b9b2b5a379a, type: 3}
-m_SourcePrefab: {fileID: 100100000, guid: db8dcca2da0fd304092c311e64ebf055, type: 3}
 --- !u!1 &666528403 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2936900960596516197, guid: 809d18966364a46419119c3a411b8351, type: 3}
@@ -5165,8 +5105,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1841093465876649697, guid: 2348bd22bcba74645a3e526f7f4c8ce2, type: 3}
   m_PrefabInstance: {fileID: 1689960567}
   m_PrefabAsset: {fileID: 0}
-
-
 --- !u!1 &711512589
 GameObject:
   m_ObjectHideFlags: 0
@@ -5259,7 +5197,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 524008075}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-
 --- !u!1 &728203332 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2936900960596516197, guid: 809d18966364a46419119c3a411b8351, type: 3}
@@ -51736,8 +51673,8 @@ Transform:
   m_GameObject: {fileID: 1229811015}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.44, y: 19.68, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 6.465, y: 19.68, z: 0}
+  m_LocalScale: {x: 0.73483, y: 0.73483, z: 0.73483}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -53278,7 +53215,7 @@ SpriteRenderer:
   m_Size: {x: 10.8, y: 10.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &1373247846
@@ -60193,7 +60130,6 @@ SceneRoots:
   - {fileID: 2076675061}
   - {fileID: 1411603381}
   - {fileID: 1246606244}
-  - {fileID: 650653168}
   - {fileID: 1381716782}
   - {fileID: 1205405450}
   - {fileID: 70282736}
