@@ -3,17 +3,38 @@ using UnityEngine;
 
 public class CollisionHandler : MonoBehaviour
 {
-    List<GameObject> grounds = new List<GameObject>();
+    private bool grounded = true;
+    private List<GameObject> grounds = new List<GameObject>();
+    private PlayerMovement movement;
+    public Transform forceResetPosition;
+    public Vector3 resetPosition;
+
+    private void Start()
+    {
+        resetPosition = transform.position;
+        movement = GetComponent<PlayerMovement>();
+    }
+
+    private void Update()
+    {
+        if (grounds.Count == 0 && movement.enabled && grounded)
+        {
+            grounded = false;
+            GetComponent<PlayerLife>().Hurt(1);
+            transform.position = forceResetPosition ? forceResetPosition.position : resetPosition;
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Djinn")
         {
-            GetComponent<PlayerMovement>().grapplingHookUnlocked = true;
+            movement.grapplingHookUnlocked = true;
             Destroy(collision.gameObject);
         }
         else if (collision.gameObject.tag == "Ground")
         {
+            grounded = true;
             grounds.Add(collision.gameObject);
         }
     }
@@ -23,10 +44,6 @@ public class CollisionHandler : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             grounds.Remove(collision.gameObject);
-            if (grounds.Count == 0)
-            {
-                Debug.Log("FRR TU NOUS FAIS QUOI");
-            }
         }
     }
 }
