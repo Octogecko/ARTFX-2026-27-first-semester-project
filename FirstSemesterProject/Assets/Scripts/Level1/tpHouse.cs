@@ -13,6 +13,8 @@ public class tpHouse : MonoBehaviour
     {
         if (cam == null)
             cam = FindAnyObjectByType<CinemachineCamera>();
+        if (camera == null)
+            camera = FindAnyObjectByType<Camera>();
     }
 
     // Update is called once per frame
