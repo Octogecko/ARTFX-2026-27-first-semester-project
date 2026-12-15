@@ -87,8 +87,7 @@ public class GrapplingHook : MonoBehaviour
 
         if (endOfGrapple)
         {
-            Instantiate(RemoveVFX, transform.position, transform.rotation);
-            Destroy(gameObject);
+            DestroyGrapple();
         }
         else if (!reachedTarget)
         {
@@ -110,12 +109,16 @@ public class GrapplingHook : MonoBehaviour
         
         if ( Vector3.Distance(transform.position, player.transform.position) <= endingWallDistance && reachedTarget)
         {
-            Instantiate(RemoveVFX, transform.position, transform.rotation);
             if (targetObject != null) targetObject.transform.SetParent(null);
-            Destroy(transform.parent.gameObject);
+            DestroyGrapple();
         }
     }
 
+    public void DestroyGrapple()
+    {
+        Instantiate(RemoveVFX, transform.position, transform.rotation);
+        Destroy(gameObject);
+    }
     private void FixedUpdate()
     {
         if (dragging)
@@ -139,12 +142,16 @@ public class GrapplingHook : MonoBehaviour
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
         else if (collision.gameObject.layer == 3 ) // 3 => Lockabke
-        {
+        {   
             spriteRenderer.sprite = CloseHand;
             reachedTarget = true; 
             targetObject = collision.gameObject;
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
+        else if (collision.tag != "Player" && collision.gameObject.transform.parent != player.transform)
+        {
+            DestroyGrapple();
+        } 
     }
 
     private void OnDestroy()
