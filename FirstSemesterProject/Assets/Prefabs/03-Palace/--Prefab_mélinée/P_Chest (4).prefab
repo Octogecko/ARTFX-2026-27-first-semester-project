@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2062488229386748631}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.70721877, w: 0.7069949}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7072178, w: 0.7069957}
   m_LocalPosition: {x: -16.399246, y: 44.304947, z: 0}
   m_LocalScale: {x: 0.85061145, y: 0.85106385, z: 1}
   m_ConstrainProportionsScale: 0
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2266128165669939028, guid: e9c719544f4b5a64b9919ef2a0a5250f, type: 3}
+  m_Sprite: {fileID: -7124439365765752505, guid: 9647c8e5725981d41b22c286cf4317cd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
   item: 2
   Quantity: 2
   EnableLuckMutiplier: 1
-  OpenedChest: {fileID: -7592039380097122887, guid: 30aab703f3afc284ba6866450cf6b734, type: 3}
+  OpenedChest: {fileID: 2618349878341275159, guid: 9647c8e5725981d41b22c286cf4317cd, type: 3}
   OpeningSound: {fileID: 0}
 --- !u!61 &413204217803143549
 BoxCollider2D:
@@ -150,7 +150,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.7944444, y: 0.9777778}
+    oldSize: {x: 0.9722222, y: 1.9}
     newSize: {x: 3.25, y: 1.76}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
