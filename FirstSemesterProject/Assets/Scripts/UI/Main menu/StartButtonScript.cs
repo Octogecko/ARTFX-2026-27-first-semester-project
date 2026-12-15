@@ -8,6 +8,6 @@ public class StartButtonScript : MonoBehaviour
     public void ChangeScene()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(2);
     }
 }

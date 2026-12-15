@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SC_Chest : MonoBehaviour, IInteraction
 {
@@ -13,57 +15,85 @@ public class SC_Chest : MonoBehaviour, IInteraction
 
 
     [SerializeField] Item item;
-    [SerializeField] int Quantity;
+    [SerializeField] private int Quantity;
     [SerializeField] private bool EnableLuckMutiplier;
     [SerializeField] private Sprite OpenedChest;
     private bool IsOpened;
 
+    private SC_Player_Stats inventory;
+    public Canvas itemGotten;
+
+    Image imgItem;
+    TextMeshPro txtItem;
+
     [Header("Sounds")]
     [SerializeField] private AudioSource OpeningSound;
+
+    private void Start()
+    {
+        imgItem = itemGotten.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+        txtItem = itemGotten.transform.GetChild(0).transform.GetChild(1).GetComponent<TextMeshPro>();
+    }
 
     void IInteraction.Interact()
     {
         if (!IsOpened)
         {
-            SC_Player_Stats PlayerStats = FindAnyObjectByType<SC_Player_Stats>();
+            inventory = FindAnyObjectByType<SC_Player_Stats>();
             GetComponent<SpriteRenderer>().sprite = OpenedChest;
             int luck;
             if (EnableLuckMutiplier)
             {
-                luck = (int)(PlayerStats.LuckPriceByLvlList[PlayerStats.LuckLvl].Strengh * PlayerStats.LuckStrengh);
-            
+                luck = (int)(inventory.LuckPriceByLvlList[inventory.LuckLvl].Strengh);
             }
             else
             {
                 luck = 1;
             }
 
+            /*Array values = Enum.GetValues(typeof(Item));
+            System.Random rnd = new System.Random();
+            Item randomItem = (Item)values.GetValue(rnd.Next(values.Length));
+            Debug.Log(randomItem.ToString());*/
+
+            Debug.Log(item);
             switch (item)
             {
                 case Item.Coins:
-                PlayerStats.Coins += Quantity * luck;
-                break;
+                    Debug.Log("coins collected " + Quantity);
+                    inventory.Coins += Quantity * luck;
+                    break;
 
-            case Item.HealthTalisman:
-                PlayerStats.HealTalismans += Quantity * luck;
-                break;
+                case Item.HealthTalisman:
+                    Debug.Log("health collected");
+                    inventory.HealTalismans += Quantity * luck;
+                    break;
 
-            case Item.DamageTalisman:
-                PlayerStats.DamageTalismans += Quantity * luck;
-                break;
+                case Item.DamageTalisman:
+                    Debug.Log("damage collected");
+                    inventory.DamageTalismans += Quantity * luck;
+                    break;
 
-            case Item.LuckTalisman:
-                PlayerStats.LuckTalismans += Quantity * luck;
-                break;
+                case Item.LuckTalisman:
+                    Debug.Log("luck collected");
+                    inventory.LuckTalismans += Quantity * luck;
+                    break;
 
-            case Item.HPTalisman:
-                PlayerStats.HPTalismans += Quantity * luck;
-                break;
+                case Item.HPTalisman:
+                    Debug.Log("hp collected");
+                    inventory.HPTalismans += Quantity * luck;
+                    break;
             }
+
 
             IsOpened = true;
             GetComponentInChildren<ParticleSystem>().Play();
+            InteractionUI.Instance.HideInteraction();
         }
+
+
+
+
     }
     void IInteraction.EnterInteraction()
     {
@@ -76,5 +106,6 @@ public class SC_Chest : MonoBehaviour, IInteraction
     void IInteraction.ExitInteraction()
     {
             InteractionUI.Instance.HideInteraction();
+
     }
 }

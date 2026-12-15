@@ -18,7 +18,6 @@ public class StatueInteraction : MonoBehaviour, IInteraction
     {
         if (!inZoneStatue) return;
 
-        // Prompt should be visible only when in range and nothing is opening/open
         bool shouldShow = !eventSystemScript.IsOpen && !isOpening;
 
         if (shouldShow && !promptVisible) ShowPrompt();
