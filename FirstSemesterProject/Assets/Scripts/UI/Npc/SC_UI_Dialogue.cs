@@ -13,7 +13,6 @@ public class SC_UI_Dialogue : MonoBehaviour, IInteraction
     private int currentDialogue;
     private bool inInteraction;
 
-
     private void Start()
     {
         DialoguePrefab = Resources.Load<GameObject>("P_Dialogue");
