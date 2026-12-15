@@ -3,8 +3,8 @@ guid: 319da2f30441cb545a2215084da1097d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8252622695872348425
-    second: chief_house_0
+      213: 9070182225972447375
+    second: SPR_HiddenVillage_ChiefHouse_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 180
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -117,129 +117,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1073
-        y: 163
-        width: 1839
-        height: 1716
+        y: 158
+        width: 1841
+        height: 1723
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: b2ab978464e7fff45bf3e7fdca8edb38
-      internalID: 1387083724
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_HiddenVillage_ChiefHouse_1
-      rect:
-        serializedVersion: 2
-        x: 1299
-        y: 167
-        width: 13
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfeeba53cf7f60747998c34610fd1f38
-      internalID: 641426481
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_HiddenVillage_ChiefHouse_2
-      rect:
-        serializedVersion: 2
-        x: 1313
-        y: 163
-        width: 7
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b6da05cd4fafd0643b851d5f5ee7ddbd
-      internalID: 1864525465
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_HiddenVillage_ChiefHouse_3
-      rect:
-        serializedVersion: 2
-        x: 1354
-        y: 163
-        width: 9
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ac6394b370fc35d4fb2f5fb3f1b4a11c
-      internalID: -1008342855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_HiddenVillage_ChiefHouse_4
-      rect:
-        serializedVersion: 2
-        x: 1365
-        y: 159
-        width: 15
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7de7604962caebf48b76a905a671eda1
-      internalID: -1984898441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_HiddenVillage_ChiefHouse_5
-      rect:
-        serializedVersion: 2
-        x: 1401
-        y: 165
-        width: 50
-        height: 8
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5b518e1ff8450a4cb3d541a3565c924
-      internalID: 1574706914
+      spriteID: f88462bbda2cfdd70800000000000000
+      internalID: 9070182225972447375
       vertices: []
       indices: 
       edges: []
@@ -248,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8d8088b4bbafd1a469efb3d05361aafe
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -256,16 +146,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      SPR_HiddenVillage_ChiefHouse_0: 1387083724
-      SPR_HiddenVillage_ChiefHouse_1: 641426481
-      SPR_HiddenVillage_ChiefHouse_2: 1864525465
-      SPR_HiddenVillage_ChiefHouse_3: -1008342855
-      SPR_HiddenVillage_ChiefHouse_4: -1984898441
-      SPR_HiddenVillage_ChiefHouse_5: 1574706914
+      SPR_HiddenVillage_ChiefHouse_0: 9070182225972447375
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

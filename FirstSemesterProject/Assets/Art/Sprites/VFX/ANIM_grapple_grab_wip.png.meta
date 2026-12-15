@@ -108,7 +108,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 180
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -132,7 +132,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -173,12 +173,12 @@ TextureImporter:
       name: ANIM_grapple_grab_wip_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 683
-        height: 1024
+        x: 417
+        y: 920
+        width: 22
+        height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +195,12 @@ TextureImporter:
       name: ANIM_grapple_grab_wip_1
       rect:
         serializedVersion: 2
-        x: 683
-        y: 0
-        width: 683
-        height: 1024
+        x: 452
+        y: 935
+        width: 6
+        height: 17
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,12 +217,12 @@ TextureImporter:
       name: ANIM_grapple_grab_wip_2
       rect:
         serializedVersion: 2
-        x: 1366
-        y: 0
-        width: 683
-        height: 1024
+        x: 231
+        y: 692
+        width: 203
+        height: 183
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -235,11 +235,385 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_3
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 872
+        width: 83
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b8a51c491b16d00800000000000000
+      internalID: 964247047691209616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_4
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 794
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51cebf3bd596db40800000000000000
+      internalID: 5464719966760517981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 804
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f53b722c1fc6c70800000000000000
+      internalID: 8965806774379831063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_6
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 785
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d2e253287220370800000000000000
+      internalID: 8287229704506584343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_7
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 758
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0deeb46b041fa570800000000000000
+      internalID: 8480018662529363211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_8
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 358
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048d8cd70f041f5b0800000000000000
+      internalID: -5336412681810683840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_9
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 367
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2497272f353cb80a0800000000000000
+      internalID: -6878189240561010366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_10
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 375
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69078892a05a90670800000000000000
+      internalID: 8505510834330955926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_11
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 357
+        width: 326
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87a09db0a4e146d0800000000000000
+      internalID: -3007871697080506482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_12
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 358
+        width: 293
+        height: 310
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f675b97c605870da0800000000000000
+      internalID: -5978663716145899665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_13
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 355
+        width: 245
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604c93329fc9d3190800000000000000
+      internalID: -7981050370778872826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 365
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcdd4f59f69e372c0800000000000000
+      internalID: -4434944542563312179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_15
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 354
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d7444e51ec1a4f0800000000000000
+      internalID: -819147063785390847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_16
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 309
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753eda5b1a5b3ad50800000000000000
+      internalID: 6747436372873569111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_17
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 311
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534dbd1cff19f0700800000000000000
+      internalID: 508785810571252789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_18
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 306
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfbf7aab981b2aa0800000000000000
+      internalID: -6184822606403747886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANIM_grapple_grab_wip_19
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 311
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6e2b21cfe640350800000000000000
+      internalID: 5982028233979389605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 370a4393ea084fe43800b3675314fcb2
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -247,13 +621,28 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":683.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
       ANIM_grapple_grab_wip_0: -8350159125842914743
       ANIM_grapple_grab_wip_1: -3818972009073490620
+      ANIM_grapple_grab_wip_10: 8505510834330955926
+      ANIM_grapple_grab_wip_11: -3007871697080506482
+      ANIM_grapple_grab_wip_12: -5978663716145899665
+      ANIM_grapple_grab_wip_13: -7981050370778872826
+      ANIM_grapple_grab_wip_14: -4434944542563312179
+      ANIM_grapple_grab_wip_15: -819147063785390847
+      ANIM_grapple_grab_wip_16: 6747436372873569111
+      ANIM_grapple_grab_wip_17: 508785810571252789
+      ANIM_grapple_grab_wip_18: -6184822606403747886
+      ANIM_grapple_grab_wip_19: 5982028233979389605
       ANIM_grapple_grab_wip_2: -4672579991261927434
+      ANIM_grapple_grab_wip_3: 964247047691209616
+      ANIM_grapple_grab_wip_4: 5464719966760517981
+      ANIM_grapple_grab_wip_5: 8965806774379831063
+      ANIM_grapple_grab_wip_6: 8287229704506584343
+      ANIM_grapple_grab_wip_7: 8480018662529363211
+      ANIM_grapple_grab_wip_8: -5336412681810683840
+      ANIM_grapple_grab_wip_9: -6878189240561010366
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
