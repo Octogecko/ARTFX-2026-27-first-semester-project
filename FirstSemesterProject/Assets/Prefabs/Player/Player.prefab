@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6525019250005921874}
   - component: {fileID: 3405797447356599661}
   - component: {fileID: 8762664139919129974}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scimitar
   m_TagString: Scimitar
   m_Icon: {fileID: 0}
@@ -249,6 +249,75 @@ Transform:
   - {fileID: 3279805786963809872}
   m_Father: {fileID: 1464249833696095856}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3325790995159969359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1965516807620688383}
+  - component: {fileID: 8959133800802317546}
+  m_Layer: 9
+  m_Name: DamageCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1965516807620688383
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3325790995159969359}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1464249833696095856}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!70 &8959133800802317546
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3325790995159969359}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.8388889, y: 1.5944444}
+  m_Direction: 0
 --- !u!1 &3864875178702248660
 GameObject:
   m_ObjectHideFlags: 0
@@ -591,9 +660,9 @@ GameObject:
   - component: {fileID: 6204680748692833731}
   - component: {fileID: 8709751913795857706}
   - component: {fileID: 3071530574271375554}
-  - component: {fileID: 7419822493995068253}
   - component: {fileID: 5316320020996341668}
   - component: {fileID: 4453111260917022974}
+  - component: {fileID: 1609319161403245788}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -618,6 +687,7 @@ Transform:
   - {fileID: 150223459069817466}
   - {fileID: 161173684617707244}
   - {fileID: 6242297604726018933}
+  - {fileID: 1965516807620688383}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &343563864454068995
@@ -667,7 +737,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7451869120130724309, guid: 28f81b10d0d9a464187d84634ddb87c3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -793,6 +863,7 @@ MonoBehaviour:
   LuckTalismans: 0
   HPTalismans: 0
   Coins: 0
+  keyParts: 0
 --- !u!114 &5382780453333077530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -844,7 +915,8 @@ MonoBehaviour:
   hearts: {fileID: 0}
   heartPrefab: {fileID: 4828455439390927346, guid: 6c02d0e912bb1a741938a55c26984052, type: 3}
   potions: {fileID: 0}
-  potionsPrefab: {fileID: 0}
+  potionsPrefab: {fileID: 4395415502338915763, guid: d9e3856f50aa38d4483db58a129cd754, type: 3}
+  heartsAnimator: {fileID: 0}
   left: 0
   right: 0
   isCalled: 0
@@ -1016,43 +1088,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!70 &7419822493995068253
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8595554118354388341}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.8388889, y: 1.5944444}
-  m_Direction: 0
 --- !u!70 &5316320020996341668
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1102,6 +1137,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2c07e7e73e58b345a8b520aa1cbbcaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+  forceResetPosition: {fileID: 0}
+  resetPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &1609319161403245788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8595554118354388341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed5b5d27dc977542b05993cf6dbf49c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraWarpOnTeleport
+  cam: {fileID: 0}
+  teleportDistance: 10
 --- !u!1001 &6475430513428745961
 PrefabInstance:
   m_ObjectHideFlags: 0
