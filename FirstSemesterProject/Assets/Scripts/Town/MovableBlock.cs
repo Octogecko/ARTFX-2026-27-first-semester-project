@@ -51,10 +51,6 @@ public class MovableBlock : MonoBehaviour, IGrab
     {
         StopAllCoroutines();
 
-         //enabled = false;
-
-        //grapplingHook.dragging = true;
-        
         StartCoroutine( Pull (grapplingHook) );
     }
 
