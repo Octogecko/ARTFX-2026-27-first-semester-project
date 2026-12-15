@@ -3,7 +3,6 @@ using UnityEngine;
 public class SC_Palace_Lever : MonoBehaviour, IInteraction
 {
 
-
     [SerializeField] private GameObject Target;
     [SerializeField] private Sprite TargetNewSprite;
     public bool inZoneLever = false;
@@ -17,34 +16,19 @@ public class SC_Palace_Lever : MonoBehaviour, IInteraction
         InteractionUI.Instance.HideInteraction();
     }
 
-
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    void IInteraction.EnterInteraction()
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("t'es dans la zone");
-            inZoneLever = true;
-            InteractionUI.Instance.VisibleInteraction("Activate lever with");
-        }
+        Debug.Log("t'es dans la zone");
+        inZoneLever = true;
+        InteractionUI.Instance.VisibleInteraction("Activate");
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    void IInteraction.ExitInteraction()
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("t'es plus dans la zone");
-            inZoneLever = false;
-            InteractionUI.Instance.HideInteraction();
-        }
-    }
-    public void EnterInteraction()
-    {
-        // Called when the player enters the interaction range (empty for now)
+        Debug.Log("t'es plus dans la zone");
+        inZoneLever = false;
+        InteractionUI.Instance.HideInteraction();
     }
 
-    public void ExitInteraction()
-    {
-        // Called when the player leaves the interaction range (empty for now)
-    }
+
 }

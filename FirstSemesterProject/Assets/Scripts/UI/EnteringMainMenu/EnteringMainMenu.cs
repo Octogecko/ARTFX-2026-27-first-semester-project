@@ -6,6 +6,7 @@ public class EnteringMainMenu : MonoBehaviour
 {
     public Image blackScreen;
     bool goFade = false;
+    [SerializeField] private string NextScene;
 
     public void ScreenFade()
     {
@@ -39,6 +40,6 @@ public class EnteringMainMenu : MonoBehaviour
 
     public void ChangeScene()
     {
-        SceneManager.LoadScene("Main menu");
+        SceneManager.LoadScene(NextScene);
     }
 }
