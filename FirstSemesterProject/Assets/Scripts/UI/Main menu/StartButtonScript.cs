@@ -32,6 +32,6 @@ public class StartButtonScript : MonoBehaviour
     public void ChangeScene()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene("Desert 3");
+        SceneManager.LoadScene("Desert 1");
     }
 }
