@@ -14,6 +14,7 @@ public class SC_Palace_PillarSlot : MonoBehaviour
     {
         if (InSlot)
         {
+            GetComponent<Animator>().SetBool("pillarDown", true);
             Target.GetComponent<SpriteRenderer>().sprite = TargetNewSprite;
         }
     }

@@ -57,7 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 180
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,7 +81,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,71 +102,62 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ladder_0
+      name: SPR_Desert_interior_ladder_0
       rect:
         serializedVersion: 2
-        x: 1799
-        y: 1619
-        width: 182
-        height: 182
+        x: 0
+        y: 900
+        width: 180
+        height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3899aa78dc4d41940800000000000000
-      internalID: 5266067843512441219
+      spriteID: 7b7064f171e9da848bc1b1cdf6a1a4cd
+      internalID: 223078635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ladder_1
+      name: SPR_Desert_interior_ladder_2
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 863
-        width: 178
-        height: 579
+        x: 0
+        y: 154
+        width: 180
+        height: 566
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b4769f79574b2b780800000000000000
-      internalID: -8668667915580905653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ladder_2
-      rect:
-        serializedVersion: 2
-        x: 1937
-        y: 857
-        width: 21
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a4aae4746be522f0800000000000000
-      internalID: -998132925701905241
+      spriteID: ec4b0bb70921aa849acb1475fda9449e
+      internalID: 1561893124
       vertices: []
       indices: 
       edges: []
@@ -175,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f8b6ebefb103d39428c22a1d9fcabfd4
     internalID: 0
     vertices: []
     indices: 
@@ -183,11 +174,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":180.0,"y":180.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      ladder_0: 5266067843512441219
-      ladder_1: -8668667915580905653
-      ladder_2: -998132925701905241
+      SPR_Desert_interior_ladder_0: 223078635
+      SPR_Desert_interior_ladder_1: 222681029
+      SPR_Desert_interior_ladder_2: 1561893124
+      SPR_Desert_interior_ladder_3: -446012280
+      SPR_Desert_interior_ladder_4: 713348445
+      SPR_Desert_interior_ladder_5: -1200464631
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
