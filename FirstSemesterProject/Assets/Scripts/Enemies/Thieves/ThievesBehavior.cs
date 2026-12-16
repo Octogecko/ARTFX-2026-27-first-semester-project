@@ -79,7 +79,6 @@ public class ThieveBehavior : MonoBehaviour
 
         if (pathfinding == null)
         {
-            Debug.LogError("Pathfinding reference is missing!");
             enabled = false;
             return;
         }
@@ -164,15 +163,13 @@ public class ThieveBehavior : MonoBehaviour
             currentPath = path;
             currentWaypoint = 0;
 
-            Debug.Log(
+            /*Debug.Log(
                 $"NEW DESTINATION: {destination} | " +
                 $"PATH POINTS: {currentPath.Count}"
-            );
+            );*/
             nextPathRefresh = Time.time + pathRefreshInterval;
             return true;
         }
-
-        Debug.LogWarning("Could not find a valid patrol destination.");
 
         return false;
     }
