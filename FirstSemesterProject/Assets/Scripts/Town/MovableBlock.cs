@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 public class MovableBlock : MonoBehaviour, IGrab
@@ -23,6 +24,10 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     private const float Skin = 0.01f;
 
+    private bool moving;
+
+    private Vector3 pos;
+
 
 
 
@@ -43,6 +48,24 @@ public class MovableBlock : MonoBehaviour, IGrab
     
     }
 
+    void Update()
+    {
+        if ( moving )
+        {
+            transform.Translate(-(transform.position - FindAnyObjectByType<PlayerMovement>().transform.position).normalized * PullSpeed * Time.deltaTime);
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if  ( !collision.gameObject.GetComponent<GrapplingHook>() )
+        {
+
+        moving = false;  
+
+        }
+    }
+
 
 
 
@@ -51,9 +74,11 @@ public class MovableBlock : MonoBehaviour, IGrab
     {
         StopAllCoroutines();
 
-         enabled = false;
+         //enabled = false;
 
-        grapplingHook.dragging = true;
+         moving = true;
+
+        //grapplingHook.dragging = true;
         
         //StartCoroutine( Pull (grapplingHook) );
     }
@@ -63,9 +88,7 @@ public class MovableBlock : MonoBehaviour, IGrab
         Transform block = transform.parent;
 
 
-        Vector3 dir = grapplingHook.transform.position - block.position;
-
-        dir.z = 0f;
+        Vector3 dir = block.position - grapplingHook.transform.position ;
 
         dir.Normalize();
 
@@ -74,7 +97,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
         while ( remaining > 0f )
         {
-            float step = Mathf.Min( PullSpeed * Time.deltaTime, remaining );
+            float step =  PullSpeed * Time.deltaTime;
 
             
             int count = collider.Cast( dir, filter,hits, step + Skin );
