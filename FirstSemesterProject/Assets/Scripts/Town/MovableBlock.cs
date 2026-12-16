@@ -16,6 +16,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     
 
+
     private Collider2D collider;
 
     private ContactFilter2D filter;
@@ -27,6 +28,9 @@ public class MovableBlock : MonoBehaviour, IGrab
     private bool moving;
 
     private Vector3 pos;
+
+    private Vector3 directionalVector;
+
 
 
 
@@ -48,22 +52,37 @@ public class MovableBlock : MonoBehaviour, IGrab
     
     }
 
-    void Update()
+    void FixedUpdate()
     {
+        if ( Vector3.Distance(pos, transform.position) >= Distance )
+        {
+            moving = false;
+        }
         if ( moving )
         {
-            transform.Translate(-(transform.position - FindAnyObjectByType<PlayerMovement>().transform.position).normalized * PullSpeed * Time.deltaTime);
+            transform.position  -= directionalVector * PullSpeed * Time.deltaTime;
         }
     }
-
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if  ( !collision.gameObject.GetComponent<GrapplingHook>() )
+        if  ( !collision.gameObject.GetComponent<GrapplingHook>() && !collision.CompareTag("Player") && collision.gameObject.CompareTag("Player") )
         {
 
-        moving = false;  
+         Debug.Log ( collision.name );
 
+         moving = false;  
         }
+
+
+        if ( !collision.gameObject.GetComponent<GrapplingHook>() && !collision.CompareTag("Player") && collision.gameObject.layer == 3 || collision.gameObject.layer == 6 )
+            {
+                Debug.Log ( collision.name );
+
+                moving = false;
+                
+            }
+
+        
     }
 
 
@@ -72,16 +91,18 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     void IGrab.Grabbed( GrapplingHook grapplingHook )
     {
-        StopAllCoroutines();
 
-         //enabled = false;
+        pos = transform.position;
+
+        directionalVector = transform.position - FindAnyObjectByType<PlayerMovement>().transform.position ;
+
+        directionalVector.Normalize();
 
          moving = true;
 
-        //grapplingHook.dragging = true;
-        
-        //StartCoroutine( Pull (grapplingHook) );
+        grapplingHook.DestroyGrapple();
     }
+
 
     IEnumerator Pull( GrapplingHook grapplingHook )
     {
@@ -118,7 +139,7 @@ public class MovableBlock : MonoBehaviour, IGrab
 
             block.position += dir * allowed;
 
-            Physics2D.SyncTransforms();
+           
 
             if ( blocked ) yield break;   
 
