@@ -1,4 +1,5 @@
 using System.Linq;
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 
 public class GrapplingHook : MonoBehaviour
@@ -32,9 +33,11 @@ public class GrapplingHook : MonoBehaviour
 
     private void Start()
     {
+
         _rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player");
         playerMouv = player.GetComponent<PlayerMovement>();
+        gameObject.layer = player.layer;
 
         if (CameraMovement.state == CameraMovement.CameraState.AIMING && targetObject == null)
         {
@@ -70,6 +73,10 @@ public class GrapplingHook : MonoBehaviour
             spriteRenderer.flipY = true;
         }
     }
+
+  
+
+
     void Update()
     {
 
@@ -126,29 +133,43 @@ public class GrapplingHook : MonoBehaviour
 
         if (approaching)
         {
+            if ( player.layer == 11 )
+            {
+            player.layer = 12;
+            }
             player.transform.position += -(player.transform.position - transform.position).normalized * expandSpeed * Time.fixedDeltaTime;
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Wall"))
+        if ( !collision.gameObject.CompareTag ("Layer2 ( player collision )"))
         {
-            spriteRenderer.sprite = CloseHand;
-            reachedTarget = true;   
-            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
+            if (collision.gameObject.CompareTag("Wall"))
+            {
+                spriteRenderer.sprite = CloseHand;
+                reachedTarget = true;   
+                collision.gameObject.GetComponent<IGrab>().Grabbed(this);
+            }
+            else if (collision.gameObject.layer == 3 ) // 3 => Lockabke
+            {
+                spriteRenderer.sprite = CloseHand;
+                reachedTarget = true; 
+                targetObject = collision.gameObject;
+                collision.gameObject.GetComponent<IGrab>().Grabbed(this);
+            }
         }
-        else if (collision.gameObject.layer == 3 ) // 3 => Lockabke
-        {
-            spriteRenderer.sprite = CloseHand;
-            reachedTarget = true; 
-            targetObject = collision.gameObject;
-            collision.gameObject.GetComponent<IGrab>().Grabbed(this);
-        }
+        
     }
+
+    
 
     private void OnDestroy()
     {
+        if ( player.layer == 12 )
+        {
+            player.layer = 11;
+        }
         player.GetComponent<PlayerMovement>().enabled = true;
         if (targetObject != null && targetObject.CompareTag("Enemy"))
         {
@@ -183,4 +204,10 @@ public class GrapplingHook : MonoBehaviour
     {
         targetObject = newTarget;
     }
+    
+
+
+
+     
+
 }

@@ -51,11 +51,11 @@ public class MovableBlock : MonoBehaviour, IGrab
     {
         StopAllCoroutines();
 
-         //enabled = false;
+         enabled = false;
 
-        //grapplingHook.dragging = true;
+        grapplingHook.dragging = true;
         
-        StartCoroutine( Pull (grapplingHook) );
+        //StartCoroutine( Pull (grapplingHook) );
     }
 
     IEnumerator Pull( GrapplingHook grapplingHook )
