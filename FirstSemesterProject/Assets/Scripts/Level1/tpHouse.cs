@@ -13,6 +13,8 @@ public class tpHouse : MonoBehaviour
     {
         if (cam == null)
             cam = FindAnyObjectByType<CinemachineCamera>();
+        if (camera == null)
+            camera = FindAnyObjectByType<Camera>();
     }
 
     // Update is called once per frame
@@ -26,8 +28,10 @@ public class tpHouse : MonoBehaviour
         if( collision.gameObject.tag == "Player")
         {
             player.transform.position = TPpoint.transform.position;
+            Debug.Log(TPpoint.transform.position);
             camera.transform.position = TPpoint.transform.position;
-            if(interior)
+            Debug.Log(TPpoint.transform.position);
+            if (interior)
             {
                 cam.Lens.OrthographicSize = 5f;
             }
