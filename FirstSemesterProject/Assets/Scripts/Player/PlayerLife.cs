@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerLife : MonoBehaviour
@@ -58,7 +59,7 @@ public class PlayerLife : MonoBehaviour
     {
         int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
         StartCoroutine(HealAnimation(healing, hp));
-        potions.transform.GetChild(potion).transform.GetChild(1).GetComponent<Image>().enabled = false;
+        potions.transform.GetChild(potion - 1).GetComponent<Image>().enabled = false;
         hp += healing;
     }
 
