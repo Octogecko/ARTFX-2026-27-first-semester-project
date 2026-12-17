@@ -7,6 +7,7 @@ public class GrapplingHook : MonoBehaviour
     public float expandSpeed;
     [SerializeField] float xOffset;
     [SerializeField] float boxHeight = 2;
+    [SerializeField] float endingEnemyDistance = 1f;
     [SerializeField] float endingWallDistance = 1f;
     [SerializeField] LayerMask lockableObjects;
     [SerializeField] LayerMask walls;
@@ -62,13 +63,6 @@ public class GrapplingHook : MonoBehaviour
         //if (!targetObject) targetObject = ClosestLockableGameObject();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         transform.localPosition = new Vector3(xOffset, transform.localPosition.y);
-        //Hand orientation
-        alpha = Vector2.SignedAngle(Vector2.right, playerMouv.movementDirection.normalized);
-        spriteRenderer.gameObject.transform.rotation = Quaternion.Euler(0, 0, alpha);
-        if (Mathf.Abs(alpha) > 90)
-        {
-            spriteRenderer.flipY = true;
-        }
     }
     void Update()
     {
@@ -84,10 +78,12 @@ public class GrapplingHook : MonoBehaviour
         distanceGrappleToTarget = Vector3.Distance(transform.parent.position, transform.position);
 
 
+        //transform.Translate((transform.position - player.transform.position).normalized * expandSpeed * Time.deltaTime);
 
         if (endOfGrapple)
         {
-            DestroyGrapple();
+            Instantiate(RemoveVFX, transform.position, transform.rotation);
+            Destroy(gameObject);
         }
         else if (!reachedTarget)
         {
@@ -104,32 +100,41 @@ public class GrapplingHook : MonoBehaviour
             }
         }
 
+        opposite = transform.position.y - target.y;
+        adjacent = transform.position.x - target.x;
+        alpha = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
+        //transform.rotation = Quaternion.Euler(0, 0, alpha);
+
+        
+        if (Vector3.Distance(transform.position, player.transform.position) <= 1 && reachedTarget)
+        {
+            Instantiate(RemoveVFX, transform.position, transform.rotation);
+            Destroy(transform.parent.gameObject);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+
 
 
         
-        if ( Vector3.Distance(transform.position, player.transform.position) <= endingWallDistance && reachedTarget)
+        if (targetObject && dragging && distanceToTarget > endingEnemyDistance)
         {
-            if (targetObject != null) targetObject.transform.SetParent(null);
-            DestroyGrapple();
+            targetObject.transform.position += transform.right * expandSpeed * Time.fixedDeltaTime;
         }
-    }
-
-    public void DestroyGrapple()
-    {
-        Instantiate(RemoveVFX, transform.position, transform.rotation);
-        Destroy(gameObject);
-    }
-    private void FixedUpdate()
-    {
-        if (dragging)
+        else if (dragging && distanceToTarget < endingEnemyDistance)
         {
-            targetObject.transform.SetParent(gameObject.transform);
-            transform.Translate(-(transform.position - player.transform.position).normalized * expandSpeed * Time.deltaTime);
+            dragging = false;
         }
 
-        if (approaching)
+        if (approaching && distanceToTarget > endingWallDistance)
         {
             player.transform.position += -(player.transform.position - transform.position).normalized * expandSpeed * Time.fixedDeltaTime;
+        }
+        else if (approaching && Vector3.Distance(target, player.transform.position) <= endingWallDistance)
+        {
+            approaching = false;
         }
     }
 
@@ -137,21 +142,16 @@ public class GrapplingHook : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Wall"))
         {
-            spriteRenderer.sprite = CloseHand;
+            GetComponent<SpriteRenderer>().sprite = CloseHand;
             reachedTarget = true;   
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
-        else if (collision.gameObject.layer == 3 ) // 3 => Lockabke
-        {   
-            spriteRenderer.sprite = CloseHand;
+        else if (collision.gameObject.layer == 3 ) // 3 =< Lockabke
+        {
             reachedTarget = true; 
             targetObject = collision.gameObject;
             collision.gameObject.GetComponent<IGrab>().Grabbed(this);
         }
-        else if (collision.tag != "Player" && collision.gameObject.transform.parent != player.transform)
-        {
-            DestroyGrapple();
-        } 
     }
 
     private void OnDestroy()
