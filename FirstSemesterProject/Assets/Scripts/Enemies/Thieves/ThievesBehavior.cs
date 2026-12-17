@@ -355,10 +355,7 @@ public class ThieveBehavior : MonoBehaviour
                 Vector2 attackPosition =
                     (Vector2)playerTarget.position +
                     direction * currentAttackRange;
-                Debug.Log(
-                $"TRYING ATTACK RANGE: {currentAttackRange:F1} | " +
-                $"TARGET: {attackPosition}"
-);
+                
 
                 List<Vector2> newPath = pathfinding.FindPath(
                     rb.position,
