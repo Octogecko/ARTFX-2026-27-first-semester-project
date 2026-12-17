@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2266128165669939028, guid: e9c719544f4b5a64b9919ef2a0a5250f, type: 3}
+  m_Sprite: {fileID: 7477851407203662870, guid: 64adcb2dd73b51143bb1af5d16a1d670, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,7 +110,8 @@ MonoBehaviour:
   item: 2
   Quantity: 2
   EnableLuckMutiplier: 1
-  OpenedChest: {fileID: -7592039380097122887, guid: 30aab703f3afc284ba6866450cf6b734, type: 3}
+  OpenedChest: {fileID: -8638421506506822070, guid: aa6d5f76067c7c247952bf54402a11b5, type: 3}
+  itemGotten: {fileID: 0}
   OpeningSound: {fileID: 0}
 --- !u!61 &8636885288787513275
 BoxCollider2D:
@@ -150,7 +151,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.7944444, y: 0.9777778}
+    oldSize: {x: 1.8055556, y: 0.9777778}
     newSize: {x: 3.25, y: 1.76}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

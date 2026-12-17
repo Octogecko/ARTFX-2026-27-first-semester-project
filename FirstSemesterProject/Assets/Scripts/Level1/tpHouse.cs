@@ -33,7 +33,7 @@ public class tpHouse : MonoBehaviour
             }
             if (!interior)
             {
-                cam.Lens.OrthographicSize = 7f;
+                cam.Lens.OrthographicSize = 10f;
             }
         }
 
