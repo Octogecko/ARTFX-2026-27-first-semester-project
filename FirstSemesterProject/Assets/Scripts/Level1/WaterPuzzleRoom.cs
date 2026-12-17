@@ -12,19 +12,18 @@ public class WaterPuzzleRoom : MonoBehaviour
 
     [Header("Eau")]
     public Color waterColor = new Color(0.2f, 0.5f, 1f, 0.45f);
-    public float riseSpeed = 0.02f;       // fraction de la pièce par seconde (0.02 = 50 s pour tout remplir)
-    public float wrongPenalty = 0.15f;    // l'eau monte de ça en cas d'erreur
-    public float correctRelief = 0.08f;   // l'eau baisse de ça pour une bonne vanne
-    public float drainDuration = 6f;      // vidange finale
+    public float riseSpeed = 0.02f;      
+    public float wrongPenalty = 0.15f;   
+    public float correctRelief = 0.08f;  
+    public float drainDuration = 6f;     
     public string sortingLayerName = "Default";
     public int sortingOrder = 50;
 
     [Header("Joueur")]
     [Range(0.1f, 1f)] public float slowFactor = 0.6f;
-    public Transform respawnPoint;        // où revenir en cas d'échec
 
     [Header("Récompense")]
-    public GameObject reward;
+    //public GameObject reward;
     public UnityEvent onSolved;
 
     public float SpeedMultiplier => submerged ? slowFactor : 1f;
@@ -55,7 +54,7 @@ public class WaterPuzzleRoom : MonoBehaviour
         sr.sortingOrder = sortingOrder;
 
         foreach (var v in solutionOrder) v.room = this;
-        if (reward != null) reward.SetActive(false);
+        //if (reward != null) reward.SetActive(false);
         SetLevel(0f);
     }
 
@@ -123,7 +122,6 @@ public class WaterPuzzleRoom : MonoBehaviour
         SetLevel(0f);
         draining = false;
 
-        if (reward != null) reward.SetActive(true);
         onSolved?.Invoke();
     }
 
@@ -134,8 +132,7 @@ public class WaterPuzzleRoom : MonoBehaviour
         started = false;
         SetLevel(0f);
 
-        if (respawnPoint != null && player != null)
-            player.position = respawnPoint.position;
+        
     }
 
     private void SetLevel(float value)
