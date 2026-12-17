@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -41,6 +42,16 @@ public class ThieveBehavior : MonoBehaviour
     [SerializeField] private float attackRangeStep = 0.1f;
     [SerializeField] private float attackRangeRetryInterval = 0.5f;
     [SerializeField] private int maxFailedAttackPositionAttempts = 3;
+
+    [Header("Attack Settings")]
+    [SerializeField] private BoxCollider2D attackHitbox;
+    [SerializeField] private float attackCoolDown;
+    [SerializeField] private float attackKnockBack;
+
+    [Header("Stats")]
+    [SerializeField] private float hp;
+    [SerializeField] private float strength;
+
 
     private int failedAttackPositionAttempts;
     private float nextAttackPositionRetry;
@@ -501,6 +512,18 @@ public class ThieveBehavior : MonoBehaviour
         return null;
     }
 
+    ///=========================
+    /// ATTACK
+    ///=========================
+
+    private void Attack()
+    {
+        if (currentAttackRange <= maxAttackRange)
+        {
+
+        }
+    }
+    
     ///=========================
     /// ANNIMATIONS
     ///=========================
