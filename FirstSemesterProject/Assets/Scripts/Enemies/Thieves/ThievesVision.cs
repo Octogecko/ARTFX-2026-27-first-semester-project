@@ -64,7 +64,6 @@ public class ThiefVision : MonoBehaviour
 
         playerDetected = true;
 
-        Debug.Log("THIEF DETECTED PLAYER!");
 
         if (thief != null)
             thief.StartChasing(player);

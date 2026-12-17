@@ -15,7 +15,7 @@ public class PlayerLife : MonoBehaviour
     public GameObject potions;
     public GameObject potionsPrefab;
 
-    //public Animator heartsAnimator;
+    public Animator heartsAnimator;
 
     public bool left;
     public bool right;
@@ -54,14 +54,12 @@ public class PlayerLife : MonoBehaviour
     }
    
 
-
-
     public void UseHealCapacity()
     {
         int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
         StartCoroutine(HealAnimation(healing, hp));
+        potions.transform.GetChild(potion).transform.GetChild(1).GetComponent<Image>().enabled = false;
         hp += healing;
-
     }
 
     IEnumerator HealAnimation(int healing, int visualHP)
