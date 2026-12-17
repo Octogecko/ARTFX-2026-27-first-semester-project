@@ -5,7 +5,7 @@ public class FovZone : MonoBehaviour
 {
     [Header("Références")]
     public GameObject fovObject;          // l'objet enfant "FOV" qui porte FieldOfView2D
-
+    public GameObject AntiCheat;
     [Header("Options")]
     public string playerTag = "Player";
     public bool disableOnExit = true;     // true = le FOV s'éteint en sortant de la zone
@@ -20,6 +20,7 @@ public class FovZone : MonoBehaviour
     {
         if (fovObject != null && startDisabled)
             fovObject.SetActive(false);
+            AntiCheat.SetActive(true);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -38,5 +39,6 @@ public class FovZone : MonoBehaviour
     {
         if (fovObject != null)
             fovObject.SetActive(active);
+            AntiCheat.SetActive(!active);
     }
 }

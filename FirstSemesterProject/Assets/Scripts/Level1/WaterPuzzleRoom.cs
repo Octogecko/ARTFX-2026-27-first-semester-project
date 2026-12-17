@@ -12,15 +12,17 @@ public class WaterPuzzleRoom : MonoBehaviour
 
     [Header("Eau")]
     public Color waterColor = new Color(0.2f, 0.5f, 1f, 0.45f);
-    public float riseSpeed = 0.02f;      
-    public float wrongPenalty = 0.15f;   
-    public float correctRelief = 0.08f;  
-    public float drainDuration = 6f;     
+    public float riseSpeed = 0.02f;
+    public float wrongPenalty = 0.15f;
+    public float correctRelief = 0.08f;
+    public float drainDuration = 6f;
     public string sortingLayerName = "Default";
     public int sortingOrder = 50;
 
     [Header("Joueur")]
     [Range(0.1f, 1f)] public float slowFactor = 0.6f;
+    [Tooltip("Niveau (0-1) à partir duquel le joueur est ralenti")]
+    [Range(0f, 1f)] public float slowThreshold = 0.4f;
 
     [Header("Récompense")]
     //public GameObject reward;
@@ -30,6 +32,7 @@ public class WaterPuzzleRoom : MonoBehaviour
 
     private BoxCollider2D zone;
     private Transform water;
+    private SpriteRenderer waterRenderer;
     private Transform player;
     private float level;
     private int progress;
@@ -47,11 +50,17 @@ public class WaterPuzzleRoom : MonoBehaviour
         var tex = Texture2D.whiteTexture;
         var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height),
                                    new Vector2(0.5f, 0.5f), tex.width);
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
-        sr.color = waterColor;
-        sr.sortingLayerName = sortingLayerName;
-        sr.sortingOrder = sortingOrder;
+        waterRenderer = go.AddComponent<SpriteRenderer>();
+        waterRenderer.sprite = sprite;
+        waterRenderer.color = new Color(waterColor.r, waterColor.g, waterColor.b, 0f);
+        waterRenderer.sortingLayerName = sortingLayerName;
+        waterRenderer.sortingOrder = sortingOrder;
+
+        // L'eau couvre toute la zone, une fois pour toutes
+        Bounds b = zone.bounds;
+        water.position = new Vector3(b.center.x, b.center.y, 0f);
+        water.localScale = new Vector3(b.size.x / transform.lossyScale.x,
+                                       b.size.y / transform.lossyScale.y, 1f);
 
         foreach (var v in solutionOrder) v.room = this;
         //if (reward != null) reward.SetActive(false);
@@ -78,11 +87,7 @@ public class WaterPuzzleRoom : MonoBehaviour
             if (level >= 1f) Fail();
         }
 
-        if (player != null)
-        {
-            Bounds b = zone.bounds;
-            submerged = level > 0.01f && player.position.y <= b.min.y + b.size.y * level;
-        }
+        submerged = player != null && level > slowThreshold;
     }
 
     // Appelé par les vannes
@@ -131,19 +136,15 @@ public class WaterPuzzleRoom : MonoBehaviour
         progress = 0;
         started = false;
         SetLevel(0f);
-
-        
     }
 
     private void SetLevel(float value)
     {
         level = Mathf.Clamp01(value);
-        Bounds b = zone.bounds;
-        float h = b.size.y * level;
 
-        water.position = new Vector3(b.center.x, b.min.y + h / 2f, 0f);
-        water.localScale = new Vector3(b.size.x / transform.lossyScale.x,
-                                       Mathf.Max(h, 0.0001f) / transform.lossyScale.y, 1f);
+        var c = waterColor;
+        c.a = waterColor.a * level;   // alpha max = celui défini dans l'inspecteur
+        waterRenderer.color = c;
         water.gameObject.SetActive(level > 0.001f);
     }
 }
