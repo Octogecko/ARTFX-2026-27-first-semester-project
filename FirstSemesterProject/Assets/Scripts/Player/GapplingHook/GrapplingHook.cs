@@ -147,22 +147,22 @@ public class GrapplingHook : MonoBehaviour
             if (collision.gameObject.CompareTag("Wall"))
             {
                 spriteRenderer.sprite = CloseHand;
-                reachedTarget = true;   
+                reachedTarget = true;
                 collision.gameObject.GetComponent<IGrab>().Grabbed(this);
             }
-            else if (collision.gameObject.layer == 3 ) // 3 => Lockabke
-            {   
+            else if (collision.gameObject.CompareTag("Movable block"))
+            {
 
 
                 spriteRenderer.sprite = CloseHand;
-                reachedTarget = true; 
-                targetObject = collision.gameObject;
+                reachedTarget = true;
                 collision.gameObject.GetComponent<IGrab>().Grabbed(this);
-                    
+
+                targetObject = collision.gameObject;
+
             }
-            else if (collision.tag != "Player" && collision.gameObject.transform.parent != player.transform)
+            else if (collision.tag != "Player" && collision.gameObject.transform.parent != player.transform && !collision.CompareTag("Ground")) 
             {
-        Debug.Log(collision.name);
                 DestroyGrapple();
             } 
         }
