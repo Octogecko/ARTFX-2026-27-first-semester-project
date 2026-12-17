@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 public class MovableBlock : MonoBehaviour, IGrab
@@ -8,39 +9,35 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     [SerializeField] private float PullSpeed = 4f;    
 
-    [SerializeField] private LayerMask WallLayers;
+    private bool moving;
 
-   [SerializeField] private LayerMask LockableLayers;
+    private Vector3 pos;
 
-
-    
-
-    private Collider2D collider;
-
-    private ContactFilter2D filter;
-
-    private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
-
-    private const float Skin = 0.01f;
+    private Vector3 directionalVector;
 
 
 
 
-    void Start()
+    void FixedUpdate()
     {
-        collider = GetComponent<Collider2D>();
+        if ( Vector3.Distance(pos, transform.position) >= Distance )
+        {
+            moving = false;
+        }
+        if ( moving )
+        {
+            transform.position  -= directionalVector * PullSpeed * Time.deltaTime;
+        }
+    }
 
-        filter = new ContactFilter2D();
 
-        filter.useTriggers = false;
-
-        filter.useLayerMask = true;
-
-        filter.SetLayerMask(WallLayers);
-
-        filter.SetLayerMask(LockableLayers);
-
-    
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        
+        if ( !collision.gameObject.GetComponent<GrapplingHook>() && !collision.CompareTag("Player") && (!collision.transform.parent || (collision.transform.parent && !collision.transform.parent.CompareTag("Player"))))
+            {  
+                moving = false;        
+            }
     }
 
 
@@ -49,60 +46,15 @@ public class MovableBlock : MonoBehaviour, IGrab
 
     void IGrab.Grabbed( GrapplingHook grapplingHook )
     {
-        StopAllCoroutines();
 
-        StartCoroutine( Pull (grapplingHook) );
+        pos = transform.position;
+
+        directionalVector = transform.position - FindAnyObjectByType<PlayerMovement>().transform.position ;
+
+        directionalVector.Normalize();
+
+         moving = true;
+
+        grapplingHook.DestroyGrapple();
     }
-
-    IEnumerator Pull( GrapplingHook grapplingHook )
-    {
-        Transform block = transform.parent;
-
-
-        Vector3 dir = grapplingHook.transform.position - block.position;
-
-        dir.z = 0f;
-
-        dir.Normalize();
-
-
-        float remaining = Distance;
-
-        while ( remaining > 0f )
-        {
-            float step = Mathf.Min( PullSpeed * Time.deltaTime, remaining );
-
-            
-            int count = collider.Cast( dir, filter,hits, step + Skin );
-
-            float allowed = step;
-
-            bool blocked = false;
-
-            for ( int i = 0; i < count; i++ )
-            {
-                
-                if ( hits[i].collider.transform.IsChildOf(block) ) continue;
-
-                allowed = Mathf.Min( allowed, Mathf.Max(0f, hits[i].distance - Skin) );
-
-                blocked = true;
-            }
-
-            block.position += dir * allowed;
-
-            Physics2D.SyncTransforms();
-
-            if ( blocked ) yield break;   
-
-            remaining -= step;
-
-            yield return null;
-        }
-    }
-
-
-
-
-
 }
