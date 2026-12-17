@@ -7,6 +7,4 @@ public class SaveData
     public string sceneName;
     public int hp;
     public int heartImage;
-    public int potion;
-    public int potionImage;
 }

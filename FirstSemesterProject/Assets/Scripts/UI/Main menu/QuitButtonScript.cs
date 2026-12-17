@@ -5,6 +5,15 @@ using UnityEngine.UI;
 public class QuitButtonScript : MonoBehaviour
 {
     public Button quit;
+
+    private void Start()
+    {
+
+    }
+    private void Update()
+    {
+
+    }
     public void QuitGame()
     {
         #if UNITY_EDITOR

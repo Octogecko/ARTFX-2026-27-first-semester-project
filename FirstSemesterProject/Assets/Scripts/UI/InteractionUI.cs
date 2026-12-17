@@ -8,33 +8,29 @@ public class InteractionUI : MonoBehaviour
     public TextMeshProUGUI interactibleText;
     public Image image;
 
-    void Awake()
+    void Start()
     {
         Instance = this;
-        SetVisible(false);
     }
 
-    void OnDestroy()
+    // Update is called once per frame
+    void Update()
     {
-        if (Instance == this) Instance = null;
+        
     }
 
     public void VisibleInteraction(string text)
     {
-        Debug.Log("Show prompt: " + text);
+        Debug.Log(text);
+        image.gameObject.SetActive(true);
+        interactibleText.gameObject.SetActive(true);
         interactibleText.text = text;
-        SetVisible(true);
     }
 
     public void HideInteraction()
     {
-        Debug.Log("Hide prompt");
-        SetVisible(false);
-    }
-
-    private void SetVisible(bool visible)
-    {
-        if (image != null) image.gameObject.SetActive(visible);
-        if (interactibleText != null) interactibleText.gameObject.SetActive(visible);
+        Debug.Log("a plu le txt");        
+        interactibleText.gameObject.SetActive(false);
+        image.gameObject.SetActive(false);
     }
 }

@@ -5,28 +5,14 @@ using UnityEngine.UI;
 public class CreditsScrip : MonoBehaviour
 {
     public Button credit;
-    public Image blackScreen;
-    bool goFade = false;
 
-    public void ScreenFade()
+    private void Start()
     {
-        goFade = true;
-    }
 
+    }
     private void Update()
     {
-        if (!goFade)
-        {
-            return;
-        }
-        Color color = blackScreen.color;
-        color.a = Mathf.MoveTowards(color.a, 1f, Time.deltaTime / 1.5f);
-        blackScreen.color = color;
-        if (color.a > 1f)
-        {
-            goFade = false;
-        }
-        Invoke("ChangeScene", 2.0f);
+
     }
     public void ChangeScene()
     {

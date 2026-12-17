@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TestEnemyMovement : MonoBehaviour, IEnemyMovement, IGrab, IInteraction
+public class TestEnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
 {
     void IEnemyMovement.SetMovementEnabled(bool enableMovement)
     {
@@ -11,20 +11,5 @@ public class TestEnemyMovement : MonoBehaviour, IEnemyMovement, IGrab, IInteract
     {
         enabled = false;
         grapplingHook.dragging = true;
-    }
-
-    void IInteraction.Interact()
-    {
-        Debug.Log("ALLO FRR");
-    }
-
-    void IInteraction.EnterInteraction()
-    {
-        
-    }
-
-    void IInteraction.ExitInteraction()
-    {
-
     }
 }

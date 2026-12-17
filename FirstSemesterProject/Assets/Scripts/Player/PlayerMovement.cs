@@ -1,11 +1,8 @@
 using System;
 using System.Collections;
-using System.ComponentModel;
 using System.Security.Cryptography.X509Certificates;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -16,8 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
-    public Vector2 movementDirection;
-    public Vector2 SpriteDirection;
+    private Vector2 direction;
     private bool accelerating = false;
     private bool slowingDown = false;
     private bool nowCardinal = false;
@@ -25,7 +21,6 @@ public class PlayerMovement : MonoBehaviour
     private bool returningStick = false;
     private bool canMove = true;
     private float lastMagnitude = 0f;
-    private Vector2 currentInputDirection;
 
     [Header("Time")]
 
@@ -36,53 +31,31 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Switches")]
 
-    public bool grapplingHookUnlocked;
+    [SerializeField] private bool grapplingHookUnlocked;
 
     [Header("Grappling Hook")]
 
     [SerializeField] private GameObject grapplingHook;
-    public GameObject crosshair;
+    [SerializeField] private GameObject crosshair;
     [SerializeField] private float hookCooldown = 1f;
     [SerializeField] private float hookTimeSinceUsed = 0f;
     [SerializeField] private float[] range = new float[] { 5f, 6f, 7f, 8f };
     [SerializeField] private int grapplingHookLevel = 1;
 
-    [Header("Attack Momentum")]
-    [SerializeField] private float attackBoost = 5f;
-    [SerializeField] private float attackBoostDuration = 0.15f;
-    private Vector2 previousMovementDirection;
-
-
-    private Vector2 attackVelocity;
-    private float attackBoostTimer;
-
-    [Header("Animation")]
-    private Animator playerAnimator;
-    private SpriteRenderer playerSprite;
-
     [Header("References")]
-    private GameObject directionIndicator;
+
     public GameObject PauseMenu;
     private Rigidbody2D _rb;
     private Scimitar scimitar;
-    private Coroutine attackLockCoroutine;
 
     private void Start()
     {
         Cursor.visible = false; // This SHOULD move
 
         _rb = GetComponent<Rigidbody2D>();
-        directionIndicator = transform.GetChild(1).GetChild(0).gameObject;
-        scimitar = transform.GetChild(0).GetChild(0).GetComponent<Scimitar>();
-        scimitar.gameObject.SetActive(false);
+        scimitar = transform.GetChild(0).GetComponent<Scimitar>();
         speed = baseSpeed;
-        Debug.Log("STARTUP attacking: " + scimitar.attacking);
-
-
-        playerAnimator = GetComponent<Animator>();
-        playerSprite = GetComponent<SpriteRenderer>();
     }
-
 
     private void Update()
     {
@@ -94,8 +67,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 ChangeDirection(changingDirection);
                 isChanging = false;
-
-                UpdateMovementState();
             }
         }
 
@@ -114,253 +85,75 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                movementDirection = Vector2.zero;
+                direction = Vector2.zero;
                 speed = baseSpeed;
                 slowingDown = false;
-
+                // GetComponent<Animator>().SetBool("walking", false);
             }
         }
-        UpdateAnimation();
+
         UpdateGrapplingHookCooldown();
     }
 
-    private void FixedUpdate()
+    public void FixedUpdate()
     {
-        if (scimitar.attackActive)
-        {
-            if (attackBoostTimer > 0)
-            {
-                attackBoostTimer -= Time.fixedDeltaTime;
-
-                _rb.MovePosition(_rb.position + attackVelocity * Time.fixedDeltaTime);
-            }
-
-            return;
-        }
-        if (canMove && !scimitar.attackActive)
-        {
-            _rb.MovePosition(_rb.position + movementDirection.normalized * speed * Time.fixedDeltaTime);
-        }
-
-        
+        _rb.MovePosition(_rb.position + direction.normalized * speed * Time.fixedDeltaTime);
     }
 
     public void OnMovement(InputAction.CallbackContext context)
     {
-        Vector2 input = context.ReadValue<Vector2>();
-        UpdateDirectionIndicator(input);
-        currentInputDirection = input;
-        if (!canMove || scimitar.attacking)
-            return;
+        if (canMove)
+        {
+            Vector2 input = context.ReadValue<Vector2>();
 
-        if (context.started)
-        {
-            speed = baseSpeed;
-            transform.GetChild(3).GetComponent<ParticleSystem>().Play();
-        }
-        if (context.canceled)
-        {
-            transform.GetChild(3).GetComponent<ParticleSystem>().Stop();
-        }
-        if (!context.canceled && input != Vector2.zero)
-        {
-            CameraMovement.state = CameraMovement.CameraState.MOVING;
-            slowingDown = false;
-            accelerating = true;
-            wasDiagonal = movementDirection.x != 0 && movementDirection.y != 0;
-            nowCardinal = (input.x == 0) != (input.y == 0);
-            returningStick = input.magnitude < lastMagnitude - 0.01f;
-            lastMagnitude = input.magnitude;
-
-            if ((wasDiagonal && nowCardinal) || returningStick)
+            if (context.started)
             {
-                changeTimer = timeBeforeDirectionChange;
-                changingDirection = input;
-                isChanging = true;
+                speed = baseSpeed;
+                // GetComponent<Animator>().SetBool("walking", true);
+            }
+
+            if (!context.canceled && input != Vector2.zero)
+            {
+                CameraMovement.state = CameraMovement.CameraState.MOVING;
+
+                slowingDown = false;
+                accelerating = true;
+                wasDiagonal = direction.x != 0 && direction.y != 0;
+                nowCardinal = (input.x == 0) != (input.y == 0);
+                returningStick = input.magnitude < lastMagnitude - 0.01f;
+                lastMagnitude = input.magnitude;
+
+                if ((wasDiagonal && nowCardinal) || returningStick)
+                {
+                    changingDirection = input;
+                    changeTimer = timeBeforeDirectionChange;
+                    isChanging = true;
+                }
+                else
+                {
+                    isChanging = false;
+                    ChangeDirection(input);
+                }
             }
             else
             {
+                CameraMovement.state = CameraMovement.CameraState.NORMAL;
+                lastMagnitude = 0f;
                 isChanging = false;
-                ChangeDirection(input);
+                slowingDown = true;
+                accelerating = false;
             }
         }
-        else
-        {
-            isChanging = false;
-            CameraMovement.state = CameraMovement.CameraState.NORMAL;
-            lastMagnitude = 0f;
-            slowingDown = true;
-            accelerating = false;
-        }
     }
-    private void UpdateMovementState()
-    {
-        if (movementDirection != Vector2.zero)
-        {
-            CameraMovement.state = CameraMovement.CameraState.MOVING;
-            directionIndicator.SetActive(true);
-        }
-        else
-        {
-            CameraMovement.state = CameraMovement.CameraState.NORMAL;
-            directionIndicator.SetActive(false);
-        }
-    }
-    private void UpdateDirectionIndicator(Vector2 direction)
-    {
-        if (direction == Vector2.zero)
-            return;
 
-        float alpha = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-        directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
-    }
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.started && CameraMovement.state != CameraMovement.CameraState.AIMING)
+        if (context.started && !scimitar.attacking)
         {
             scimitar.Attack();
         }
     }
-    
-    public void HandleAttackLock(float lockDuration)
-    {
-        if (attackLockCoroutine != null)
-        {
-            StopCoroutine(attackLockCoroutine);
-        }
 
-        scimitar.attacking = true;
-        LockMovement();
-
-        attackLockCoroutine = StartCoroutine(AttackLockTimer(lockDuration));
-    }
-
-    private IEnumerator AttackLockTimer(float lockDuration)
-    {
-        yield return new WaitForSeconds(lockDuration);
-
-        scimitar.attacking = false;
-        attackLockCoroutine = null;
-        canMove = true;
-
-        movementDirection = currentInputDirection;
-
-        if (currentInputDirection != Vector2.zero)
-        {
-            accelerating = true;
-            slowingDown = false;
-        }
-        else
-        {
-            movementDirection = Vector2.zero;
-            accelerating = false;
-            slowingDown = false;
-        }
-
-        UpdateDirectionIndicator(movementDirection);
-        UpdateMovementState();
-    }
-    public void ApplyAttackBoost(Vector2 attackDirection, float multiplier = 1f)
-    {
-        accelerating = false;
-        slowingDown = false;
-        isChanging = false;
-
-        attackVelocity = attackDirection.normalized * attackBoost * multiplier;
-        attackBoostTimer = attackBoostDuration;
-
-        Debug.Log($"BOOST SET: Timer = {attackBoostTimer}, Velocity = {attackVelocity}");
-    }
-    public void LockMovement()
-    {
-
-        movementDirection = Vector2.zero;
-
-
-        accelerating = false;
-        slowingDown = false;
-        isChanging = false;
-
-        lastMagnitude = 0f;
-        speed = baseSpeed;
-    }
-    private void UpdateAnimation()
-    {
-        if (CameraMovement.state == CameraMovement.CameraState.AIMING)
-        {
-            UpdateAimAnimation();
-            return;
-        }
-        if (movementDirection == Vector2.zero)
-        {
-            playerAnimator.SetBool("IsMoving", false);
-            directionIndicator.SetActive(false);
-            return;
-        }
-
-        GetComponent<Animator>().SetBool("IsMoving", true);
-        directionIndicator.SetActive(true);
-
-        if (Mathf.Abs(movementDirection.x) > Mathf.Abs(movementDirection.y))
-        {
-            playerAnimator.SetInteger("MoveY", 0);
-
-            playerSprite.flipX = movementDirection.x > 0;
-
-        }
-        else
-        {
-            playerAnimator.SetInteger("MoveY", movementDirection.y > 0 ? 1 : -1);
-        }
-        if (playerAnimator.GetInteger("MoveY") == 0)
-        {
-            SpriteDirection = new Vector2(playerSprite.flipX ? 1f : -1f, 0);
-        }
-        else
-        {
-            SpriteDirection = new Vector2(0, playerAnimator.GetInteger("MoveY"));
-        }
-
-
-    }
-    private void UpdateAimAnimation()
-    {
-        float angle = transform.GetChild(1).eulerAngles.z;
-        float opposite = crosshair.transform.position.y - transform.position.y;
-        float adjacent = crosshair.transform.position.x - transform.position.x;
-        angle = Mathf.Atan2(opposite, adjacent) * Mathf.Rad2Deg;
-        angle = (angle + 360f) % 360f;
-
-        playerAnimator.SetBool("IsMoving", false);
-
-        playerAnimator.SetBool("AimSide", false);
-        playerAnimator.SetBool("AimUp", false);
-        playerAnimator.SetBool("AimDown", false);
-
-        if (angle > 45f && angle <= 135f)
-        {
-            playerAnimator.SetBool("AimSide", false);
-            playerAnimator.SetBool("AimUp", true);
-            playerAnimator.SetBool("AimDown", false);
-        }
-        if (angle > 225f && angle <= 315f)
-        {
-            playerAnimator.SetBool("AimSide", false);
-            playerAnimator.SetBool("AimUp", false);
-            playerAnimator.SetBool("AimDown", true);
-        }
-        if (angle > 135f && angle <= 225f || angle > 315f || angle <= 45f)
-        {
-            playerAnimator.SetBool("AimSide", true);
-            playerAnimator.SetBool("AimUp", false);
-            playerAnimator.SetBool("AimDown", false);
-        }
-        if (angle > 315f || angle <= 45f)
-            playerSprite.flipX = true;
-        else
-            playerSprite.flipX = false;
-    }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
         if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
@@ -372,11 +165,6 @@ public class PlayerMovement : MonoBehaviour
             if (CameraMovement.state == CameraMovement.CameraState.AIMING && locked != null)
             {
                 hook.GetComponentInChildren<GrapplingHook>().SetTarget(locked);
-            }
-            hook.layer = gameObject.layer;
-            foreach (Transform child in hook.GetComponentInChildren<Transform>(true))
-            {
-                child.gameObject.layer = gameObject.layer;
             }
         }
     }
@@ -394,34 +182,25 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.started)
         {
+            direction = Vector3.zero;
             CameraMovement.state = CameraMovement.CameraState.AIMING;
             crosshair.SetActive(true);
             canMove = false;
-
-            currentInputDirection = Vector2.zero;
-            movementDirection = Vector2.zero;
-
-            accelerating = false;
-            slowingDown = false;
-            isChanging = false;
-
-            directionIndicator.SetActive(false);
         }
         else if (context.canceled)
         {
             CameraMovement.state = CameraMovement.CameraState.NORMAL;
             crosshair.SetActive(false);
-            this.enabled = true;
-            playerAnimator.SetBool("AimSide", false);
-            playerAnimator.SetBool("AimDown", false);
-            playerAnimator.SetBool("AimUp", false);
             canMove = true;
-            movementDirection = Vector2.zero;
-            directionIndicator.SetActive(true);
         }
     }
 
-
+    private void ChangeDirection(Vector2 newDirection)
+    {
+        direction = newDirection;
+        float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, alpha);
+    }
 
     public float GetGrapplingHookRange()
     {
@@ -439,24 +218,4 @@ public class PlayerMovement : MonoBehaviour
             hookTimeSinceUsed += Time.deltaTime;
         }
     }
-
-    private void ChangeDirection(Vector2 newDirection)
-    {
-        if (enabled && !scimitar.attacking)
-        {
-            movementDirection = newDirection;
-            float alpha = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
-            directionIndicator.transform.parent.rotation = Quaternion.Euler(0, 0, alpha);
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Djinn")
-        {
-            grapplingHookUnlocked = true;
-            Destroy(collision.gameObject);
-        }
-    }
-
 }
