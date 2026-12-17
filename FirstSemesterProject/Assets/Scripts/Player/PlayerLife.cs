@@ -26,8 +26,12 @@ public class PlayerLife : MonoBehaviour
     int potion;
 
     private SC_Player_Stats PlayerStats;
+    private SpriteRenderer spriteRenderer;
 
     int hp;
+    [SerializeField] private bool isInvincible = false;
+    [SerializeField] private float timeInvincible = 1.5f;
+    [SerializeField] private float flashingSpeed = 0.2f;
 
 
     public bool isCalled = false;
@@ -40,6 +44,7 @@ public class PlayerLife : MonoBehaviour
         potion = maxPotion;
         potionImage = 1;
         PlayerStats = GetComponent<SC_Player_Stats>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
     }
 
@@ -112,12 +117,16 @@ public class PlayerLife : MonoBehaviour
 
     public void Hurt(int damage)
     {
-        StartCoroutine(HurtUIAnimation(damage, hp));
-        hp -= damage;
-
-        if (hp <= 0)
+        if (!isInvincible)
         {
-            Death();
+            StartCoroutine(HurtUIAnimation(damage, hp));
+            hp -= damage;
+            StartCoroutine(DamageInvincibility());
+
+            if (hp <= 0)
+            {
+                Death();
+            }
         }
     }
 
@@ -176,10 +185,6 @@ public class PlayerLife : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            Hurt(1);
-        }
         if (collision.gameObject.CompareTag("Life"))
         {
             UseHealCapacity();
@@ -242,4 +247,21 @@ public class PlayerLife : MonoBehaviour
             }                        
         }
     }*/
+
+    private IEnumerator DamageInvincibility()
+    {
+        isInvincible = true;
+        float invincibilityTime = 0;
+        
+        while (invincibilityTime < timeInvincible)
+        {
+            spriteRenderer.color = new Color(1f, 1f, 1f, 0f);
+            yield return new WaitForSeconds(flashingSpeed);
+            spriteRenderer.color = new Color(1f, 1f, 1f, 1f);
+            yield return new WaitForSeconds(flashingSpeed);
+            invincibilityTime += flashingSpeed * 2f;
+        }
+
+        isInvincible = false;
+    }
 }
