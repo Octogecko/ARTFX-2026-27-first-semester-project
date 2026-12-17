@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class SC_Palace_ConnectedBlock : MonoBehaviour, IGrab
 {
-    [SerializeField] private SC_Palace_ConnectedDoor DoorRef;
+    [SerializeField] private SC_Palace_ConnectedDoor DoorRef;0
     [SerializeField] private GameObject ButtonRef;
     public bool IsEnable = false;
     void IGrab.Grabbed(GrapplingHook grapplingHook)
@@ -24,7 +24,7 @@ public class SC_Palace_ConnectedBlock : MonoBehaviour, IGrab
     {
         if (collision.gameObject == ButtonRef)
         {
-            IsEnable = true;
+            IsEnable = false;
         }
     }
 }
