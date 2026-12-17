@@ -386,12 +386,21 @@ public class ThieveBehavior : MonoBehaviour
                 currentAttackRange -= attackRangeStep;
                 currentAttackRange = Mathf.Max(0f, currentAttackRange);
 
-                if (currentAttackRange == 0f)
+                if (currentAttackRange <= 0.1f)
                 {
+                    // First try reaching the player's exact position.
                     List<Vector2> finalPath = pathfinding.FindPath(
                         rb.position,
                         (Vector2)playerTarget.position
                     );
+
+                    if (finalPath == null || finalPath.Count == 0)
+                    {
+                        // If that fails, search around the player.
+                        finalPath = FindFallbackAttackPath(
+                            playerTarget.position
+                        );
+                    }
 
                     if (finalPath != null && finalPath.Count > 0)
                     {
@@ -453,6 +462,46 @@ public class ThieveBehavior : MonoBehaviour
         SetMovingAnimation(false);
 
         Debug.Log("THIEF RETURNED TO PATROL");
+    }
+
+    private List<Vector2> FindFallbackAttackPath(Vector2 playerPosition)
+    {
+        float searchStep = 0.5f;
+        int searchRadius = 3;
+
+        // Search around player's position.
+        for (int radius = 1; radius <= searchRadius; radius++)
+        {
+            for (int x = -radius; x <= radius; x++)
+            {
+                for (int y = -radius; y <= radius; y++)
+                {
+                    // Avoid repeating positions from inner nodes.
+                    if (Mathf.Abs(x) != radius &&
+                        Mathf.Abs(y) != radius)
+                        continue;
+
+                    Vector2 candidatePosition = playerPosition +
+                        new Vector2(x, y) * searchStep;
+
+                    List<Vector2> path = pathfinding.FindPath(
+                        rb.position,
+                        candidatePosition
+                    );
+
+                    if (path != null && path.Count > 0)
+                    {
+                        Debug.Log(
+                            $"FALLBACK PATH FOUND | Position: {candidatePosition}"
+                        );
+
+                        return path;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     ///=========================
