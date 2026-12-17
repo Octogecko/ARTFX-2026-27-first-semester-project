@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 6421996473524217438}
   - component: {fileID: 3206244087656817147}
   - component: {fileID: 5602673691966365805}
-  - component: {fileID: 4053447348897887977}
+  - component: {fileID: 3178110692699113998}
   m_Layer: 7
   m_Name: Chain
   m_TagString: GrapplingHook
@@ -83,8 +83,7 @@ MonoBehaviour:
   expandSpeed: 20
   xOffset: 0
   boxHeight: 2
-  endingEnemyDistance: 0.5
-  endingWallDistance: 1
+  endingWallDistance: 0.5
   lockableObjects:
     serializedVersion: 2
     m_Bits: 8
@@ -122,8 +121,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!61 &4053447348897887977
-BoxCollider2D:
+--- !u!58 &3178110692699113998
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -156,18 +155,8 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.41, y: -0.27}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.7944446, y: 5.6916666}
-    newSize: {x: 1.54, y: 0.72}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 1
-  m_Size: {x: 0.71, y: 1.42}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.2
 --- !u!1 &4660647800877840653
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,7 +236,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 190
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8350159125842914743, guid: 668f79ad52f9fe94886bcb8b18e10841, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
