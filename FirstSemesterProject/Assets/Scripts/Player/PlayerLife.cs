@@ -32,6 +32,7 @@ public class PlayerLife : MonoBehaviour
     [SerializeField] private bool isInvincible = false;
     [SerializeField] private float timeInvincible = 1.5f;
     [SerializeField] private float flashingSpeed = 0.2f;
+    [SerializeField] private ParticleSystem HealVFX;
 
 
     public bool isCalled = false;
@@ -58,14 +59,20 @@ public class PlayerLife : MonoBehaviour
         StartCoroutine(HealAnimation(maxHP-hp, hp));
         hp = maxHP;
     }
-   
+
 
     public void UseHealCapacity()
     {
-        int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
-        StartCoroutine(HealAnimation(healing, hp));
-        potions.transform.GetChild(potion - 1).GetComponent<Image>().enabled = false;
-        hp += healing;
+        if (hp != maxHP && potion != 0)
+        { 
+            int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
+            StartCoroutine(HealAnimation(healing, hp));
+            potions.transform.GetChild(potion - 1).GetComponent<Image>().enabled = false;
+            HealVFX.Play();
+            potion--;
+            hp += healing;
+        }   
+
     }
 
     IEnumerator HealAnimation(int healing, int visualHP)
