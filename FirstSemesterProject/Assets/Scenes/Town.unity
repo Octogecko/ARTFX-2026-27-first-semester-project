@@ -54835,7 +54835,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7427486598672292466, guid: e0631a50864fe81468399198f62dfc02, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -61388,6 +61388,10 @@ PrefabInstance:
     - target: {fileID: 1313754818870181362, guid: bb545f5ec0a8748bfa8f5887a55e09d9, type: 3}
       propertyPath: m_TagString
       value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 1469627003763101674, guid: bb545f5ec0a8748bfa8f5887a55e09d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2724480439564579911, guid: bb545f5ec0a8748bfa8f5887a55e09d9, type: 3}
       propertyPath: m_LocalPosition.x
