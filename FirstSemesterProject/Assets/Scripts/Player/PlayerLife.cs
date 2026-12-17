@@ -54,14 +54,12 @@ public class PlayerLife : MonoBehaviour
     }
    
 
-
-
     public void UseHealCapacity()
     {
         int healing = Mathf.Clamp(PlayerStats.HealPriceByLvlList[PlayerStats.HealLvl].Strengh, 0, maxHP - hp);
         StartCoroutine(HealAnimation(healing, hp));
+        potions.transform.GetChild(potion).transform.GetChild(1).GetComponent<Image>().enabled = false;
         hp += healing;
-
     }
 
     IEnumerator HealAnimation(int healing, int visualHP)
