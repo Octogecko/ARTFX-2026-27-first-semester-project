@@ -1,38 +1,33 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class SC_Chest : MonoBehaviour, IInteraction
 {
-    private enum Item
+    public enum Item
     {
-        Coins,
         HealthTalisman,
         HPTalisman,
         DamageTalisman,
+        Coins,
         LuckTalisman
     }
 
 
-    [SerializeField] Item item;
-    [SerializeField] private int Quantity;
+    public Item item;
+    public int Quantity;
     [SerializeField] private bool EnableLuckMutiplier;
     [SerializeField] private Sprite OpenedChest;
     private bool IsOpened;
 
     private SC_Player_Stats inventory;
-    public Canvas itemGotten;
+    [SerializeField] CollectedItemScript collection;
 
-    Image imgItem;
-    TextMeshPro txtItem;
 
     [Header("Sounds")]
     [SerializeField] private AudioSource OpeningSound;
 
     private void Start()
     {
-        imgItem = itemGotten.transform.GetChild(0).GetChild(0).GetComponent<Image>();
-        txtItem = itemGotten.transform.GetChild(0).transform.GetChild(1).GetComponent<TextMeshPro>();
+
     }
 
     void IInteraction.Interact()
@@ -60,28 +55,33 @@ public class SC_Chest : MonoBehaviour, IInteraction
             switch (item)
             {
                 case Item.Coins:
-                    Debug.Log("coins collected " + Quantity);
+                    //Debug.Log("coins collected " + Quantity);
                     inventory.Coins += Quantity * luck;
+                    collection.ShowItemGotten();
                     break;
 
                 case Item.HealthTalisman:
                     Debug.Log("health collected");
                     inventory.HealTalismans += Quantity * luck;
+                    collection.ShowItemGotten();
                     break;
 
                 case Item.DamageTalisman:
                     Debug.Log("damage collected");
                     inventory.DamageTalismans += Quantity * luck;
+                    collection.ShowItemGotten();
                     break;
 
                 case Item.LuckTalisman:
                     Debug.Log("luck collected");
                     inventory.LuckTalismans += Quantity * luck;
+                    collection.ShowItemGotten();
                     break;
 
                 case Item.HPTalisman:
                     Debug.Log("hp collected");
                     inventory.HPTalismans += Quantity * luck;
+                    collection.ShowItemGotten();
                     break;
             }
 
@@ -90,10 +90,6 @@ public class SC_Chest : MonoBehaviour, IInteraction
             GetComponentInChildren<ParticleSystem>().Play();
             InteractionUI.Instance.HideInteraction();
         }
-
-
-
-
     }
     void IInteraction.EnterInteraction()
     {
