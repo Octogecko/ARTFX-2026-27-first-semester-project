@@ -32,6 +32,8 @@ public class TotemHub : MonoBehaviour
     private CinemachineBrain brain;
     private int revealed;
     private bool running;
+    public GameObject[] hideDuringCinematic;
+    private readonly List<GameObject> hidden = new List<GameObject>();
 
     void Start()
     {
@@ -66,14 +68,35 @@ public class TotemHub : MonoBehaviour
     {
         running = true;
         if (player != null) player.SetCinematicLock(true);
+        HideCovers();                                   
 
         while (queue.Count > 0)
             yield return Play(queue.Dequeue());
 
+        RestoreCovers();                                
         if (player != null) player.SetCinematicLock(false);
         running = false;
     }
 
+    private void HideCovers()
+    {
+        hidden.Clear();
+        foreach (var g in hideDuringCinematic)
+        {
+            if (g != null && g.activeSelf)
+            {
+                g.SetActive(false);
+                hidden.Add(g);
+            }
+        }
+    }
+
+    private void RestoreCovers()
+    {
+        foreach (var g in hidden)
+            if (g != null) g.SetActive(true);
+        hidden.Clear();
+    }
     private IEnumerator Play(Totem totem)
     {
         SetFocus(totem.transform.position + (Vector3)focusOffset);
