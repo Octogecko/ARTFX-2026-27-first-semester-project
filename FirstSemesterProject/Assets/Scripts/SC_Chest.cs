@@ -8,7 +8,7 @@ public class SC_Chest : MonoBehaviour, IInteraction
         HealthTalisman,
         HPTalisman,
         DamageTalisman,
-        Coins,
+        //Coins,
         LuckTalisman,
         KeyFragment
     }
@@ -81,13 +81,13 @@ public class SC_Chest : MonoBehaviour, IInteraction
             Debug.Log(multiplier);
             switch (randomItem)
             {
-                case Item.Coins:
+                /*case Item.Coins:
                     int coinsGotten = rnd.Next(5, 15);
                     Quantity = coinsGotten * multiplier;
                     inventory.Coins += Quantity;
                     Debug.Log("coins collected " + coinsGotten*multiplier);
                     collection.ShowItemGotten(randomItem);
-                    break;
+                    break;*/
 
                 case Item.HealthTalisman:
                     Debug.Log("health collected");
@@ -148,7 +148,7 @@ public class SC_Chest : MonoBehaviour, IInteraction
     public static T GetRandomEnumValue<T>() where T : Enum
     {
         Array values = Enum.GetValues(typeof(T));
-        return (T)values.GetValue(rnd.Next(0, 4));
+        return (T)values.GetValue(rnd.Next(0, 3));
     }
 
     public static T GetKey<T>() where T : Enum
