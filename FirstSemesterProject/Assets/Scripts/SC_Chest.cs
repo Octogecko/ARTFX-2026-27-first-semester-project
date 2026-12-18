@@ -10,7 +10,8 @@ public class SC_Chest : MonoBehaviour, IInteraction
         HealthTalisman,
         HPTalisman,
         DamageTalisman,
-        LuckTalisman
+        LuckTalisman,
+        KeyFragment
     }
 
 
@@ -82,6 +83,11 @@ public class SC_Chest : MonoBehaviour, IInteraction
                 case Item.HPTalisman:
                     Debug.Log("hp collected");
                     inventory.HPTalismans += Quantity * luck;
+                    break;
+
+                case Item.KeyFragment:
+                    Debug.Log("Key fragment collected");
+                    inventory.HPTalismans += 1;
                     break;
             }
 
