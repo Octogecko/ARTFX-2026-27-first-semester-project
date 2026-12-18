@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 public class MovableBlock : MonoBehaviour, IGrab
