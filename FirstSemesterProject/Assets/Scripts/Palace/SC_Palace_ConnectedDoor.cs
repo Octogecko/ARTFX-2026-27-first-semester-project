@@ -6,11 +6,11 @@ public class SC_Palace_ConnectedDoor : MonoBehaviour
 {
     [SerializeField] private List<SC_Palace_ConnectedBlock> Blocks;
     public Sprite OpenDoor;
+    bool IsOpen = false;
 
 
     public void UpdateDoor()
     {
-        bool IsOpen = true;
         foreach (SC_Palace_ConnectedBlock block in Blocks)
         {
             if (!block.IsEnable)
@@ -18,10 +18,10 @@ public class SC_Palace_ConnectedDoor : MonoBehaviour
                 IsOpen = false;
                 break;
             }
+        IsOpen = true;
         }
         if (IsOpen)
         {
-            // door open 
             GetComponent<Collider2D>().enabled = false;
             GetComponent<SpriteRenderer>().sprite = OpenDoor;
             GetComponent<BoxCollider2D>().enabled = false;
