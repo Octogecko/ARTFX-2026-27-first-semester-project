@@ -2,22 +2,33 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Scimitar
+  - GrapplingHook
+  - Enemy
+  - Wall
+  - Life
+  - Movable block
+  - Door
+  - Pillar
+  - Crate
+  - Djinn
+  - Ground
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Lockable
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Walls
+  - Movable block
+  - PlayerAbility
+  - Door
+  - Layer1
+  - Layer2
+  - Layer3
   - 
   - 
   - 
@@ -41,3 +52,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: PlayerSL
+    uniqueID: 942685127
+    locked: 0
+  - name: Foreground
+    uniqueID: 2443723913
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
