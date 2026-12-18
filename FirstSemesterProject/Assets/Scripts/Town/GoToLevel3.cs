@@ -18,6 +18,7 @@ public class GoToLevel3 : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
+            GetComponent<Collider2D>();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
