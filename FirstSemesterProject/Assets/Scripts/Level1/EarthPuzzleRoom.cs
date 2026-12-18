@@ -14,10 +14,14 @@ public class EarthPuzzleRoom : MonoBehaviour
     [Tooltip("Si startHidden est désactivé : mélange l'état de départ (toujours résoluble)")]
     public bool scrambleOnStart = true;
 
-    [Header("Récompense")]
+    [Header("Événements")]
+    [Tooltip("Quand les 5 plateformes sont sorties (le chemin est ouvert)")]
+    public UnityEvent onPathOpen;
+    [Tooltip("Quand le joueur atteint le totem de l'autre côté")]
     public UnityEvent onSolved;
 
-    private bool solved;
+    public bool PathOpen { get; private set; }
+    public bool Solved { get; private set; }
 
     void Awake()
     {
@@ -64,14 +68,60 @@ public class EarthPuzzleRoom : MonoBehaviour
     // Appelé par les boutons
     public void Press(EarthButton button)
     {
-        if (solved) return;
+        // Une fois le chemin ouvert, les boutons ne changent plus rien
+        // (sinon un appui pendant la traversée referait disparaître des plateformes)
+        if (PathOpen || Solved) return;
 
         button.Toggle();
 
         if (AllOn())
         {
-            solved = true;
-            onSolved?.Invoke();
+            PathOpen = true;
+            onPathOpen?.Invoke();
         }
+    }
+
+    // Appelé par le totem de l'autre côté
+    public void ReachGoal()
+    {
+        if (!PathOpen || Solved) return;   // le chemin doit avoir été ouvert
+
+        Solved = true;
+        onSolved?.Invoke();
+    }
+
+    [ContextMenu("Afficher la solution")]
+    private void PrintSolution()
+    {
+        int n = buttons.Length;
+
+        for (int mask = 0; mask < (1 << n); mask++)
+        {
+            var state = new bool[platforms.Length];
+            for (int i = 0; i < platforms.Length; i++) state[i] = platforms[i].IsOn;
+
+            for (int b = 0; b < n; b++)
+            {
+                if ((mask & (1 << b)) == 0) continue;
+                foreach (var p in buttons[b].linkedPlatforms)
+                {
+                    int idx = System.Array.IndexOf(platforms, p);
+                    if (idx >= 0) state[idx] = !state[idx];
+                }
+            }
+
+            bool allOn = true;
+            foreach (var s in state) if (!s) { allOn = false; break; }
+            if (!allOn) continue;
+
+            var names = new System.Collections.Generic.List<string>();
+            for (int b = 0; b < n; b++)
+                if ((mask & (1 << b)) != 0) names.Add(buttons[b].name);
+
+            Debug.Log("Solution : appuyer sur " + (names.Count > 0 ? string.Join(", ", names) : "aucun bouton"));
+            return;
+        }
+
+        Debug.LogWarning("Aucune solution avec ces liens.");
     }
 }

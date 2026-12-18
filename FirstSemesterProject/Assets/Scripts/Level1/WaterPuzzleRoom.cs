@@ -24,11 +24,15 @@ public class WaterPuzzleRoom : MonoBehaviour
     [Tooltip("Niveau (0-1) à partir duquel le joueur est ralenti")]
     [Range(0f, 1f)] public float slowThreshold = 0.4f;
 
-    [Header("Récompense")]
-    //public GameObject reward;
+    [Header("Événements")]
+    [Tooltip("Quand les vannes sont résolues et l'eau vidée (le petit totem apparaît)")]
+    public UnityEvent onPuzzleDone;
+    [Tooltip("Quand le joueur atteint le petit totem")]
     public UnityEvent onSolved;
 
     public float SpeedMultiplier => submerged ? slowFactor : 1f;
+    public bool PuzzleDone { get; private set; }
+    public bool Solved { get; private set; }
 
     private BoxCollider2D zone;
     private Transform water;
@@ -63,7 +67,6 @@ public class WaterPuzzleRoom : MonoBehaviour
                                        b.size.y / transform.lossyScale.y, 1f);
 
         foreach (var v in solutionOrder) v.room = this;
-        //if (reward != null) reward.SetActive(false);
         SetLevel(0f);
     }
 
@@ -127,6 +130,17 @@ public class WaterPuzzleRoom : MonoBehaviour
         SetLevel(0f);
         draining = false;
 
+        // Le puzzle est fini : le petit totem peut apparaître
+        PuzzleDone = true;
+        onPuzzleDone?.Invoke();
+    }
+
+    // Appelé par le petit totem
+    public void ReachGoal()
+    {
+        if (!PuzzleDone || Solved) return;
+
+        Solved = true;
         onSolved?.Invoke();
     }
 
