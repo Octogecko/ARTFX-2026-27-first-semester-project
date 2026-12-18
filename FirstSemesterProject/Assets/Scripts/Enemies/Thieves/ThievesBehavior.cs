@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -42,6 +43,16 @@ public class ThieveBehavior : MonoBehaviour
     [SerializeField] private float attackRangeRetryInterval = 0.5f;
     [SerializeField] private int maxFailedAttackPositionAttempts = 3;
 
+    [Header("Attack Settings")]
+    [SerializeField] private BoxCollider2D attackHitbox;
+    [SerializeField] private float attackCoolDown;
+    [SerializeField] private float attackKnockBack;
+
+    [Header("Stats")]
+    [SerializeField] private float hp;
+    [SerializeField] private float strength;
+
+
     private int failedAttackPositionAttempts;
     private float nextAttackPositionRetry;
     private float currentAttackRange;
@@ -79,6 +90,7 @@ public class ThieveBehavior : MonoBehaviour
 
         if (pathfinding == null)
         {
+            Debug.LogError("Pathfinding reference is missing!");
             enabled = false;
             return;
         }
@@ -163,13 +175,15 @@ public class ThieveBehavior : MonoBehaviour
             currentPath = path;
             currentWaypoint = 0;
 
-            /*Debug.Log(
+            Debug.Log(
                 $"NEW DESTINATION: {destination} | " +
                 $"PATH POINTS: {currentPath.Count}"
-            );*/
+            );
             nextPathRefresh = Time.time + pathRefreshInterval;
             return true;
         }
+
+        Debug.LogWarning("Could not find a valid patrol destination.");
 
         return false;
     }
@@ -355,10 +369,7 @@ public class ThieveBehavior : MonoBehaviour
                 Vector2 attackPosition =
                     (Vector2)playerTarget.position +
                     direction * currentAttackRange;
-                Debug.Log(
-                $"TRYING ATTACK RANGE: {currentAttackRange:F1} | " +
-                $"TARGET: {attackPosition}"
-);
+
 
                 List<Vector2> newPath = pathfinding.FindPath(
                     rb.position,
@@ -383,12 +394,21 @@ public class ThieveBehavior : MonoBehaviour
                 currentAttackRange -= attackRangeStep;
                 currentAttackRange = Mathf.Max(0f, currentAttackRange);
 
-                if (currentAttackRange == 0f)
+                if (currentAttackRange <= 0.1f)
                 {
+                    // First try reaching the player's exact position.
                     List<Vector2> finalPath = pathfinding.FindPath(
                         rb.position,
                         (Vector2)playerTarget.position
                     );
+
+                    if (finalPath == null || finalPath.Count == 0)
+                    {
+                        // If that fails, search around the player.
+                        finalPath = FindFallbackAttackPath(
+                            playerTarget.position
+                        );
+                    }
 
                     if (finalPath != null && finalPath.Count > 0)
                     {
@@ -452,6 +472,58 @@ public class ThieveBehavior : MonoBehaviour
         Debug.Log("THIEF RETURNED TO PATROL");
     }
 
+    private List<Vector2> FindFallbackAttackPath(Vector2 playerPosition)
+    {
+        float searchStep = 0.5f;
+        int searchRadius = 3;
+
+        // Search around player's position.
+        for (int radius = 1; radius <= searchRadius; radius++)
+        {
+            for (int x = -radius; x <= radius; x++)
+            {
+                for (int y = -radius; y <= radius; y++)
+                {
+                    // Avoid repeating positions from inner nodes.
+                    if (Mathf.Abs(x) != radius &&
+                        Mathf.Abs(y) != radius)
+                        continue;
+
+                    Vector2 candidatePosition = playerPosition +
+                        new Vector2(x, y) * searchStep;
+
+                    List<Vector2> path = pathfinding.FindPath(
+                        rb.position,
+                        candidatePosition
+                    );
+
+                    if (path != null && path.Count > 0)
+                    {
+                        Debug.Log(
+                            $"FALLBACK PATH FOUND | Position: {candidatePosition}"
+                        );
+
+                        return path;
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    ///=========================
+    /// ATTACK
+    ///=========================
+
+    private void Attack()
+    {
+        if (currentAttackRange <= maxAttackRange)
+        {
+
+        }
+    }
+    
     ///=========================
     /// ANNIMATIONS
     ///=========================

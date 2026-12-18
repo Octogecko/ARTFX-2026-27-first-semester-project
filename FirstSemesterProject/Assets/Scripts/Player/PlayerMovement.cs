@@ -67,6 +67,8 @@ public class PlayerMovement : MonoBehaviour
     private Scimitar scimitar;
     private Coroutine attackLockCoroutine;
 
+
+    private bool cinematicLock = false;
     private void Start()
     {
         Cursor.visible = false;
@@ -217,6 +219,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
+        if (cinematicLock) return;
         if (context.started && CameraMovement.state != CameraMovement.CameraState.AIMING)
         {
             scimitar.Attack();
@@ -242,6 +245,7 @@ public class PlayerMovement : MonoBehaviour
 
         scimitar.attacking = false;
         attackLockCoroutine = null;
+        if (cinematicLock) yield break;
         canMove = true;
 
         movementDirection = currentInputDirection;
@@ -363,6 +367,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnGrapplingHook(InputAction.CallbackContext context)
     {
+        if (cinematicLock) return;
         if (context.started && grapplingHookUnlocked && hookTimeSinceUsed == 0)
         {
             hookTimeSinceUsed += Time.deltaTime;
@@ -392,6 +397,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnAim(InputAction.CallbackContext context)
     {
+        if (cinematicLock) return;
         if (context.started)
         {
             CameraMovement.state = CameraMovement.CameraState.AIMING;
@@ -460,4 +466,37 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
+
+
+    public void SetCinematicLock(bool locked)
+    {
+        cinematicLock = locked;
+
+        if (locked)
+        {
+            // Si le joueur visait, on annule la visée
+            if (CameraMovement.state == CameraMovement.CameraState.AIMING)
+            {
+                crosshair.SetActive(false);
+                playerAnimator.SetBool("AimSide", false);
+                playerAnimator.SetBool("AimDown", false);
+                playerAnimator.SetBool("AimUp", false);
+            }
+
+            LockMovement();
+            canMove = false;
+            CameraMovement.state = CameraMovement.CameraState.NORMAL;
+            transform.GetChild(3).GetComponent<ParticleSystem>().Stop();
+            directionIndicator.SetActive(false);
+        }
+        else
+        {
+            canMove = true;
+            movementDirection = currentInputDirection;   // reprend si une touche est maintenue
+            accelerating = currentInputDirection != Vector2.zero;
+            slowingDown = false;
+            UpdateMovementState();
+        }
+    }
 }
