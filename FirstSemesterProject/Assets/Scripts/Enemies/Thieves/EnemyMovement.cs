@@ -3,12 +3,18 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
 {
-    public Vector3[] waypoints;
-    public int startingWaypoint;
+    [Header("Patrouille")]
+    [Tooltip("Rayon autour du point de départ dans lequel l'ennemi patrouille.")]
+    [SerializeField] private float patrolRadius = 4f;
+    [Tooltip("Temps d'arrêt (en secondes) à chaque point atteint.")]
+    [SerializeField] private float waitAtPoint = 0.5f;
     [SerializeField] private float minDistanceFromWaypoint = 0.5f;
     [SerializeField] private float minDistanceFromPlayer = 5f;
     [SerializeField] private float speed = 3f;
-    private int waypoint;
+
+    private Vector3 patrolCenter;
+    private Vector3 patrolTarget;
+    private float waitTimer;
     private GameObject player;
     private Vector3 direction;
     private SpriteRenderer spriteRenderer;
@@ -33,7 +39,6 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
 
-
     private bool playerAggro = false;
 
     void Awake()
@@ -45,25 +50,57 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
-        waypoint = startingWaypoint;
         currentHp = hp[level - 1];
+
+        patrolCenter = transform.position;
+        PickNewPatrolTarget();
     }
 
     void Update()
     {
-        if (Vector3.Distance(waypoints[waypoint], transform.position) < minDistanceFromWaypoint)
-        {
-            waypoint = (waypoint == waypoints.Length - 1 ? 0 : waypoint + 1);
-        }
-
         if (!playerAggro && Vector3.Distance(player.transform.position, transform.position) < minDistanceFromPlayer)
         {
             playerAggro = true;
         }
 
-        direction = ((playerAggro ? player.transform.position : waypoints[waypoint]) - transform.position).normalized;
+        if (playerAggro)
+        {
+            direction = (player.transform.position - transform.position).normalized;
+        }
+        else
+        {
+            Patrol();
+        }
 
         UpdateAnimation();
+    }
+
+    private void Patrol()
+    {
+        // Pause à l'arrivée sur un point
+        if (waitTimer > 0f)
+        {
+            waitTimer -= Time.deltaTime;
+            direction = Vector3.zero;
+            return;
+        }
+
+        if (Vector3.Distance(patrolTarget, transform.position) < minDistanceFromWaypoint)
+        {
+            waitTimer = waitAtPoint;
+            PickNewPatrolTarget();
+            direction = Vector3.zero;
+            return;
+        }
+
+        direction = (patrolTarget - transform.position).normalized;
+    }
+
+    // Choisit un point au hasard dans un cercle autour du point de départ
+    private void PickNewPatrolTarget()
+    {
+        Vector2 offset = Random.insideUnitCircle * patrolRadius;
+        patrolTarget = patrolCenter + new Vector3(offset.x, offset.y, 0f);
     }
 
     private void UpdateAnimation()
@@ -78,6 +115,7 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
         bool movingSideways = isMoving && facing.x != 0f;
         spriteRenderer.flipX = movingSideways && ((facing.x < 0f) == sideSpriteFacesRight);
     }
+
     private void UpdateFacing(Vector2 dir)
     {
         float ax = Mathf.Abs(dir.x);
@@ -152,4 +190,13 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovement, IGrab
 
         isInvincible = false;
     }
+
+    // Affiche la zone de patrouille dans la vue Scene quand l'ennemi est sélectionné
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 center = Application.isPlaying ? patrolCenter : transform.position;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(center, patrolRadius);
+    }
 }
+    
