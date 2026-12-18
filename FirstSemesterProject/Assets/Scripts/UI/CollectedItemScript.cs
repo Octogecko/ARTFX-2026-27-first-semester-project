@@ -42,25 +42,13 @@ public class CollectedItemScript : MonoBehaviour
         textOfItem.gameObject.SetActive(false);
     }
 
-    public void ShowItemGotten()
+    public void ShowItemGotten(SC_Chest.Item item)
     {
-        switch (gameObject.name)
-        {
-            /*case "Crate":
-                Debug.Log("You broke a crate an gained coins!");
-                ImageItemCollected.sprite = coin;
-                ImageItemCollected.gameObject.SetActive(true);
-                textOfItem.text = "total : " + stats.Coins;
-                textOfItem.gameObject.SetActive(true);
-                StartCoroutine(StopShowing());                 // -> Doesn't want to work because the object is destroyed -> coroutine doesn't work on destroyed or disabled objects.
-                break;*/
-
-            case "P_Chest_Desert":
                 Debug.Log("You opened a desert chest"); //Need to get the item of the other script. Else it won't pick the right item to show (picks the first one of Item).
-                string item = Enum.GetName(typeof(SC_Chest.Item), itemCollected).ToString();
+                string itemReceived = item.ToString();
                 Debug.Log(item);
                 Debug.Log(itemCollected);
-                switch (item)
+                switch (itemReceived)
                 {
                     case "HPTalisman":
                         Debug.Log("APRICOTGOT ");
@@ -118,7 +106,16 @@ public class CollectedItemScript : MonoBehaviour
                         StartCoroutine(StopShowing());
                         break;
                 }
-                break;
-        }
+        
+    }
+
+    public void ShowCrateItem (int Quantity)
+    {
+        Debug.Log("Crate Open ");
+        ImageItemCollected.sprite = coin;
+        ImageItemCollected.gameObject.SetActive(true);
+        textOfItem.text = "+" + Quantity + " || total : " + stats.Coins;
+        textOfItem.gameObject.SetActive(true);
+        StartCoroutine(StopShowing());
     }
 }

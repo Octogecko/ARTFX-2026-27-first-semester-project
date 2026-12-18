@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9089475047852940527}
   - component: {fileID: 2425387866903768934}
   - component: {fileID: 8449949499288764527}
+  - component: {fileID: -3629250646214787458}
   m_Layer: 3
   m_Name: P_Town_Pot
   m_TagString: Untagged
@@ -130,6 +131,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d64b504fe0d300343a63fa75422a20d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crate
+  collection: {fileID: 0}
+  ImageItemCollected: {fileID: 0}
+  textOfItem: {fileID: 0}
 --- !u!70 &8449949499288764527
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -167,6 +171,30 @@ CapsuleCollider2D:
   m_Offset: {x: -0.52, y: -0.0000008940697}
   m_Size: {x: 0.83, y: 2.0000002}
   m_Direction: 0
+--- !u!114 &-3629250646214787458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6844969973277472552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71dd9234a30367b468068bcba483fb9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollectedItemScript
+  coin: {fileID: 0}
+  branch: {fileID: 0}
+  bracelet: {fileID: 0}
+  coinLuck: {fileID: 0}
+  apricot: {fileID: 0}
+  keyfragment: {fileID: 0}
+  stats: {fileID: 0}
+  itemGotten: {fileID: 0}
+  colllectedItemInterface: {fileID: 0}
+  ImageItemCollected: {fileID: 0}
+  textOfItem: {fileID: 0}
+  itemCollected: 0
 --- !u!1001 &1366978080819476136
 PrefabInstance:
   m_ObjectHideFlags: 0
