@@ -8,4 +8,9 @@ public class TimeResetMainMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
+
+    void Update()
+    {
+        
+    }
 }

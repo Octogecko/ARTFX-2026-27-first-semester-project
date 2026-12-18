@@ -35,7 +35,6 @@ public class SC_Palace_OneWayGrappleBlock : MonoBehaviour, IGrab
     }
     void IGrab.Grabbed(GrapplingHook grapplingHook)
     {
-        grapplingHook.DestroyGrapple();
         StopAllCoroutines();
         StartCoroutine(Move(grapplingHook));
     }
