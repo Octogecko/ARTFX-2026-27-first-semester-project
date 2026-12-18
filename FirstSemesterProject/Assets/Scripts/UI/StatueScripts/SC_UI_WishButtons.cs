@@ -15,7 +15,14 @@ public class SC_UI_WishButtons : MonoBehaviour
     private void GoBackToGame()
     {
         Time.timeScale = 1.0f;
-        gameObject.SetActive(false);
+
+        foreach (StatueInteraction i in FindObjectsByType<StatueInteraction>())
+        {
+            i.isOpening = false;
+        }
+        InteractionUI.Instance.VisibleInteraction(FindAnyObjectByType<StatueInteraction>().promptText);
+        GetComponentInParent<Canvas>().TryGetComponent(out eventSystemScript ui);
+        ui.CloseCanva();
     }
 
     public void ApricotButton()

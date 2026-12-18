@@ -8,81 +8,62 @@ public class StatueInteraction : MonoBehaviour, IInteraction
 
     [SerializeField] private Animator animator;
     [SerializeField] private float reopenCooldown = 0.5f;
-    [SerializeField] private string promptText = "Interact";
+    public string promptText = "Interact";
 
     private bool hasLaunched = false;
-    private bool isOpening = false;
-    private bool promptVisible = false;
+    public bool isOpening = false;
 
-    private void Update()
+
+
+    void IInteraction.Interact()
     {
-        if (!inZoneStatue) return;
-
-        bool shouldShow = !eventSystemScript.IsOpen && !isOpening;
-
-        if (shouldShow && !promptVisible) ShowPrompt();
-        else if (!shouldShow && promptVisible) HidePrompt();
+        Launch();
     }
 
-    private void OnDisable()
+    public void Launch()
     {
-        isOpening = false;
-        inZoneStatue = false;
-        HidePrompt();
-    }
-
-    public void Interact()
-    {
-        if (eventSystemScript.IsOpen) return;
-        if (isOpening) return;
-        if (Time.unscaledTime - eventSystemScript.LastCloseTime < reopenCooldown) return;
-
-        Debug.Log("Interact");
-        isOpening = true;
-
-        if (!hasLaunched)
+        if (isOpening)
         {
-            hasLaunched = true;
-            if (animator != null)
+            return;
+        }
+        else
+        {
+            if (!hasLaunched)
             {
+                isOpening = true;
+                hasLaunched = true;
                 animator.SetTrigger("Launch");
-                animator.SetBool("Enabled", true);
+                HidePrompt();
+                StartCoroutine(OpenAfterDelay(2.5f));
             }
             else
             {
-                Debug.LogWarning("'animator' is not assigned on the statue.", this);
+                Interaction();
             }
         }
-
-        StartCoroutine(OpenAfterDelay(2f));
     }
 
-    public void EnterInteraction()
+    void IInteraction.EnterInteraction()
     {
-        Debug.Log("t'es dans la zone");
-        inZoneStatue = true;
         ShowPrompt();
     }
 
-    public void ExitInteraction()
+    void IInteraction.ExitInteraction()
     {
-        Debug.Log("t'es plus dans la zone");
-        inZoneStatue = false;
         HidePrompt();
     }
 
     private IEnumerator OpenAfterDelay(float delay)
     {
-        yield return new WaitForSecondsRealtime(delay);
-        isOpening = false;
-
         if (eventSystemScript.IsOpen) yield break;
+
+        yield return new WaitForSecondsRealtime(delay);
         Interaction();
     }
 
     public void Interaction()
     {
-        Debug.Log("UIopen");
+
 
         if (canvas == null)
         {
@@ -100,34 +81,13 @@ public class StatueInteraction : MonoBehaviour, IInteraction
         HidePrompt();
     }
 
-    private void ShowPrompt()
+    public void ShowPrompt()
     {
-        if (InteractionUI.Instance == null)
-        {
-            Debug.LogError("InteractionUI.Instance is null. Is it in the scene and active?", this);
-            return;
-        }
         InteractionUI.Instance.VisibleInteraction(promptText);
-        promptVisible = true;
     }
 
     private void HidePrompt()
     {
-        if (InteractionUI.Instance != null)
-            InteractionUI.Instance.HideInteraction();
-        promptVisible = false;
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        Debug.Log("Trigger enter : " + other.name);
-        if (other.CompareTag("Player"))
-            EnterInteraction();
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-            ExitInteraction();
+         InteractionUI.Instance.HideInteraction();
     }
 }
