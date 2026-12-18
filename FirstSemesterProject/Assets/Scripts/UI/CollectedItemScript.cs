@@ -14,6 +14,7 @@ public class CollectedItemScript : MonoBehaviour
     [SerializeField] private Sprite bracelet;
     [SerializeField] private Sprite coinLuck;
     [SerializeField] private Sprite apricot;
+    [SerializeField] private Sprite keyfragment;
 
 
     public SC_Player_Stats stats;
@@ -104,6 +105,15 @@ public class CollectedItemScript : MonoBehaviour
                         ImageItemCollected.sprite = coinLuck;
                         ImageItemCollected.gameObject.SetActive(true);
                         textOfItem.text = "+" + itemGotten.Quantity + " || total : " + stats.LuckTalismans;
+                        textOfItem.gameObject.SetActive(true);
+                        StartCoroutine(StopShowing());
+                        break;
+
+                    case "KeyFragment":
+                        Debug.Log("KEEEEYYYY ");
+                        ImageItemCollected.sprite = keyfragment;
+                        ImageItemCollected.gameObject.SetActive(true);
+                        textOfItem.text = "+" + itemGotten.Quantity + " || total : " + stats.keyParts;
                         textOfItem.gameObject.SetActive(true);
                         StartCoroutine(StopShowing());
                         break;
