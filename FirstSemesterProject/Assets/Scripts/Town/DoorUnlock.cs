@@ -14,21 +14,27 @@ public class DoorUnlock : MonoBehaviour
 
     [SerializeField] private Teapot[] teapots;     
 
-    [SerializeField] private Collider2D doorCollider; 
+    [SerializeField] private Sprite OpenDoor;
+
+     private Sprite ClosedDoor;
 
 
-
-    private bool wasUnlocked;
 
     private bool allCorrect;
 
 
 
+
+
+    
+
+    
+
+
+
     void Start()
     {
-        
-
-
+        ClosedDoor = GetComponent<SpriteRenderer>().sprite;
     }
 
 
@@ -49,18 +55,27 @@ public class DoorUnlock : MonoBehaviour
         }
 
        
-        if (doorCollider != null)
-
-
-            doorCollider.enabled = !allCorrect;
+        
 
         
-        if ( allCorrect != wasUnlocked )
+        if ( allCorrect )
         {
-            wasUnlocked = allCorrect;
+        
+
+            GetComponent<SpriteRenderer>().sprite = OpenDoor;
+
+            GetComponent<Collider2D>().enabled = false;
 
             Debug.Log ( allCorrect ? "Door unlocked" : "Door locked" );
            
+
+        }
+
+        else
+        {
+            GetComponent<SpriteRenderer>().sprite = ClosedDoor;
+
+            GetComponent<Collider2D>().enabled = true;
 
         }
 
