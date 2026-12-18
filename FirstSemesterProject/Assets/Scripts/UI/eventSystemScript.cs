@@ -40,8 +40,6 @@ public class eventSystemScript : MonoBehaviour
     // Hook this to your close/resume button's OnClick
     public void CloseCanva()
     {
-        EventSystem es = eventSystem != null ? eventSystem : EventSystem.current;
-        es.SetSelectedGameObject(null);
         Canva.gameObject.SetActive(false);
         Time.timeScale = 1;
 
