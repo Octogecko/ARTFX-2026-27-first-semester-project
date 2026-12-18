@@ -701,6 +701,7 @@ Transform:
   - {fileID: 150223459069817466}
   - {fileID: 161173684617707244}
   - {fileID: 6242297604726018933}
+  - {fileID: 831373717364094854}
   - {fileID: 1965516807620688383}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -933,6 +934,10 @@ MonoBehaviour:
   heartsAnimator: {fileID: 0}
   left: 0
   right: 0
+  isInvincible: 0
+  timeInvincible: 1.5
+  flashingSpeed: 0.2
+  HealVFX: {fileID: 6636155935573258356}
   isCalled: 0
 --- !u!114 &8709751913795857706
 MonoBehaviour:
@@ -1011,8 +1016,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6204680748692833731}
         m_TargetAssemblyTypeName: PlayerLife, Assembly-CSharp
-        m_MethodName: OnDrinkPotion
-        m_Mode: 0
+        m_MethodName: UseHealCapacity
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1167,6 +1172,77 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraWarpOnTeleport
   cam: {fileID: 0}
   teleportDistance: 10
+--- !u!1001 &418490010547208193
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1464249833696095856}
+    m_Modifications:
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7336496081709816165, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_Name
+      value: VFX_heal_aura
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820676458979447700, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+--- !u!4 &831373717364094854 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1028904904823043975, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+  m_PrefabInstance: {fileID: 418490010547208193}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6636155935573258356 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6473531781278003317, guid: 55dca35ae3e1e6a438ef88453625d3d9, type: 3}
+  m_PrefabInstance: {fileID: 418490010547208193}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6475430513428745961
 PrefabInstance:
   m_ObjectHideFlags: 0
