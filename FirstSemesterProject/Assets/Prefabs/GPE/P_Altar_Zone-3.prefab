@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1136019970891105329
+--- !u!1 &2165581932642747791
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,44 +8,43 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1089744241533925545}
-  - component: {fileID: 4348933272520970035}
-  - component: {fileID: 9184336372196262770}
-  - component: {fileID: 8816269415394538237}
-  - component: {fileID: 5301272596992971717}
-  - component: {fileID: 5105771913656985149}
-  - component: {fileID: 5178323777012867151}
-  - component: {fileID: 1174575317043082045}
+  - component: {fileID: 250098220296755657}
+  - component: {fileID: 7514999371833738279}
+  - component: {fileID: 786109051341976065}
+  - component: {fileID: 6494771923943782904}
+  - component: {fileID: 2589005693009175987}
+  - component: {fileID: 2822410702480317488}
+  - component: {fileID: 5751027317874659223}
   m_Layer: 0
-  m_Name: P_Altar_Zone-1
+  m_Name: P_Altar_Zone-3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1089744241533925545
+--- !u!4 &250098220296755657
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.617022, y: -9.292079, z: 0}
-  m_LocalScale: {x: 0.6704953, y: 0.67013884, z: 0.7878319}
+  m_LocalPosition: {x: 156.98776, y: -305.50522, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &4348933272520970035
+--- !u!212 &7514999371833738279
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -98,17 +97,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &9184336372196262770
+--- !u!95 &786109051341976065
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8386862df8263d74792d05ab88163f27, type: 2}
+  m_Controller: {fileID: 9100000, guid: 87fda4bab48fdc341ac39b88d5a552a0, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -120,41 +119,26 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8816269415394538237
+--- !u!114 &6494771923943782904
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecbf4d073aad64547989e63bfd42ae5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::eventSystemScript
-  Canva: {fileID: 0}
-  boutton: {fileID: 0}
-  eventSystem: {fileID: 0}
---- !u!114 &5301272596992971717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8346fb149b543a7458a6d5bd20dccadd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionUI
   UIInteractionMessage: {fileID: 0}
---- !u!114 &5105771913656985149
+--- !u!114 &2589005693009175987
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a7f821bfa756ce4f99075b60afad6b9, type: 3}
@@ -162,17 +146,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatueInteraction
   canvas: {fileID: 0}
   inZoneStatue: 0
-  animator: {fileID: 9184336372196262770}
+  animator: {fileID: 786109051341976065}
   reopenCooldown: 0.5
   promptText: Interact
---- !u!50 &5178323777012867151
+--- !u!50 &2822410702480317488
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
@@ -192,13 +176,13 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!58 &1174575317043082045
-CircleCollider2D:
+--- !u!68 &5751027317874659223
+EdgeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136019970891105329}
+  m_GameObject: {fileID: 2165581932642747791}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -222,9 +206,24 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0000006357829, y: -0.4203927}
-  m_Radius: 1.4196444
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -1.55, y: 0}
+  - {x: -1.4842718, y: -0.99999803}
+  - {x: -0.24179953, y: -1.8716817}
+  - {x: 0.6877353, y: -1.7487773}
+  - {x: 1.4256504, y: -0.9816467}
+  - {x: 1.4441847, y: -0.027484179}
+  - {x: 0.6195794, y: 0.5328388}
+  - {x: -0.4511094, y: 0.51351106}
+  - {x: -1.2911363, y: 0.081667}
+  - {x: -1.45, y: 0}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
