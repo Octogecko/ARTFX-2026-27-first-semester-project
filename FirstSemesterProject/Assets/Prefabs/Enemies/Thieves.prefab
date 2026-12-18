@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7935516435336141005}
   - component: {fileID: 4874331544802335837}
   - component: {fileID: 5831643065036844313}
+  - component: {fileID: 3095482998447533428}
   m_Layer: 3
   m_Name: Thieves
   m_TagString: Untagged
@@ -145,15 +146,11 @@ MonoBehaviour:
   maxWaitTime: 6
   arrivalDistance: 0.1
   maxAttempts: 20
-  pathfinding: {fileID: 8649334019157801309}
   waypointReachDistance: 0.15
   pathRefreshInterval: 0.5
   walls:
     serializedVersion: 2
     m_Bits: 64
-  thiefAnimator: {fileID: 5198345003969534080}
-  thiefSprite: {fileID: 7935516435336141005}
-  visionArc: {fileID: 8389081289040717709}
   chaseSpeed: 2.5
   maxAggroRange: 20
   maxAttackRange: 1.5
@@ -253,6 +250,18 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &3095482998447533428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759452731954580509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d0fa71a25a291c43a2d9ca6ef3a2093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &2258543606552869926
 GameObject:
   m_ObjectHideFlags: 0
